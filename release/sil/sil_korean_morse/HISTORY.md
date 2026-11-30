@@ -1,6 +1,10 @@
 Korean Morse (SIL) Change History
 ====================
 
+3.0 (2026-11-30)
+----------------
+* Remove IMX and combine jamo directly in code
+
 2.0.1 (2025-05-13)
 ----------------
 * Revert target to Windows-only
