@@ -102,8 +102,8 @@ function emit_store(name, base, count, inc) {
 	}
 }
 
-lines.push('');
-lines.push('group(jamo_combine)');
+lines.push(``);
+lines.push(`group(jamo_combine)`);
 
 for(let LIndex = 0; LIndex < LCount; LIndex++) {
 	// for a match on an open syllable, delete the initial code point and continue
@@ -115,12 +115,12 @@ for(let LIndex = 0; LIndex < LCount; LIndex++) {
 }
 
 // If we don't get a match, then we will emit a space
-lines.push("  nomatch > ' '");
-lines.push('');
+lines.push(`  nomatch > ' '`);
+lines.push(``);
 
 for(let LIndex = 0; LIndex < LCount; LIndex++) {
 	// For each initial choseong (JL), we have a group that does the combining
-	lines.push('');
+	lines.push(``);
 	lines.push(`group(JV${hex(LIndex + LBase)})`);
 
 	// emit a rule that matches a [JL +] JV open syllable and combine it
@@ -129,6 +129,7 @@ for(let LIndex = 0; LIndex < LCount; LIndex++) {
 		// for each vowel, emit a rule that matches a [JL +] JV + JT closed syllable and combines it
 		lines.push(`  ${uni(VIndex + VBase)} any(JT) > index(JLVTS${hex(LIndex + LBase)}_${hex(VIndex + VBase)}, 2)`);
 	}
+	lines.push(`  match > dk(space)`);
 }
 
 console.log(lines.join('\n'));
