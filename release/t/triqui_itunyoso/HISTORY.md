@@ -1,10 +1,6 @@
 Itunyoso Triqui Change History
 ====================
 
-1.1.2 (2026-11-28)
-----------------
-* Fix rule statement order and eliminate ambiguity for Caps Lock-related rules
-
 1.1.1 (2025-05-06)
 ----------------
 * Force version bump

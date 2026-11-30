@@ -4,7 +4,7 @@ store(&version) '15.0'
 store(&NAME) 'Triqui Itunyoso'
 store(&TARGETS) 'mobile'
 store(&LAYOUTFILE) 'triqui_itunyoso.keyman-touch-layout'
-store(&KEYBOARDVERSION) '1.1.2'
+store(&KEYBOARDVERSION) '1.1.1'
 
 
 c initialize oldlayer store
@@ -23,22 +23,22 @@ group(NewContext) readonly
     c Any time we get a new context, by mouse click, tap,
     c cursor movement, new document, etc, we'll try and
     c determine the best layer to use
-
+        
     nomatch > use(determineLayer)
 
-
+    
 group(PostKeystroke) readonly
     c We get here after every keystroke and model action is processed
-
+    
     c Pressing any key in the numeric-gboard layer (including "abc" which doesn't input anything) takes you back to the layer you just were just in
     c Superseded by code in group(main) - current behavior is only switching back when you hit "abc"
     c    if(oldlayer = 'default') if(&layer = 'numeric-gboard') > layer("default")
     c    if(oldlayer = 'shift') if(&layer = 'numeric-gboard') > layer("shift")
-    c    if(oldlayer = 'caps') if(&layer = 'numeric-gboard') > layer("caps")
+    c    if(oldlayer = 'caps') if(&layer = 'numeric-gboard') > layer("caps") 
     c    if(oldlayer = 'qwerty') if(&layer = 'numeric-gboard') > layer("qwerty")
     c    if(oldlayer = 'shift-qwerty') if(&layer = 'numeric-gboard') > layer("shift-qwerty")
     c    if(oldlayer = 'caps-qwerty') if(&layer = 'numeric-gboard') > layer( "caps-qwerty")
-
+    
 
     c If using the shift layer for retro, switch back to default when you get to the last vowel
     store(finalcons) 'njhNJH'
@@ -51,20 +51,20 @@ group(PostKeystroke) readonly
     dk(vowel) any(finalcons) any(finalcons)                 ' ' > layer('default')
     dk(vowel) any(finalcons) any(finalcons) any(finalcons)  ' ' > layer('default')
 
-
+    
     c no other changes, so detect sentence or layer change, as long
     c as the user hasn't attempted to change layer themselves.
     if(&newLayer = "") > use(determineLayer)
-
+    
 
 group(determineLayer) readonly
     c We have a shared group for the start of sentence detection now
     c which will set the current layer according to the current context.
-
+  
     c If we are at the start of a text field, we're at the 'start of a
     c sentence', so we'll move to the shift layer
     Nul > layer('shift')
-    Nul if(&layer = 'qwerty') > layer('shift-qwerty')
+    if(&layer = 'qwerty') Nul > layer('shift-qwerty')
 
     c If we are at a newline, move to shift
     store(newline) U+000A U+000D
@@ -72,7 +72,7 @@ group(determineLayer) readonly
     if (&layer = 'qwerty')  any(newline) > layer('shift-qwerty')
 
     c if on qwerty, caps, qwerty-caps, or numeric-gboard, stay on that layer
-    if(&layer = 'qwerty') > context
+    if(&layer = 'qwerty') > context 
     if(&layer = 'caps') > context
     if(&layer = 'caps-qwerty') > context
     if(&layer = 'numeric-gboard') > context
@@ -83,50 +83,50 @@ group(determineLayer) readonly
     if (&layer = 'shift')  > layer('default')
     if (&layer = 'shift-qwerty') > layer('qwerty')
 
-
-    c Automatic start of sentnece capitalization
+    
+    c Automatic start of sentnece capitalization 
     c Remove period from shift layers? its already not in regular shift
     store(sentencePunctuation) '.?!'
     if(&layer = 'default')          any(sentencePunctuation) ' '  > layer('shift')
     if(&layer = 'shift')            any(sentencePunctuation) ' '  > layer('shift')
-    if(&layer = 'caps')             any(sentencePunctuation) ' '  > layer('caps')
-    if(&layer = 'qwerty')           any(sentencePunctuation) ' '  > layer('shift-qwerty')
-    if(&layer = 'shift-qwerty')     any(sentencePunctuation) ' '  > layer('shift-qwerty')
-    if(&layer = 'caps-qwerty')      any(sentencePunctuation) ' '  > layer('caps')
-    if(&layer = 'numeric-gboard')   any(sentencePunctuation) ' '  > layer('numeric-gboard')
+    if(&layer = 'caps')             any(sentencePunctuation) ' '  > layer('caps') 
+    if(&layer = 'qwerty')           any(sentencePunctuation) ' '  > layer('shift-qwerty') 
+    if(&layer = 'shift-qwerty')     any(sentencePunctuation) ' '  > layer('shift-qwerty') 
+    if(&layer = 'caps-qwerty')      any(sentencePunctuation) ' '  > layer('caps') 
+    if(&layer = 'numeric-gboard')   any(sentencePunctuation) ' '  > layer('numeric-gboard') 
     if(&layer = 'default')          any(sentencePunctuation) dk(space) ' '  > layer('shift')
     if(&layer = 'shift')            any(sentencePunctuation) dk(space) ' '  > layer('shift')
-    if(&layer = 'caps')             any(sentencePunctuation) dk(space) ' '  > layer('caps')
-    if(&layer = 'qwerty')           any(sentencePunctuation) dk(space) ' '  > layer('shift-qwerty')
-    if(&layer = 'shift-qwerty')     any(sentencePunctuation) dk(space) ' '  > layer('shift-qwerty')
-    if(&layer = 'caps-qwerty')      any(sentencePunctuation) dk(space) ' '  > layer('caps')
-    if(&layer = 'numeric-gboard')   any(sentencePunctuation) dk(space) ' '  > layer('numeric-gboard')
+    if(&layer = 'caps')             any(sentencePunctuation) dk(space) ' '  > layer('caps') 
+    if(&layer = 'qwerty')           any(sentencePunctuation) dk(space) ' '  > layer('shift-qwerty') 
+    if(&layer = 'shift-qwerty')     any(sentencePunctuation) dk(space) ' '  > layer('shift-qwerty') 
+    if(&layer = 'caps-qwerty')      any(sentencePunctuation) dk(space) ' '  > layer('caps') 
+    if(&layer = 'numeric-gboard')   any(sentencePunctuation) dk(space) ' '  > layer('numeric-gboard') 
 
 
     c Otherwise, go back to default
-    nomatch > layer('default')
+    nomatch > layer('default') 
 
+   
+group(main) using keys 
 
-group(main) using keys
-
-c Put punctuation before the automatically inserted space from predictive text,
+c Put punctuation before the automatically inserted space from predictive text, 
     store(punctuation)  '.,?!;:'
     ' ' + any(punctuation) > index(punctuation, 2) ' '
 c but not if you typed the space key manually
-    + [K_SPACE] > dk(space) ' '
-    dk(space)' ' + any(punctuation) > ' ' index(punctuation, 3)
+    + [K_SPACE] > dk(space) ' ' 
+    dk(space)' ' + any(punctuation) > ' ' index(punctuation, 3) 
 
 c save oldlayer when switching to numeric-gboard layer
-    if(&layer = 'default')        +[T_NUMLOCK]          > set(oldlayer = "default")
-    if(&layer = 'shift')          +[SHIFT T_NUMLOCK]    > set(oldlayer = "shift")
-    if(&layer = 'caps')           +[T_NUMLOCK]          > set(oldlayer = "caps")
-    if(&layer = 'qwerty')         +[T_NUMLOCK]          > set(oldlayer = "qwerty")
-    if(&layer = 'shift-qwerty')   +[SHIFT T_NUMLOCK]    > set(oldlayer = "shift-qwerty")
+    if(&layer = 'default')        +[T_NUMLOCK]          > set(oldlayer = "default") 
+    if(&layer = 'shift')          +[SHIFT T_NUMLOCK]    > set(oldlayer = "shift") 
+    if(&layer = 'caps')           +[T_NUMLOCK]          > set(oldlayer = "caps")  
+    if(&layer = 'qwerty')         +[T_NUMLOCK]          > set(oldlayer = "qwerty") 
+    if(&layer = 'shift-qwerty')   +[SHIFT T_NUMLOCK]    > set(oldlayer = "shift-qwerty") 
     if(&layer = 'caps-qwerty')    +[T_NUMLOCK]          > set(oldlayer = "caps-qwerty")
-
+    
     if(oldlayer = 'default')        + [T_ABC] > layer("default")
     if(oldlayer = 'shift')          + [T_ABC] > layer("shift")
-    if(oldlayer = 'caps')           + [T_ABC] > layer("caps")
+    if(oldlayer = 'caps')           + [T_ABC] > layer("caps") 
     if(oldlayer = 'qwerty')         + [T_ABC] > layer("qwerty")
     if(oldlayer = 'shift-qwerty')   + [T_ABC] > layer("shift-qwerty")
     if(oldlayer = 'caps-qwerty')    + [T_ABC] > layer( "caps-qwerty")
@@ -145,7 +145,7 @@ store(k_keys)       [K_A][K_B][K_C][K_D][K_E][K_F][K_G][K_H][K_I]\
 store(t_cons_keys)    [T_KW][T_KKW][T_W]  [T_HR]                      [T_TT]          [T_YY][T_HY] \
                     [T_ND][T_HND][T_D]  [T_NG][T_NGW][T_HNG][T_G]   [T_KK]          [T_LL][T_HL] \
                     [T_TS]              [T_CH][T_CCH]               [T_CHR][T_CCHR] [T_BB][T_HB]    [T_CN][T_NN][T_HN][T_ENYE]  [T_MM][T_HM]
-
+                    
 store(t_vowel_keys)   [T_A43][T_A32][T_A31][T_A13]\
                     [T_E43][T_E32][T_E31][T_E13]\
                     [T_I43][T_I32][T_I31][T_I13]\
@@ -155,7 +155,7 @@ store(t_vowel_keys)   [T_A43][T_A32][T_A31][T_A13]\
 c combine all key lists into one large cased keylist
 store(letter_keys) outs(k_keys) outs(t_cons_keys) outs(t_vowel_keys)
 
-store(&CasedKeys) outs(k_keys)
+c store(&CasedKeys) outs(k_keys)
 
 if(&layer = 'caps') + any(k_keys) > index(A_Z_Upper,2)
 
@@ -208,20 +208,20 @@ c CONSONANTS
 
 
     c D = nd, long press for hnd, d
-    + [NCAPS T_ND] > 'nd'
-    + [NCAPS T_HND] > 'hnd'
-    + [NCAPS T_D] > 'd'
-    + [SHIFT NCAPS T_ND] > 'Nd'
-    + [SHIFT NCAPS T_HND] > 'Hnd'
-    + [SHIFT NCAPS T_D] > 'D'
-    + [CAPS T_ND] > 'ND'
-    + [CAPS T_HND] > 'HND'
-    + [CAPS T_D] > 'D'
+    + [NCAPS T_ND] > 'nd' 
+    + [NCAPS T_HND] > 'hnd' 
+    + [NCAPS T_D] > 'd' 
+    + [SHIFT NCAPS T_ND] > 'Nd' 
+    + [SHIFT NCAPS T_HND] > 'Hnd' 
+    + [SHIFT NCAPS T_D] > 'D' 
+    + [CAPS T_ND] > 'ND' 
+    + [CAPS T_HND] > 'HND' 
+    + [CAPS T_D] > 'D' 
 
 
     c g, ng, ngw
 
-        c G = ng
+        c G = ng 
         + [NCAPS T_NG] > 'ng' deadkey(ng)
         + [SHIFT NCAPS T_NG] > 'Ng' deadkey(ng)
         + [CAPS T_NG] > 'NG' deadkey(ng)
@@ -407,12 +407,12 @@ c long press U for u contours
 
 c + [T_ACCENT_FORWARD] > set(accentbehavior = "forward")
 c + [T_ACCENT_BACK] > set(accentbehavior = "back")
-c + [T_ACCENT_RETRO] > set(accentbehavior = "retro")
+c + [T_ACCENT_RETRO] > set(accentbehavior = "retro") 
 
 c    group(accent) using keys
 c        store(accentbehavior) "forward"
 c        store(tonekeys) [T_H][T_L]
-c        if(accentbehavior = "forward") + [T_H] >  use(forward)
+c        if(accentbehavior = "forward") + [T_H] >  use(forward) 
 c        if(accentbehavior = "retro") + any(tonekeys) >  use(retro)
 c        match> 'match'
 c        nomatch > use(main) 'main'
@@ -422,9 +422,9 @@ c    group(forward) using keys
 
 c TODO: refactor this?
 c deadkey acute + vowel = acute vowel
-+ [NCAPS T_H] > '´' deadkey(acute)
++ [NCAPS T_H] > '´' deadkey(acute) 
 + [SHIFT NCAPS T_H] > '´' deadkey(acute)
-+ [CAPS T_H] > '´' deadkey(acute)
++ [CAPS T_H] > '´' deadkey(acute) 
 c    store(vowels) 'aeiouAEIOU'
 c    store(acutes) 'áéíóúÁÉÍÓÚ'
 c     '´' dk(acute)  + any(vowels) > index(acutes,3)
@@ -449,8 +449,8 @@ c    '´' dk(acute) + [CAPS K_U] > 'Ú'
 
 
 c deadkey grave  + vowel = grave vowel
-+ [NCAPS T_L] > '`' deadkey(grave)
-+ [SHIFT NCAPS T_L] > '`' deadkey(grave)
++ [NCAPS T_L] > '`' deadkey(grave) 
++ [SHIFT NCAPS T_L] > '`' deadkey(grave) 
 + [CAPS T_L] > '`' deadkey(grave)
 c    '`' dk(grave) + [NCAPS K_A] > 'à'
 c    '`' dk(grave) + [NCAPS K_E] > 'è'
@@ -485,7 +485,7 @@ c TODO does this also render wrong on an actual device? if so, replace composed 
 '◌̀◌' dk(13) + any(plainvowels) > index(gravevowels, 5) index(plainvowels, 5)
 
 
-store(vowels) 'aeiouAEIOU' 'áéíóúÁÉÍÓÚ' 'àèìòùÀÈÌÒÙ'
+store(vowels) 'aeiouAEIOU' 'áéíóúÁÉÍÓÚ' 'àèìòùÀÈÌÒÙ' 
 store(a_z) outs(a_z_lower) outs(A_Z_Upper) 'áéíóúÁÉÍÓÚ' 'àèìòùÀÈÌÒÙ' dk(kw) dk(ch) dk(chr) dk(ng)
 
 c Retroactive tone application - can put tone backwards on words up to 14 letters long
@@ -493,106 +493,106 @@ c Three copies because this is really a map from store(vowels) to store(acutevow
 c this set has spaces, to work after the lexical model (but not after a manual space, becuase there's no dk(space)
 c this set is activated when you type some letters, see the  model word with the right letters but wrong tones, and then do the tones from there
 c Ex. to type "kúnánj": type [k][u], see [kùnànj], select it, and then double-tap accute twice to get kúnánj
-store(acutevowels) 'áéíóúÁÉÍÓÚ' 'áéíóúÁÉÍÓÚ' 'áéíóúÁÉÍÓÚ'
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]  > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)  ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                    > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                             > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                      > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                               > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                        > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                 > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                          > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                                   > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' '
-any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_H]                                                                                           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) ' '
-any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                                                     > index(acutevowels, 1) dk(vowel) context (2) context(3) ' '
-any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_H]                                                                                                             > index(acutevowels, 1) dk(vowel) context (2) ' '
-any(vowels) ' ' +[SHIFT NCAPS T_H]                                                                                                                       > index(acutevowels, 1) dk(vowel) ' '
+store(acutevowels) 'áéíóúÁÉÍÓÚ' 'áéíóúÁÉÍÓÚ' 'áéíóúÁÉÍÓÚ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]  > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)  ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                    > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                             > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                      > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                               > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                        > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                 > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                          > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                                   > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_H]                                                                                           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) ' ' 
+any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_H]                                                                                                     > index(acutevowels, 1) dk(vowel) context (2) context(3) ' ' 
+any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_H]                                                                                                             > index(acutevowels, 1) dk(vowel) context (2) ' ' 
+any(vowels) ' ' +[SHIFT NCAPS T_H]                                                                                                                       > index(acutevowels, 1) dk(vowel) ' ' 
 
 store(plainvowels) 'aeiouAEIOU' 'aeiouAEIOU' 'aeiouAEIOU'
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]  > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                    > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                             > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                      > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                               > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                        > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                 > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                          > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                   > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' '
-any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_NOTONE]                                                                                           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) ' '
-any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                     > index(plainvowels, 1) dk(vowel) context (2) context(3) ' '
-any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                             > index(plainvowels, 1) dk(vowel) context (2) ' '
-any(vowels) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                                       > index(plainvowels, 1) dk(vowel) ' '
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]  > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                    > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                             > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                      > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                               > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                        > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                 > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                          > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                   > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_NOTONE]                                                                                           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) ' ' 
+any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                     > index(plainvowels, 1) dk(vowel) context (2) context(3) ' ' 
+any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                             > index(plainvowels, 1) dk(vowel) context (2) ' ' 
+any(vowels) ' ' +[SHIFT NCAPS T_NOTONE]                                                                                                                       > index(plainvowels, 1) dk(vowel) ' ' 
 
-store(gravevowels) 'àèìòùÀÈÌÒÙ'  'àèìòùÀÈÌÒÙ'  'àèìòùÀÈÌÒÙ'
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]  > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                    > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                             > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                      > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                               > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                        > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                 > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                          > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' '
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                                   > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' '
-any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_L]                                                                                           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) ' '
-any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                                                     > index(gravevowels, 1) dk(vowel) context (2) context(3) ' '
-any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_L]                                                                                                             > index(gravevowels, 1) dk(vowel) context (2) ' '
-any(vowels) ' ' +[SHIFT NCAPS T_L]                                                                                                                       > index(gravevowels, 1 ) dk(vowel) ' '
+store(gravevowels) 'àèìòùÀÈÌÒÙ'  'àèìòùÀÈÌÒÙ'  'àèìòùÀÈÌÒÙ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]  > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                    > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                             > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                      > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                               > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                        > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                 > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                          > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                                   > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) ' ' 
+any(vowels) any(a_z) any(a_z) any(a_z)  ' ' +[SHIFT NCAPS T_L]                                                                                           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) ' ' 
+any(vowels) any(a_z) any(a_z) ' ' +[SHIFT NCAPS T_L]                                                                                                     > index(gravevowels, 1) dk(vowel) context (2) context(3) ' ' 
+any(vowels) any(a_z)  ' ' +[SHIFT NCAPS T_L]                                                                                                             > index(gravevowels, 1) dk(vowel) context (2) ' ' 
+any(vowels) ' ' +[SHIFT NCAPS T_L]                                                                                                                       > index(gravevowels, 1 ) dk(vowel) ' ' 
 
 
 c this set has no spaces, and only works right after typing letters
 c this set activates when you type all the letters and don't see the right tones in the model, so you do it manually
 c ex: to type "nùkwè": type [n][u][kw][e]. Suggestion bar shows [nùkwèj][nùkwèjnèj][nùkwèjsij]. Use grave accent twice to get "nùkwè"
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]  > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                    > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                             > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                      > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                               > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                        > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                 > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                          > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                                   > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5)' '
-any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_H]                                                                                           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4)
-any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                                                     > index(acutevowels, 1) dk(vowel) context (2) context(3)
-any(vowels) any(a_z)  + [SHIFT NCAPS T_H]                                                                                                             > index(acutevowels, 1) dk(vowel) context (2)
-any(vowels) + [SHIFT NCAPS T_H]                                                                                                                       > index(acutevowels, 1) dk(vowel)
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]  > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)  
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                    > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                             > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                      > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                               > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                        > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                 > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                          > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                                   > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) context(5)' ' 
+any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_H]                                                                                           > index(acutevowels, 1) dk(vowel) context (2) context(3) context(4) 
+any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_H]                                                                                                     > index(acutevowels, 1) dk(vowel) context (2) context(3) 
+any(vowels) any(a_z)  + [SHIFT NCAPS T_H]                                                                                                             > index(acutevowels, 1) dk(vowel) context (2) 
+any(vowels) + [SHIFT NCAPS T_H]                                                                                                                       > index(acutevowels, 1) dk(vowel) 
 
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]  > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                    > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                             > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                      > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                               > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                        > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                 > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                          > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6)
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]  > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                    > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                             > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                      > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                               > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                        > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                 > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                          > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) 
 any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                                   > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) context(5)
-any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_NOTONE]                                                                                           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4)
-any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                                                     > index(plainvowels, 1) dk(vowel) context (2) context(3)
-any(vowels) any(a_z)  + [SHIFT NCAPS T_NOTONE]                                                                                                             > index(plainvowels, 1) dk(vowel) context (2)
-any(vowels) + [SHIFT NCAPS T_NOTONE]                                                                                                                       > index(plainvowels, 1) dk(vowel)
+any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_NOTONE]                                                                                           > index(plainvowels, 1) dk(vowel) context (2) context(3) context(4) 
+any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_NOTONE]                                                                                                     > index(plainvowels, 1) dk(vowel) context (2) context(3) 
+any(vowels) any(a_z)  + [SHIFT NCAPS T_NOTONE]                                                                                                             > index(plainvowels, 1) dk(vowel) context (2) 
+any(vowels) + [SHIFT NCAPS T_NOTONE]                                                                                                                       > index(plainvowels, 1) dk(vowel) 
 
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]  > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                    > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                             > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                      > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                               > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                        > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                 > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7)
-any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                          > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6)
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]  > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) context(14) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) context(13) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                    > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) context(12) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                             > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) context(11) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                      > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) context(10) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                               > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) context(9) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                        > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) context(8) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                 > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) context(7) 
+any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                          > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5) context(6) 
 any(vowels) any(a_z) any(a_z) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                                   > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) context(5)
-any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_L]                                                                                           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4)
-any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                                                     > index(gravevowels, 1) dk(vowel) context (2) context(3)
-any(vowels) any(a_z)  + [SHIFT NCAPS T_L]                                                                                                             > index(gravevowels, 1) dk(vowel) context (2)
+any(vowels) any(a_z) any(a_z) any(a_z)  + [SHIFT NCAPS T_L]                                                                                           > index(gravevowels, 1) dk(vowel) context (2) context(3) context(4) 
+any(vowels) any(a_z) any(a_z) + [SHIFT NCAPS T_L]                                                                                                     > index(gravevowels, 1) dk(vowel) context (2) context(3) 
+any(vowels) any(a_z)  + [SHIFT NCAPS T_L]                                                                                                             > index(gravevowels, 1) dk(vowel) context (2) 
 any(vowels) + [SHIFT NCAPS T_L]                                                                                                                       > index(gravevowels, 1) dk(vowel)
 
 
 c At the context start, even though you're in shift layer, accents work as a forward deadkey
-Nul + [SHIFT NCAPS T_H] > '´' deadkey(acute)
+Nul + [SHIFT NCAPS T_H] > '´' deadkey(acute) 
 Nul + [SHIFT NCAPS T_L] > '`' deadkey(grave)
 
 c or after a manually typed space,
@@ -606,21 +606,21 @@ match > use(straydeadkey)
 
 group(straydeadkey)
 
-    c deadkey + consonant = just the consonant, ´ gets deleted
+    c deadkey + consonant = just the consonant, ´ gets deleted    
     '´' dk(acute) any(cons)                     > context(3)                        dk(vowel)
     '´' dk(acute) any(cons) any(cons)           > context(3) context(4)             dk(vowel)
     '´' dk(acute) any(cons) any(cons) any(cons) > context(3) context(4) context(5)  dk(vowel)
-
+    
     c deadkey + consonant = just the consonant, ` gets deleted
     '`' dk(grave) any(cons)                     > context(3)                        dk(vowel)
     '`' dk(grave) any(cons) any(cons)           > context(3) context(4)             dk(vowel)
     '`' dk(grave) any(cons) any(cons) any(cons) > context(3) context(4) context(5)  dk(vowel)
-
+    
     c include deadkeys for some two letter keys   (ch, ng, kw, chr)
     store(deadkeys) dk(kw) dk(ch) dk(chr) dk(ng)
     '´' dk(acute) any(cons) any(cons)           any(deadkeys) > context(3) context(4) context(5)            dk(vowel)
     '´' dk(acute) any(cons) any(cons) any(cons) any(deadkeys) > context(3) context(4) context(5) context(6) dk(vowel)
     '`' dk(grave) any(cons) any(cons)           any(deadkeys) > context(3) context(4) context(5)            dk(vowel)
     '`' dk(grave) any(cons) any(cons) any(cons) any(deadkeys) > context(3) context(4) context(5) context(6) dk(vowel)
-
-
+    
+    
