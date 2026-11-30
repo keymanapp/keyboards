@@ -43,7 +43,7 @@ store(jongseong)   U+11A8 U+11A9 U+11AA U+11AB U+11AC U+11AD U+11AE U+11AF \
 
 group(main) using keys
 
-c Choseong - Sylable-initial consonants
+c Choseong - Syllable-initial consonants
 + any(choseongSK) > use(g_choseong)
 any(choseong) + any(choseongSK) > context use(g_choseong)
 
@@ -51,7 +51,7 @@ c Jungseong - Vowels
 any(choseong) + any(jungseongSK) > context use(g_jungseong)
 any(choseong) any(jungseong) + any(jungseongSK) > context use(g_jungseong)
 
-c Jongseong - Sylable-final consonants
+c Jongseong - Syllable-final consonants
 any(choseong) any(jungseong) + any(jongseongSK) > context use(g_jongseong)
 any(choseong) any(jungseong) any(jongseong) + any(jongseongSK) > context use(g_jongseong)
 
@@ -61,9 +61,9 @@ any(jongseong) + any(choseongSK) > context beep
 any(choseong) any(choseong) + any(choseongSK) > context beep
 
 c Combining jamo
-c store(jamo_combine) 'jamo_combine.dll:jamo_combine'
+
 + ' ' > use(jamo_combine) dk(space)
-dk(space)+' '>' '
+dk(space) + ' ' > ' '
 
 c Other characters
 store(punct_or_number) '1234567890!@#$%^&*()-=_+`~[]{}\|;:",./<>?' "'"
@@ -582,6 +582,7 @@ group(jamo_combine)
   U+1111 any(JV) any(JT) > context(2) context(3) use(JV1111)
   U+1112 any(JV)         > context(2) use(JV1112)
   U+1112 any(JV) any(JT) > context(2) context(3) use(JV1112)
+  nomatch > ' '
 
 group(JV1100)
   any(JV) > index(JLVS1100, 1)
