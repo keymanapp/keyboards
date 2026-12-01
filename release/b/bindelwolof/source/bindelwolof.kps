@@ -7,12 +7,12 @@
   <Options>
     <ReadMeFile>readme.htm</ReadMeFile>
     <LicenseFile>..\LICENSE.md</LicenseFile>
-    <WelcomeFile>welcome.htm</WelcomeFile>
+    <WelcomeFile>welcome\welcome.htm</WelcomeFile>
     <FollowKeyboardVersion/>
   </Options>
   <Info>
     <Name URL="">BindelWolof</Name>
-    <Copyright URL="">© 2025-2026 Serigne Mbacké Madina Gueye</Copyright>
+    <Copyright URL="">© Serigne Mbacké Madina Gueye</Copyright>
     <Author URL="mailto:taaluboromadina@gmail.com">Serigne Mbacké Madina Gueye (Mafaatihul Bishri)</Author>
     <Description URL="">Clavier pour écrire le wolof en Ajami (wolofal) selon la méthode Mafatihul Bishri : toutes les consonnes propres au wolof (p, c, g, ñ, ŋ et les prénasales mb, nd, nj, ng, nq), les neuf timbres vocaliques et les signes diacritiques, ainsi que les caractères nécessaires à la saisie des qasidas. Keyboard for writing Wolof in Ajami (Arabic script), following the Mafatihul Bishri orthography.</Description>
   </Info>
@@ -49,37 +49,43 @@
     </File>
     <File>
       <Name>readme.htm</Name>
-      <Description>Présentation (français)</Description>
-      <CopyLocation>0</CopyLocation>
-      <FileType>.htm</FileType>
-    </File>
-    <File>
-      <Name>ReadmeWolof.htm</Name>
-      <Description>Présentation (wolof)</Description>
+      <Description>Readme (English, français, wolofal)</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.htm</FileType>
     </File>
     <File>
       <Name>welcome\welcome.htm</Name>
-      <Description>Guide de démarrage (français)</Description>
+      <Description>Welcome (English, français, wolofal)</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.htm</FileType>
     </File>
     <File>
-      <Name>welcome\WelcomWolof.htm</Name>
-      <Description>Guide de démarrage (wolof)</Description>
+      <Name>welcome\bindelwolof_desktop_default.png</Name>
+      <Description>Layout: default</Description>
       <CopyLocation>0</CopyLocation>
-      <FileType>.htm</FileType>
+      <FileType>.png</FileType>
     </File>
     <File>
-      <Name>SenBishri.ttf</Name>
-      <Description>Police SenBishri</Description>
+      <Name>welcome\bindelwolof_desktop_shift.png</Name>
+      <Description>Layout: shift</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.png</FileType>
+    </File>
+    <File>
+      <Name>welcome\bindelwolof_phone.png</Name>
+      <Description>Layout: phone</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.png</FileType>
+    </File>
+    <File>
+      <Name>..\..\..\shared\fonts\arab\senbishri\SenBishri.ttf</Name>
+      <Description>Font SenBishri</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.ttf</FileType>
     </File>
     <File>
-      <Name>OFL-SenAjami4-SenBishri.txt</Name>
-      <Description>Licence de la police SenBishri (SIL OFL 1.1)</Description>
+      <Name>..\..\..\shared\fonts\arab\senbishri\OFL.txt</Name>
+      <Description>SenBishri font license (SIL OFL 1.1)</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.txt</FileType>
     </File>
@@ -90,8 +96,8 @@
       <ID>bindelwolof</ID>
       <Version>2.2.0</Version>
       <RTL>True</RTL>
-      <OSKFont>SenBishri.ttf</OSKFont>
-      <DisplayFont>SenBishri.ttf</DisplayFont>
+      <OSKFont>..\..\..\shared\fonts\arab\senbishri\SenBishri.ttf</OSKFont>
+      <DisplayFont>..\..\..\shared\fonts\arab\senbishri\SenBishri.ttf</DisplayFont>
       <Languages>
         <Language ID="ar-DZ">Arabic (Algeria)</Language>
         <Language ID="wo-Arab">Wolof</Language>

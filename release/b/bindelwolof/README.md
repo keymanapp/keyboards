@@ -1,7 +1,7 @@
 BindelWolof keyboard
 ====================
 
-© 2025-2026 Serigne Mbacké Madina Gueye (Mafaatihul Bishri)
+© Serigne Mbacké Madina Gueye (Mafaatihul Bishri)
 
 Description
 -----------
@@ -19,6 +19,7 @@ adaptation of SenAjami4 that draws the câ' (U+0685) with the dot of the jîm.
 
 Links
 -----
+https://keyman.com/keyboards/bindelwolof
 
 Copyright
 ---------
