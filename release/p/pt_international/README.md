@@ -1,9 +1,7 @@
 Portuguese (International) keyboard
 ==============
 
-© 2024 SIL Global
-
-Version 1.0
+© SIL Global
 
 Description
 -----------

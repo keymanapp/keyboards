@@ -2,7 +2,7 @@ Boonkit (SIL) Keyboard Data
 -------------
 
 * Name:           Boonkit (SIL)
-* Copyright:      (C) SIL International
+* Copyright:      (C) SIL Global
 * BCP-47 codes:   nod-Lana
 
 Description

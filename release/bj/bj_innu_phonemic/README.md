@@ -1,9 +1,7 @@
 Innu (Phonemic) keyboard
 ==============
 
-© 2005-2020 Bill Jancewicz
-
-Version 1.1
+© Bill Jancewicz
 
 Description
 -----------

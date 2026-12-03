@@ -12,7 +12,6 @@ Details
 - License : MIT
 - Author : SOSA Developments
 - Platforms: Mobile, Tablet, Android, iOS
-- Version : 1.0
 
 Features
 --------

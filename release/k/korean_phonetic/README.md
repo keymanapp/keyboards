@@ -1,9 +1,7 @@
 Korean Phonetic keyboard
 ==============
 
-© SIL International
-
-Version 2.0
+© SIL Global
 
 Description
 -----------

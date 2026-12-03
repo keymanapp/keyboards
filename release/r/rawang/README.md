@@ -1,9 +1,7 @@
 Rawang keyboard
 ==============
 
-(c) 2007-2021 R.James
-
-Version 1.6
+(c) R.James
 
 Description
 -----------

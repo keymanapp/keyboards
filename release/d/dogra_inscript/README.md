@@ -1,8 +1,6 @@
 dogra_inscript keyboard
 ==============
 
-Version 1.0.0
-
 Description
 -----------
 This keyboard is designed for the Dogri language, using the Dogra script with an Inscript layout.

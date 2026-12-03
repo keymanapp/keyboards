@@ -1,7 +1,7 @@
 Serbian (Cyrillic) Basic keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------
