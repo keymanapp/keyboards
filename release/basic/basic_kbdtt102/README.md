@@ -1,9 +1,7 @@
 Tatar Basic keyboard
 ==============
 
-© SIL International
-
-Version 1.1.1
+© SIL Global
 
 Description
 -----------

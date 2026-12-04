@@ -1,7 +1,7 @@
 Fulfulde Latin (QWERTY) keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 
 Description

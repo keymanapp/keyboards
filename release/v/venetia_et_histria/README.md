@@ -1,9 +1,7 @@
 Venetia et Histria keyboard
 ==============
 
-© 2007-2020 Paul Durdin and Fabio Lazarin
-
-Version 2.0
+© Paul Durdin and Fabio Lazarin
 
 Description
 -----------

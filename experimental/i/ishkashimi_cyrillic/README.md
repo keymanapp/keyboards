@@ -1,9 +1,7 @@
 Ishkashimi Cyrillic Keyboard
 ==============
 
-© 2020 Tajik International Cultural Relations Organisation
-
-Version 1.0
+© Tajik International Cultural Relations Organisation
 
 Description
 -----------
