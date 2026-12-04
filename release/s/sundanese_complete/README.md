@@ -1,9 +1,7 @@
 Complete Standard Sundanese
 ===========================
 
-© 2026 Mahesa Muhammad Elba; based on Sunda Baku © 2020–2025 Ilham Nurwansah
-
-Version 1.0
+© Mahesa Muhammad Elba
 
 Description
 -----------

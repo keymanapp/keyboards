@@ -12,7 +12,7 @@ are unchanged.
 </p>
 
 <h2>Desktop Keyboard Layout</h2>
-<div id='osk' data-states='default shift alt'>
+<div id='osk' data-states='default shift rightalt'>
 </div>
 
 <h2>Additional characters</h2>
@@ -22,15 +22,15 @@ are unchanged.
 <tr><td>Shift + S</td><td>ᮯ</td><td>sya</td></tr>
 <tr><td>Shift + M</td><td>ᮬ</td><td>subjoined ma (Old Sundanese)</td></tr>
 <tr><td>Shift + W</td><td>ᮭ</td><td>subjoined wa (Old Sundanese)</td></tr>
-<tr><td>Alt + R</td><td>ᮻ</td><td>reu</td></tr>
-<tr><td>Alt + L</td><td>ᮼ</td><td>leu</td></tr>
-<tr><td>Alt + B</td><td>ᮽ</td><td>bha</td></tr>
-<tr><td>Alt + K</td><td>ᮾ</td><td>final k</td></tr>
-<tr><td>Alt + M</td><td>ᮿ</td><td>final m</td></tr>
-<tr><td>Alt + A</td><td>ᮺ</td><td>avagraha</td></tr>
-<tr><td>Alt + 1 … 8</td><td>᳀ ᳁ ᳂ ᳃ ᳄ ᳅ ᳆ ᳇</td><td>bindu</td></tr>
+<tr><td>Right Alt + R</td><td>ᮻ</td><td>reu</td></tr>
+<tr><td>Right Alt + L</td><td>ᮼ</td><td>leu</td></tr>
+<tr><td>Right Alt + B</td><td>ᮽ</td><td>bha</td></tr>
+<tr><td>Right Alt + K</td><td>ᮾ</td><td>final k</td></tr>
+<tr><td>Right Alt + M</td><td>ᮿ</td><td>final m</td></tr>
+<tr><td>Right Alt + A</td><td>ᮺ</td><td>avagraha</td></tr>
+<tr><td>Right Alt + 1 … 8</td><td>᳀ ᳁ ᳂ ᳃ ᳄ ᳅ ᳆ ᳇</td><td>bindu</td></tr>
 </table>
-<p>On a Mac, use Option instead of Alt.</p>
+<p>Right Alt is also labelled AltGr on some keyboards. On a Mac, use the right Option key.</p>
 
 <h2>Pasangan or pamaéh</h2>
 <p>A consonant without a vowel can be written in two ways. Type the consonant, then
