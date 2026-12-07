@@ -1,6 +1,6 @@
 Colville-Okanagan Keyboard Change History
 ====================
 
-1.0 (2023-12-06)
+2.0 (2026-12-07)
 ----------------
 * Created by Tony Mattina
