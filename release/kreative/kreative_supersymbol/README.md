@@ -1,8 +1,6 @@
 Kreative SuperSymbol keyboard
 ==============
 
-Version 1.1
-
 Description
 -----------
 Type every character in Adobe and Mac OS Symbol encodings.

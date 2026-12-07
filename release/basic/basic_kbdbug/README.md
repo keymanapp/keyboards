@@ -1,9 +1,7 @@
 Buginese Basic keyboard
 ==============
 
-(c) 2018 SIL International
-
-Version 1.0
+(c) SIL Global
 
 Description
 -----------
