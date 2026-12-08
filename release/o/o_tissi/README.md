@@ -1,9 +1,7 @@
 Ó tissi keyboard
 ==============
 
-© 2020-2021 Indigenous Language Network
-
-Version 2.0
+© Indigenous Language Network
 
 Description
 -----------

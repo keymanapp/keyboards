@@ -1,7 +1,7 @@
 Lamkaang Keyboard
 =====================
 
-Copyright (c) 2021-2022 Lamkaang Community
+Copyright (c) Lamkaang Community
 
 
 __DESCRIPTION__

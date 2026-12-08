@@ -1,7 +1,7 @@
 Vithkuqi keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

@@ -366,7 +366,8 @@ produces <samp>க்த்</samp>.
 </tr>
 </thead>
 <tbody>
-<tr> <td><kbd>,</kbd><kbd>.</kbd></td> <td><samp>..</samp></td> <td>Double DanDaa</td></tr>
+<tr> <td><kbd>.</kbd><kbd>.</kbd></td> <td><samp>।</samp></td> <td>DanDaa</td></tr>
+<tr> <td><kbd>.</kbd><kbd>,</kbd> / <kbd>,</kbd><kbd>.</kbd></td> <td><samp>॥</samp></td> <td>Double DanDaa</td></tr>
 <tr> <td><kbd>-</kbd><kbd>-</kbd></td> <td><samp>–</samp></td> <td>En Dash</td></tr>
 <tr> <td><kbd>-</kbd><kbd>-</kbd><kbd>-</kbd></td> <td><samp>—</samp></td> <td>Em Dash</td></tr>
 </tbody>

@@ -1,9 +1,7 @@
 Bangla Probhat keyboard
 ==============
 
-© 2007-2018 Arun Sarkar
-
-Version 1.1
+© Arun Sarkar
 
 Description
 -----------

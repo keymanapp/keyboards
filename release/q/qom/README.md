@@ -1,9 +1,7 @@
 Qom keyboard
 ==============
 
-© 2020 Latinoamérica Habla
-
-Version 1.2
+© Latinoamérica Habla
 
 Description
 -----------

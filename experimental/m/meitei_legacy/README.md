@@ -1,9 +1,7 @@
 Meitei (Legacy) keyboard
 ==============
 
-© 2019 SIL International
-
-Version 0.1
+© SIL Global
 
 Description
 -----------

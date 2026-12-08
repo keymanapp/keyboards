@@ -1,8 +1,6 @@
 # Devanagari Phonetic (SIL) Keyboard
 
-Copyright (C) 2002-2020 SIL International
-
-Version 1.4
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 A Devanagari keyboard layout where each Devanagari letter is mapped as closely as possible to a corresponding key on the US English keyboard.

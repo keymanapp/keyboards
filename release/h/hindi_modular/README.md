@@ -1,9 +1,7 @@
 Hindi Modular keyboard
 ==============
 
-© 2006-2020 Arun Sarkar
-
-Version 1.1
+© Arun Sarkar
 
 Description
 -----------

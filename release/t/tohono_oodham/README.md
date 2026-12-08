@@ -1,9 +1,7 @@
 Tohono O'odham Keyboard
 =====================
 
-Copyright (C) 2018-2020 James Wyly
-
-Version 1.0.2
+Copyright (C) James Wyly
 
 __DESCRIPTION__
 This keyboard is used for the language of the Tohono O'odham people.
