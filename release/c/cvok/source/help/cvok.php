@@ -7,8 +7,8 @@
 <head>
   <style type="text/css">
     table { border-collapse: collapse }
-    td { border: solid 1px #c0c0c0; font: 1.2em Charis SIL; width: 1.5em; text-align: center; cursor: default }
-    th { border: solid 1px #c0c0c0; font: bold 1.2em Charis SIL; width: 1.5em; background: #c0c0c0 }
+    td { border: solid 1px #c0c0c0; font: 1.2em Charis; width: 1.5em; text-align: center; cursor: default }
+    th { border: solid 1px #c0c0c0; font: bold 1.2em Charis; width: 1.5em; background: #c0c0c0 }
   </style>
 
   <script type='text/javascript'><!--
@@ -80,7 +80,7 @@
 <body onload='javascript:loaded()'>       
 
 <p>This package installs the cvok keyboard on your computer.
-It also installs the Charis SIL font, a font that has all the characters needed for Colville-Okanagan.
+It also installs the Charis font, a font that has all the characters needed for Colville-Okanagan.
 A Windows font that has almost all the needed characters is Lucida Sans Unicode.
 Select one of these fonts when entering data in your word processor.</p>
 <p>This page explains how to:</p>
