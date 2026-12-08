@@ -1,4 +1,8 @@
 # greek\_polytonic\_plus Change History
+
+## 2.0.1 (2026-12-07)
+* Deprecate grkpoly2 keyboard
+
 ## 2.0 (2024-10-26)
 * Created by David J. Perry
 * Renamed Greek Polytonic Plus (version 1 was called Greek Polytonic Unicode).
