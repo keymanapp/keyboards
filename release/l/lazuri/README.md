@@ -2,9 +2,7 @@ Keyboard Data
 -------------
 
 * Name:           Lazca (Lazuri) Klavye
-* Copyright:      (C) 2017-2020 HERdilDER Derneği
-* Version:        2.3.2
-* Keyman Version: 11.0
+* Copyright:      (C) HERdilDER Derneği
 * BCP-47 codes:   lzz-Latn
 
 Description

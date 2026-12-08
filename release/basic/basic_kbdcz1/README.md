@@ -1,7 +1,7 @@
 Czech (QWERTY) Basic keyboard
 ==============
 
-(c) 2009-2022 SIL International
+(c) SIL Global
 
 Description
 -----------

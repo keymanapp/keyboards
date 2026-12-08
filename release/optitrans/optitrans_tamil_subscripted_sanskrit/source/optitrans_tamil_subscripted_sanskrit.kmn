@@ -4,7 +4,7 @@ store(&TARGETS) 'any'
 store(&COPYRIGHT) '© Sanskrit Coders'
 store(&MESSAGE) 'An OPTITRANS-based Tamil-subscripted Sanskrit keyboard (see tamil_subscripted.toml).'
 store(&KMW_HELPTEXT) 'Uses Unshifted, Shifted layouts.'
-store(&KEYBOARDVERSION) '1.0.0'
+store(&KEYBOARDVERSION) '1.0.1'
 store(&BITMAP) 'optitrans_tamil_subscripted_sanskrit.ico'
 store(&VISUALKEYBOARD) 'optitrans_tamil_subscripted_sanskrit.kvks'
 store(&LAYOUTFILE) 'optitrans_tamil_subscripted_sanskrit.keyman-touch-layout'
@@ -13,13 +13,14 @@ begin Unicode	>	use(main)
 group(main) using keys
 
 
-c Punctuation. Tamil-subscripted uses ASCII full stops for dandas
-c (tamil_subscripted.toml: । -> ".", ॥ -> ".."), so no danda rules are needed.
+c Punctuation (dandas mirroring optitrans_kannada_sanskrit)
+"." + "."	>	"।"	c twice for DANDA
+"." + ","	>	"॥"	c DOUBLE DANDA
+"," + "."	>	"॥"	c DOUBLE DANDA
 "-" + "-"	>	U+2013	c hyphen twice for EN DASH
 U+2013 + "-"	>	U+2014	c three times for EM DASH
 ">" + ">"	>	"→"
 "<" + "<"	>	"←"
-"," + "."	>	".."	c DOUBLE DANDA (tamil_subscripted.toml)
 
 c Vedic accents (script-independent, mirrored from optitrans_kannada_sanskrit)
 "'" + "'"	>	"᳓"	c VEDIC KARSHANA, used for UDATTA - ''

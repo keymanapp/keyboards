@@ -1,8 +1,8 @@
 LIBTRALO Keyboard
 =====================
 
-Copyright (C) 2008-2025 SIL Global
-Copyright (C) 1999-2003 Mark A. Konrad
+Copyright (C) SIL Global
+Copyright (C) Mark A. Konrad
 
 __DESCRIPTION__
 

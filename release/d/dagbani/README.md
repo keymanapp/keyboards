@@ -1,7 +1,7 @@
 Dagbani keyboard based on US
 ==============
 
-©2021-2022 SIL International
+© SIL Global
 
 
 Description

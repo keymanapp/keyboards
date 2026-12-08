@@ -1,8 +1,7 @@
 Cook Islands Maori keyboard
 ==============
 
-© 2020-2022 Yuri Oh and Victoria Quint
-
+© Yuri Oh and Victoria Quint
 
 Description
 -----------

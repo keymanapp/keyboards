@@ -1,9 +1,7 @@
 Portuguese Azerty keyboard
 ==============
 
-(c) SIL International
-
-Version 1.0
+© SIL Global
 
 Description
 -----------

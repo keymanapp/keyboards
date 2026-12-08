@@ -1,9 +1,7 @@
 Yorùbá 8 keyboard
 ==============
 
-(c) 2012-2019 SIL International
-
-Version 1.1
+(c) SIL Global
 
 Description
 -----------

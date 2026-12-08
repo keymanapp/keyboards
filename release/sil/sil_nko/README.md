@@ -1,7 +1,7 @@
 N'Ko (SIL) keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

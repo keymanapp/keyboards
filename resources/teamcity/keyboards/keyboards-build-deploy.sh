@@ -10,6 +10,8 @@ THIS_SCRIPT="$(readlink -f "${BASH_SOURCE[0]}")"
 . "${THIS_SCRIPT%/*}/../../../resources/builder.inc.sh"
 ## END STANDARD BUILD SCRIPT INCLUDE
 
+. "${THIS_SCRIPT_PATH}/node-version.inc.sh"
+
 ################################ Main script ################################
 
 builder_describe \
@@ -34,6 +36,7 @@ export RSYNC_DEST
 
 function do_build() {
   builder_echo "Building all keyboards"
+  select_node_version
   "${REPO_ROOT}/build.sh"
   builder_echo "Finished building all keyboards"
 }

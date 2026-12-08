@@ -1,7 +1,7 @@
 Dzongkha Basic keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------
