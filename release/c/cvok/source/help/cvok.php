@@ -98,5 +98,5 @@ Select one of these fonts when entering data in your word processor.</p>
 
 <br />
 
-<p>Note: When the cursor is over any of the symbols (or symbol sequences) in the white rows, their Unicode values are displayed.<p> </p>
+<p>Note: When the cursor is over any of the symbols (or symbol sequences) in the white rows, their Unicode values are displayed.</p>
       
