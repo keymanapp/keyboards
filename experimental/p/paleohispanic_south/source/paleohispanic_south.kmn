@@ -1,0 +1,70 @@
+c Southern Paleohispanic keyboard (positional, QWERTY layout)
+c Code points of Unicode proposal L2/22-147 (U+10240..U+10276). NOT yet encoded in Unicode.
+c Base = plain sign | Shift = marked sign (additional stroke) | AltGr = third variant
+
+store(&VERSION) '10.0'
+store(&NAME) 'Southern Paleohispanic'
+store(&COPYRIGHT) '© SIL Global'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'any'
+store(&CAPSALWAYSOFF) '1'
+store(&KMW_RTL) '1'
+store(&VISUALKEYBOARD) 'paleohispanic_south.kvks'
+store(&LAYOUTFILE) 'paleohispanic_south.keyman-touch-layout'
+
+begin Unicode > use(main)
+group(main) using keys
++ [K_Q] > U+1025D   c TI
++ [SHIFT K_Q] > U+1025C   c TI WITH ADDITIONAL STROKE
++ [K_W] > U+1026F   c S48
++ [K_E] > U+10241   c E
++ [K_R] > U+10267   c R1
++ [SHIFT K_R] > U+10266   c R1 WITH ADDITIONAL STROKE
++ [RALT K_R] > U+10274   c S81
++ [K_T] > U+1025B   c TE
++ [SHIFT K_T] > U+1025A   c TE WITH ADDITIONAL STROKE
++ [K_Y] > U+10268   c R2
++ [SHIFT K_Y] > U+10271   c S62
++ [K_U] > U+10244   c U
++ [K_I] > U+10242   c I
++ [K_O] > U+10243   c O
++ [K_P] > U+1024A   c BI
++ [SHIFT K_P] > U+10249   c S87
++ [K_A] > U+10240   c A
++ [K_S] > U+1026B   c S2
++ [SHIFT K_S] > U+1026A   c S2 WITH ADDITIONAL STROKE
++ [RALT K_S] > U+10269   c S1
++ [K_D] > U+10260   c TU
++ [SHIFT K_D] > U+1025F   c TU WITH ADDITIONAL STROKE
++ [RALT K_D] > U+1025E   c TO
++ [K_F] > U+10246   c BA
++ [SHIFT K_F] > U+10245   c BA WITH DOT
++ [K_G] > U+10254   c KI
++ [SHIFT K_G] > U+10253   c KI WITH ADDITIONAL STROKE
++ [K_H] > U+1024D   c PU-BU
++ [K_J] > U+10256   c KO
++ [SHIFT K_J] > U+10255   c KO WITH ADDITIONAL STROKE
++ [RALT K_J] > U+10257   c KU-GU WITH ADDITIONAL STROKE
++ [K_K] > U+10250   c KA
++ [SHIFT K_K] > U+1024F   c KA WITH ADDITIONAL STROKE
++ [RALT K_K] > U+1024E   c KA WITH TWO ADDITIONAL STROKES
++ [K_L] > U+10262   c L
++ [SHIFT K_L] > U+10261   c L WITH DOT
++ [RALT K_L] > U+10272   c S64
++ [K_Z] > U+1026E   c S45-2
++ [SHIFT K_Z] > U+1026D   c S45-4
++ [RALT K_Z] > U+1026C   c S42
++ [K_X] > U+10259   c TA
++ [SHIFT K_X] > U+10258   c TA WITH ADDITIONAL STROKE
++ [K_C] > U+10252   c KE
++ [SHIFT K_C] > U+10251   c KE WITH ADDITIONAL STROKE
++ [RALT K_C] > U+10270   c S50
++ [K_V] > U+1024C   c BO
++ [SHIFT K_V] > U+1024B   c BO WITH TWO ADDITIONAL STROKES
++ [K_B] > U+10248   c BE
++ [SHIFT K_B] > U+10247   c BE WITH ADDITIONAL STROKE
++ [K_N] > U+10265   c N
++ [SHIFT K_N] > U+10264   c N WITH ADDITIONAL STROKE
++ [RALT K_N] > U+10263   c N WITH ADDITIONAL STROKES AND DOTS
++ [K_M] > U+10275   c S83
++ [SHIFT K_M] > U+10273   c S80
