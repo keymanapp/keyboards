@@ -1,7 +1,7 @@
 Mitterhofer keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

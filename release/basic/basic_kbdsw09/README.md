@@ -1,7 +1,7 @@
 Sinhala - Wij 9 Basic keyboard
 ==============
 
-(c) SIL International
+(c) SIL Global
 
 Description
 -----------

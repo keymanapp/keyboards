@@ -1,9 +1,7 @@
 Tibetan (PRC) - Updated Basic keyboard
 ==============
 
-(c) 2008-2019 SIL International
-
-Version 1.1
+(c) SIL Global
 
 Description
 -----------

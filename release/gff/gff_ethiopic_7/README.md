@@ -1,9 +1,7 @@
 Ethiopic GFF keyboard
 =====================
 
-Copyright (C) 2015 GFF Frontier Foundation, Tavultesoft
-
-Version 1.0
+Copyright (C) GFF Frontier Foundation, Tavultesoft
 
 A generic phonetic keyboard for Ethiopic.
 
