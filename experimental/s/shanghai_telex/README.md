@@ -3,7 +3,7 @@ Shanghai Telex keyboard
 
 Description
 -----------
-Shanghai Telex keyboard for Script of the National Language for Wu Ğồ-Nhủ Koâc-Nhủ-Zự
+Shanghai Telex keyboard for Script of the National Language for Wu Ğồ-Nhũ Koâc-Nhũ-Zự
 
 Links
 -----
