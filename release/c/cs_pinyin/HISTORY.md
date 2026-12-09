@@ -1,9 +1,11 @@
 CS Pinyin Change History
 =======================
 
-1.4.2 (3 Nov 2026)
+1.4.2 (9 Dec 2026)
 -----------------
 * Add arm64 build for IMX, KeymanIMX.arm64.dll
+* Move the Windows executables and DLLs source to the main [keyman
+  repo](https://github.com/keymanapp/keyman) 
 
 1.4.1 (6 May 2025)
 ------------------
