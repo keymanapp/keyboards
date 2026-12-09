@@ -1,83 +1,13 @@
 <?php 
   $pagename = 'Colville-Okanagan Keyboard Help';
   $pagetitle = $pagename;
-  // Header we will tidy up later  
-  require_once('header.php');
-?>
-<head>
-  <style type="text/css">
+  $pagestyle = <<<END
     table { border-collapse: collapse }
     td { border: solid 1px #c0c0c0; font: 1.2em Charis; width: 1.5em; text-align: center; cursor: default }
     th { border: solid 1px #c0c0c0; font: bold 1.2em Charis; width: 1.5em; background: #c0c0c0 }
-  </style>
-
-  <script type='text/javascript'><!--
-    var divinfo = null;
-                           
-    function getpageoffset(elem)
-    {
-      var res = {x: 0, y: 0};
-      while(elem != null)
-      {
-        res.x += elem.offsetLeft;
-        res.y += elem.offsetTop;
-        elem = elem.offsetParent;
-      }
-      return res;
-    }
-    
-    function trim(s)
-    {
-      var i = 0, j = s.length-1, t = '';
-      while(i < s.length && s.charCodeAt(i) <= 32) i++;
-      while(j >= 0 && s.charCodeAt(j) <= 32) j--;
-      while(i <= j) t += s.charAt(i++);
-      return t;
-    }
-    
-    function tdmouseover(e)
-    {
-      var se = this;
-      with(getpageoffset(se))
-      {
-        divinfo.style.left = x + 4 + 'px';
-        divinfo.style.top = y + se.offsetHeight + 4 + 'px';
-      }
-      var s = '', t = trim(se.innerHTML);
-      //alert(t);
-      
-      if(t == '&nbsp;') return false;
-      
-      for(var i = 0; i < t.length; i++)
-      {                   
-        var v = t.charCodeAt(i);
-        ch = v.toString(16).toUpperCase();
-        while(ch.length < 4) ch='0'+ch;
-        if(s != '') s += ' ';
-        s += 'U+'+ch;
-      }
-      divinfo.innerHTML = s + ' ' + t; //se.innerHTML;
-      divinfo.style.display = 'block';
-    }
-    function tdmouseout(e)
-    {
-      divinfo.style.display = 'none';
-    }
-    
-    function loaded()
-    {
-      var tds = document.getElementsByTagName('td');
-      for(var i = 0; i < tds.length; i++)
-      {
-        if(tds[i].className.indexOf('noinfo') >= 0) continue;
-        tds[i].onmouseover = tdmouseover;
-        tds[i].onmouseout = tdmouseout;
-      }
-      divinfo = document.getElementById('info');
-    } 
-  //--></script>
-</head>
-<body onload='javascript:loaded()'>       
+END;
+  require_once('header.php');
+?>
 
 <p>This package installs the cvok keyboard on your computer.
 It also installs the Charis font, a font that has all the characters needed for Colville-Okanagan.
