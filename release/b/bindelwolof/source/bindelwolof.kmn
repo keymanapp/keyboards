@@ -5,8 +5,8 @@ c Développement : Mafaatihul Bishri — Coordination : Serigne Mbacké Madina G
 store(&VERSION) '17.0'
 store(&NAME) 'bindelwolof'
 store(&COPYRIGHT) '© Serigne Mbacké Madina Gueye'
-store(&KEYBOARDVERSION) '2.2.0'
-store(&TARGETS) 'any'
+store(&KEYBOARDVERSION) '2.3.0'
+store(&TARGETS) 'any windows macosx linux web iphone ipad androidphone androidtablet'
 store(&BITMAP) 'bindelwolof.ico'
 store(&VISUALKEYBOARD) 'bindelwolof.kvks'
 store(&LAYOUTFILE) 'bindelwolof.keyman-touch-layout'
@@ -38,6 +38,20 @@ platform('touch') + [K_O] > U+08FD                    c o (ɔ)
 platform('touch') + [K_0] > U+08F5                    c ë
 platform('touch') + [K_7] > U+08F6                    c ei
 platform('touch') + [K_9] > U+062F U+08F5 U+0631 U+0652 U+0647 U+08F5 U+0645 U+0652   c dërëm
+
+
+c Version 2.3.0 : signes coraniques sur AltGr (ordinateur)
++ [RALT K_BKSLASH] > U+0671                         c ٱ alif wasla
++ [RALT K_Z] > U+06E5                               c ۥ petit wâw / small waw
++ [RALT K_Y] > U+06E6                               c ۦ petit yâ' / small yeh
++ [RALT K_E] > U+06DF                               c ۟ zéro rond / rounded zero
++ [RALT K_D] > U+06E9                               c ۩ prosternation / sajdah
++ [RALT K_1] > U+06D6                               c ۖ pause : sala
++ [RALT K_2] > U+06D7                               c ۗ pause : qala
++ [RALT K_3] > U+06DA                               c ۚ pause : jîm
++ [RALT K_4] > U+06DB                               c ۛ pause : trois points / three dots
++ [RALT K_5] > U+06D8                               c ۘ pause obligatoire : mîm
++ [RALT K_6] > U+06D9                               c ۙ pause interdite : lâ
 
 c Règles générales, dans l'ordre du fichier source d'origine
 + [K_BKQUOTE] > U+0621                              c ء

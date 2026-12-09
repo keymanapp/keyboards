@@ -1,6 +1,14 @@
 BindelWolof Change History
 ==========================
 
+2.3.0 (2026-12-09)
+------------------
+* Signes coraniques ajoutés pour la saisie du texte du mushaf : alif wasla (U+0671), petit wâw (U+06E5), petit yâ' (U+06E6), zéro rond (U+06DF), signe de prosternation (U+06E9) et six signes de pause (U+06D6, U+06D7, U+06DA, U+06DB, U+06D8, U+06D9)
+* Ordinateur : ces signes sont sur AltGr (AltGr + * alif wasla, W petit wâw, Y petit yâ', E zéro rond, D prosternation, & é " ' ( - pauses en AZERTY)
+* Téléphone : appui long sur ا (alif wasla), و (petit wâw), ي (petit yâ'), sukun (zéro rond, avec le é), ۞ (prosternation) et ؞ dans la page 123 (les six pauses)
+* Téléphone : la madda (U+0653) est de nouveau disponible en appui long sur la fatha, à côté du ë
+* Aucune touche existante n'est déplacée ; les textes écrits avec les versions 2.2.x restent valables
+
 2.2.0 (2026-10-05)
 ------------------
 * Câ' : jîm à trois points suscrits, codé U+0685 (au lieu de U+0684, qui s'affichait comme un dyeh à deux points souscrits sur Android et dans les claviers à l'écran)
