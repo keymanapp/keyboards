@@ -2,7 +2,7 @@
 store(&VERSION) '17.0'
 store(&NAME) 'Shanghai Telex'
 store(&COPYRIGHT) 'Copyright © cathaylab'
-store(&KEYBOARDVERSION) '1.2'
+store(&KEYBOARDVERSION) '1.3'
 store(&TARGETS) 'any'
 store(&BITMAP) 'shanghai_telex.ico'
 store(&VISUALKEYBOARD) 'shanghai_telex.kvks'
@@ -59,18 +59,18 @@ store(consonants) 'bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ'
 store(un_l_consonants) 'bcdfghjkmnpqstvwxzBCDFGHJKMNPQSTVWXZ'
 store(un_h_consonants) 'bcdfgjklmnpqrstvwxzBCDFGJKLMNPQRSTVWXZ'
 store(un_hn_consonants) 'bcdfgjklmpqrstvwxzBCDFGJKLMPQRSTVWXZ'
-store(un_gh_consonants) 'bcdfjklmnpqrstvwxzBCDFJKLMNPQRSTVWXZ'
+store(un_gh_consonants) 'bcdfjklmnpqstvwxzBCDFJKLMNPQSTVWXZ'
 store(un_z_consonants) 'bcdfghjklmnpqstvwxBCDFGHJKLMNPQSTVWX'
 store(un_hrs_consonants) 'bcdfgjkmnpqtvwzBCDFGJKMNPQTVWZ'
-store(un_T_consonants) 'cfghjlnqrvwxyzCFGHJLNQRVWXYZ'
+store(un_T_consonants) 'cfghjlqrvwxyzCFGHJLQRVWXYZ'
 store(no_u_letters) 'abcdefghijklmnopqrstvwxyzABCDEFGHIJKLMNOPQRSTVWXYZ'
 store(punctuation) '-.,!?&()[]{}@:;<>/$%^*+#~_\|0123456789' "'" '"' ' '
 store(punctuationc) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-.,!?&()[]{}@:;<>/$%^*+#~_\|0123456789' "'" '"' ' '
 store(no_d_c) 'abcefhijklmnopqruvwxyABCEFHIJKLMNOPQRUVWXY-.,!?&()[]{}@:;<>/$%^*+#~_\|0123456789' "'" '"' ' '
-store(no_space_punctuation) '-.,!?&()[]{}@:;<>/$%^*+#~_\|0123456789' "'" '"'
+store(no_space_punctuation) 'ʼ-.,!?&()[]{}@:;<>/$%^*+#~_\|0123456789' "'" '"'
 store(ys) 'yýỳỹỷỵYÝỲỸỶỴ'
-store(end_consonants) 'ptkchmnPTKCHMN' U+0328
-store(l_end_consonants) 'ptkchmnlPTKCHMNL' U+0328
+store(end_consonants) 'ptkchmnPTKCHMNʼ' U+0328
+store(l_end_consonants) 'ptkchmnlPTKCHMNLʼ' U+0328
 store(un_second_consonants) 'qtpdfkcvbwQTPDFKCVBW'
 store(a) 'âấầẩẫậÂẤẦẨẪẬ'
 store(aa) 'aáàảãạAÁÀẢÃẠ'
@@ -125,7 +125,7 @@ store(a_end) 'yiptkchmnYIPTKCHMN'
 store(a_ends) 'ouyiptkchmnOUYIPTKCHMN'
 store(e_end) 'ptkchmnPTKCHMN'
 store(ie_end) 'ptkchmnuPTKCHMNU'
-store(nui) 'aâenuiįyoơôAÂENUIĮYOƠÔ' U+0328
+store(nui) 'aâenuiįyoơôAÂENUIĮYOƠÔʼ' U+0328
 store(nt) 'ntNT'
 store(nptc) 'nptcNPTC'
 store(n) 'nN'
@@ -171,7 +171,7 @@ store(aie) 'aeiAEI'
 store(uo_end) 'chimnptuCHIMNPTU'
 store(ai) 'aiAI'
 store(ptcmni) 'ptcmniPTCMNI'
-store(ptcmninn) 'ptcmniPTCMNI' U+0328
+store(ptcmninn) 'ptcmniPTCMNIʼ' U+0328
 store(eiyw) 'eêiyươăEÊIYƯƠĂ'
 store(ptc) 'ptcPTC'
 store(ptck) 'ptckPTCK'
@@ -247,7 +247,7 @@ store(two_aa) 'âÂ'
 store(two_a) 'aA'
 store(two_uw) 'Ưư'
 store(ie_consonants) 'đbcdgğhklmnprsștțvxyzżĐBCDGĞHKLMNPRSȘTȚVXYZŻ'
-store(viet_letters) 'ăâêôơưđĂÂÊÔƠƯĐḿṃḾṂńǹñṇŃǸÑṆŧŦțȚșȘżŻğĞ' U+0328 dk(n)
+store(viet_letters) 'ăâêôơưđĂÂÊÔƠƯĐḿṃḾṂńǹñṇŃǸÑṆŧŦțȚșȘżŻğĞʼ' U+0328 dk(n)
 store(yu) 'yuoôơYUOÔƠ'
 store(yuia) 'uiaUIA'
 store(pk) 'pkPK'
@@ -265,7 +265,7 @@ store(two_e) 'eE'
 store(d) 'dD'
 store(dd) 'đĐ'
 store(tt) 'țȚ'
-store(tone_marks) U+0301 U+0300 U+0309 U+0323
+store(tone_marks) U+0301 U+0300 U+0309 U+0303 U+0323
 store(mniw) 'mnŭŏěMNŬŎĚ'
 store(yi) 'yiYI'
 store(chn) 'chnCHN' U+0328
@@ -628,58 +628,72 @@ any(no_y_vowels_nang) any(m) + any(x) > index(no_y_vowels_nga, 1) index(m, 2)
 "m" + any(s) > "ḿ"
 "m" + any(f) > "m̀" 
 "m" + any(r) > "m̉"
+"m" + any(x) > "m̃"
 "M" + any(j) > "Ṃ"
 "M" + any(s) > "Ḿ"
 "M" + any(f) > "M̀" 
 "M" + any(r) > "M̉"
+"M" + any(x) > "M̃"
 "ng" + any(s) > "ńg"
 "ng" + any(f) > "ǹg"
 "ng" + any(j) > "ṇg" 
 "ng" + any(r) > "n̉g"
+"ng" + any(x) > "ñg" 
 "NG" + any(s) > "ŃG"
 "NG" + any(f) > "ǸG"
 "NG" + any(j) > "ṆG" 
 "NG" + any(r) > "N̉G"
+"NG" + any(x) > "ÑG" 
 "Ng" + any(s) > "Ńg"
 "Ng" + any(f) > "Ǹg"
 "Ng" + any(j) > "Ṇg" 
 "Ng" + any(r) > "N̉g"
+"Ng" + any(x) > "Ñg" 
 "n" + any(s) > "ń"
 "n" + any(f) > "ǹ"
 "n" + any(j) > "ṇ" 
 "n" + any(r) > "n̉"
+"n" + any(x) > "ñ" 
 "N" + any(s) > "Ń"
 "N" + any(f) > "Ǹ"
 "N" + any(j) > "Ṇ" 
 "N" + any(r) > "N̉"
+"N" + any(x) > "Ñ" 
 "ṃ" + any(j) > "m" index(j, 2)
 "ḿ" + any(s) > "m" index(s, 2)
 "m̀" + any(f) > "m" index(f, 3)
 "m̉" + any(r) > "m" index(r, 3)
+"m̃" + any(x) > "m" index(x, 3)
 "Ṃ" + any(j) > "M" index(j, 2)
 "Ḿ" + any(s) > "M" index(s, 2)
 "M̀" + any(f) > "M" index(f, 3)
 "M̉" + any(r) > "M" index(r, 3)
+"M̃" + any(x) > "M" index(x, 3)
 "ńg" + any(s) > "ng" index(s, 3)
 "ǹg" + any(f) > "ng" index(f, 3)
 "ṇg" + any(j) > "ng" index(j, 3)
 "n̉g" + any(r) > "ng" index(r, 4)
+"ñg" + any(x) > "ng" index(x, 3)
 "ŃG" + any(s) > "NG" index(s, 3)
 "ǸG" + any(f) > "NG" index(f, 3)
 "ṆG" + any(j) > "NG" index(j, 3)
 "N̉G" + any(r) > "NG" index(r, 4)
+"ÑG" + any(x) > "NG" index(x, 3)
 "Ńg" + any(s) > "Ng" index(s, 3)
 "Ǹg" + any(f) > "Ng" index(f, 3)
 "Ṇg" + any(j) > "Ng" index(j, 3)
 "N̉g" + any(r) > "Ng" index(r, 4)
+"Ñg" + any(x) > "Ng" index(x, 3)
 "ń" + any(s) > "n" index(s, 2)
 "ǹ" + any(f) > "n" index(f, 2)
 "ṇ" + any(j) > "n" index(j, 2)
 "n̉" + any(r) > "n" index(r, 3)
+"ñ" + any(x) > "n" index(x, 2)
 "Ń" + any(s) > "N" index(s, 2)
 "Ǹ" + any(f) > "N" index(f, 2)
 "Ṇ" + any(j) > "N" index(j, 2)
 "N̉" + any(r) > "N" index(r, 3)
+"Ñ" + any(x) > "N" index(x, 2)
 
 any(ee) any(ee_end) + 'e' > index(e, 1) index(ee_end, 2) 'e'
 any(ee) any(ee_end) + 'E' > index(e, 1) index(ee_end, 2) 'E'
@@ -724,6 +738,20 @@ any(ee) any(ee_end) + 'E' > index(e, 1) index(ee_end, 2) 'E'
 "Ğ" + "g" > "Gg"
 "Ğ" + "G" > "GG"
 
+"c" + "c" > "ç"
+"C" + "c" > "Ç"
+"C" + "C" > "Ç"
+"ç" + "c" > "cc"
+"Ç" + "c" > "Cc"
+"Ç" + "C" > "CC"
+
+"k" + "k" > "ķ"
+"K" + "k" > "Ķ"
+"K" + "K" > "Ķ"
+"ķ" + "k" > "kk"
+"Ķ" + "k" > "Kk"
+"Ķ" + "K" > "KK"
+
 any(two_u) any(o) 'ng' + any(w) > index(two_uw, 1) index(ow, 2) 'ng'
 any(two_u) any(o) 'NG' + any(w) > index(two_uw, 1) index(ow, 2) 'NG'
 "u" any(o) any(ptcmninn) + any(w) > "ư" index(ow, 2) index(ptcmninn, 3)
@@ -758,27 +786,38 @@ any(vowels_nang) 'p' + any(s) > index(vowels_sac, 1) 'p'
 "ḿ" + any(vowel) > "m" index(vowel_sac, 2)
 "m̀" + any(vowel) > "m" index(vowel_huyen, 3)
 "m̉" + any(vowel) > "m" index(vowel_hoi, 3)
+"m̃" + any(vowel) > "m" index(vowel_nga, 3)
 "ṃ" + any(vowel) > "m" index(vowel_nang, 2)
 "ń" + any(vowel) > "n" index(vowel_sac, 2)
 "ǹ" + any(vowel) > "n" index(vowel_huyen, 2)
 "n̉" + any(vowel) > "n" index(vowel_hoi, 3)
+"ñ" + any(vowel) > "n" index(vowel_nga, 2)
 "ṇ" + any(vowel) > "n" index(vowel_nang, 2)
 "ńg" + any(vowel) > "ng" index(vowel_sac, 3)
 "ǹg" + any(vowel) > "ng" index(vowel_huyen, 3)
 "n̉g" + any(vowel) > "ng" index(vowel_hoi, 4)
+"ñg" + any(vowel) > "ng" index(vowel_nga, 3)
 "ṇg" + any(vowel) > "ng" index(vowel_nang, 3)
+"ńh" + any(vowel) > "nh" index(vowel_sac, 3)
+"ǹh" + any(vowel) > "nh" index(vowel_huyen, 3)
+"n̉h" + any(vowel) > "nh" index(vowel_hoi, 4)
+"ñh" + any(vowel) > "nh" index(vowel_nga, 3)
+"ṇh" + any(vowel) > "nh" index(vowel_nang, 3)
 "Ḿ" + any(vowel) > "M" index(vowel_sac, 2)
 "M̀" + any(vowel) > "M" index(vowel_huyen, 3)
 "M̉" + any(vowel) > "M" index(vowel_hoi, 3)
+"M̃" + any(vowel) > "M" index(vowel_nga, 3)
 "Ṃ" + any(vowel) > "M" index(vowel_nang, 2)
 "Ń" + any(vowel) > "N" index(vowel_sac, 2)
 "Ǹ" + any(vowel) > "N" index(vowel_huyen, 2)
 "N̉" + any(vowel) > "N" index(vowel_hoi, 3)
+"Ñ" + any(vowel) > "N" index(vowel_nga, 2)
 "Ṇ" + any(vowel) > "N" index(vowel_nang, 2)
-"Ń" any(g) + any(vowel) > "N" index(g, 2) index(vowel_sac, 3)
-"Ǹ" any(g) + any(vowel) > "N" index(g, 2) index(vowel_huyen, 3)
-"N̉" any(g) + any(vowel) > "N" index(g, 3) index(vowel_hoi, 4)
-"Ṇ" any(g) + any(vowel) > "N" index(g, 2) index(vowel_nang, 3)
+"Ń" any(gh) + any(vowel) > "N" index(gh, 2) index(vowel_sac, 3)
+"Ǹ" any(gh) + any(vowel) > "N" index(gh, 2) index(vowel_huyen, 3)
+"N̉" any(gh) + any(vowel) > "N" index(gh, 3) index(vowel_hoi, 4)
+"Ñ" any(gh) + any(vowel) > "N" index(gh, 2) index(vowel_nga, 3)
+"Ṇ" any(gh) + any(vowel) > "N" index(gh, 2) index(vowel_nang, 3)
 any(low_uw_v) 'o' + any(ptcmni) > 'ư' index(low_ow_v, 1) index(ptcmni, 3)
 any(upper_uw_v) 'o' + any(ptcmni) > 'Ư' index(low_ow_v, 1) index(ptcmni, 3)
 any(low_uw_v) 'O' + any(ptcmni) > 'ư' index(upper_ow_v, 1) index(ptcmni, 3)
@@ -1035,6 +1074,8 @@ any(eiyw) 'y' + any(punctuationc) > context index(punctuationc, 3)
 any(eiyw) 'y' any(no_d_letters) + any(punctuationc) > context index(punctuationc, 4)
 any(eiyw) 'Y' + any(punctuationc) > context index(punctuationc, 3)
 any(eiyw) 'Y' any(no_d_letters) + any(punctuationc) > context index(punctuationc, 4)
+any(consonants) any(n) + any(s) > context index(s, 3)
+any(consonants) any(m) + any(s) > context index(s, 3)
 
 'ă' any(iuo) + any(all_letters) > context index(all_letters, 3)
 'Ă' any(iuo) + any(all_letters) > context index(all_letters, 3)
@@ -1096,29 +1137,29 @@ any(qq) any(two_u) 'u' + any(upper_sfrxj) > index(qq, 1) index(two_u, 2) index(l
 any(qq) any(two_u) 'U' + any(low_sfrxj) > index(qq, 1) index(two_u, 2) index(upper_u_v, 4)
 any(qq) any(two_u) 'U' + any(upper_sfrxj) > index(qq, 1) index(two_u, 2) index(upper_u_v, 4)
 
-+ [ALT K_QUOTE] > '‘'
-+ [ALT SHIFT K_QUOTE] > '“'
-"‘" + [ALT K_QUOTE] > "‘’"
-"“" + [ALT SHIFT K_QUOTE] > "“”"
-any(no_space_punctuation) + [ALT K_QUOTE] > index(no_space_punctuation, 1) '’'
-any(all_letters) + [ALT K_QUOTE] > index(all_letters, 1) '’'
-any(viet_letters) + [ALT K_QUOTE] > index(viet_letters, 1) '’'
-any(vowels_sac) + [ALT K_QUOTE] > index(vowels_sac, 1) '’'
-any(vowels_hoi) + [ALT K_QUOTE] > index(vowels_hoi, 1) '’'
-any(vowels_huyen) + [ALT K_QUOTE] > index(vowels_huyen, 1) '’'
-any(vowels_nga) + [ALT K_QUOTE] > index(vowels_nga, 1) '’'
-any(vowels_nang) + [ALT K_QUOTE] > index(vowels_nang, 1) '’'
-any(no_space_punctuation) + [ALT SHIFT K_QUOTE] > index(no_space_punctuation, 1) '”'
-any(all_letters) + [ALT SHIFT K_QUOTE] > index(all_letters, 1) '”'
-any(viet_letters) + [ALT SHIFT K_QUOTE] > index(viet_letters, 1) '”'
-any(vowels_sac) + [ALT SHIFT K_QUOTE] > index(vowels_sac, 1) '”'
-any(vowels_hoi) + [ALT SHIFT K_QUOTE] > index(vowels_hoi, 1) '”'
-any(vowels_huyen) + [ALT SHIFT K_QUOTE] > index(vowels_huyen, 1) '”'
-any(vowels_nang) + [ALT SHIFT K_QUOTE] > index(vowels_nang, 1) '”'
-any(vowels_nga) + [ALT SHIFT K_QUOTE] > index(vowels_nga, 1) '”'
++ [RALT K_QUOTE] > '‘'
++ [RALT SHIFT K_QUOTE] > '“'
+"‘" + [RALT K_QUOTE] > "‘’"
+"“" + [RALT SHIFT K_QUOTE] > "“”"
+any(no_space_punctuation) + [RALT K_QUOTE] > index(no_space_punctuation, 1) '’'
+any(all_letters) + [RALT K_QUOTE] > index(all_letters, 1) '’'
+any(viet_letters) + [RALT K_QUOTE] > index(viet_letters, 1) '’'
+any(vowels_sac) + [RALT K_QUOTE] > index(vowels_sac, 1) '’'
+any(vowels_hoi) + [RALT K_QUOTE] > index(vowels_hoi, 1) '’'
+any(vowels_huyen) + [RALT K_QUOTE] > index(vowels_huyen, 1) '’'
+any(vowels_nga) + [RALT K_QUOTE] > index(vowels_nga, 1) '’'
+any(vowels_nang) + [RALT K_QUOTE] > index(vowels_nang, 1) '’'
+any(no_space_punctuation) + [RALT SHIFT K_QUOTE] > index(no_space_punctuation, 1) '”'
+any(all_letters) + [RALT SHIFT K_QUOTE] > index(all_letters, 1) '”'
+any(viet_letters) + [RALT SHIFT K_QUOTE] > index(viet_letters, 1) '”'
+any(vowels_sac) + [RALT SHIFT K_QUOTE] > index(vowels_sac, 1) '”'
+any(vowels_hoi) + [RALT SHIFT K_QUOTE] > index(vowels_hoi, 1) '”'
+any(vowels_huyen) + [RALT SHIFT K_QUOTE] > index(vowels_huyen, 1) '”'
+any(vowels_nang) + [RALT SHIFT K_QUOTE] > index(vowels_nang, 1) '”'
+any(vowels_nga) + [RALT SHIFT K_QUOTE] > index(vowels_nga, 1) '”'
 
-any(tone_marks) + [ALT K_QUOTE] > index(tone_marks, 1) "’"
-any(tone_marks) + [ALT SHIFT K_QUOTE] > index(tone_marks, 1) "”"
+any(tone_marks) + [RALT K_QUOTE] > index(tone_marks, 1) "’"
+any(tone_marks) + [RALT SHIFT K_QUOTE] > index(tone_marks, 1) "”"
 
 any(o) any(end_consonants) + any(two_o) > index(oo, 1) index(end_consonants, 2)
 any(o) 'ng' + any(two_o) > index(oo, 1) 'ng'
@@ -1361,22 +1402,26 @@ any(upper_u_v) "Y" + any(two_u) > "U" index(upper_y_v, 1) index(two_u, 3)
 'í' + any(two_i) > 'ŭ́'
 'ì' + any(two_i) > 'ŭ̀'
 'ỉ' + any(two_i) > 'ŭ̉'
+'ĩ' + any(two_i) > 'ŭ̃'
 'ị' + any(two_i) > 'ụ̆'
 'I' + any(two_i) > 'Ŭ'
 'Í' + any(two_i) > 'Ŭ́'
 'Ì' + any(two_i) > 'Ŭ̀'
 'Ỉ' + any(two_i) > 'Ŭ̉'
+'Ĩ' + any(two_i) > 'Ŭ̃'
 'Ị' + any(two_i) > 'Ụ̆'
-'ŭ' + any(low_sfrj) > 'ŭ' index(tone_marks, 2)
-'ŭ' + any(upper_sfrj) > 'ŭ' index(tone_marks, 2)
-'Ŭ' + any(low_sfrj) > 'Ŭ' index(tone_marks, 2)
-'Ŭ' + any(upper_sfrj) > 'Ŭ' index(tone_marks, 2)
+'ŭ' + any(low_sfrxj) > 'ŭ' index(tone_marks, 2)
+'ŭ' + any(upper_sfrxj) > 'ŭ' index(tone_marks, 2)
+'Ŭ' + any(low_sfrxj) > 'Ŭ' index(tone_marks, 2)
+'Ŭ' + any(upper_sfrxj) > 'Ŭ' index(tone_marks, 2)
 U+0301 + 's' > 's'
 U+0301 + 'S' > 'S'
 U+0300 + 'f' > 'f'
 U+0300 + 'F' > 'F'
 U+0309 + 'r' > 'r'
 U+0309 + 'R' > 'R'
+U+0303 + 'x' > 'x'
+U+0303 + 'X' > 'X'
 U+0323 + 'j' > 'j'
 U+0323 + 'J' > 'J'
 U+0300 + any(s) > U+0301
@@ -1391,6 +1436,10 @@ U+0300 + any(r) > U+0309
 U+0301 + any(r) > U+0309
 U+0303 + any(r) > U+0309
 U+0323 + any(r) > U+0309
+U+0300 + any(x) > U+0303
+U+0301 + any(x) > U+0303
+U+0309 + any(x) > U+0303
+U+0323 + any(x) > U+0303
 U+0300 + any(j) > U+0323
 U+0301 + any(j) > U+0323
 U+0309 + any(j) > U+0323
@@ -1401,11 +1450,13 @@ any(tone_marks) + any(z) > nul
 'ŭ́' + any(two_i) > 'í' index(two_i, 3)
 'ŭ̀' + any(two_i) > 'ì' index(two_i, 3)
 'ŭ̉' + any(two_i) > 'ỉ' index(two_i, 3)
+'ŭ̃' + any(two_i) > 'ĩ' index(two_i, 3)
 'ụ̆' + any(two_i) > 'ị' index(two_i, 3)
 'Ŭ' + any(two_i) > 'I' index(two_i, 2)
 'Ŭ́' + any(two_i) > 'Í' index(two_i, 3)
 'Ŭ̀' + any(two_i) > 'Ì' index(two_i, 3)
 'Ŭ̉' + any(two_i) > 'Ỉ' index(two_i, 3)
+'Ŭ̃' + any(two_i) > 'Ĩ' index(two_i, 3)
 'Ụ̆' + any(two_i) > 'Ị' index(two_i, 3)
 any(o) any(n) any(g) + any(w) > index(ow, 1) index(n, 2) index(g, 3)
 
@@ -1622,89 +1673,89 @@ any(aou) any(two_i) any(h) + any(s) > context index(s, 4)
 'Ạ̈' any(h) + any(j) > 'Ä' index(h, 3) index(j, 4)
 
 
-'a' + any(two_u) > 'ŏ'
-'á' + any(two_u) > 'ŏ́'
-'à' + any(two_u) > 'ŏ̀'
-'ả' + any(two_u) > 'ŏ̉'
-'ã' + any(two_u) > 'ŏ̃'
-'ạ' + any(two_u) > 'ọ̆'
-'A' + any(two_u) > 'Ŏ'
-'Á' + any(two_u) > 'Ŏ́'
-'À' + any(two_u) > 'Ŏ̀'
-'Ả' + any(two_u) > 'Ŏ̉'
-'Ã' + any(two_u) > 'Ŏ̃'
-'Ạ' + any(two_u) > 'Ọ̆'
-'ŏ' + any(low_sfrj) > 'ŏ' index(tone_marks, 2)
-'ŏ' + any(upper_sfrj) > 'ŏ' index(tone_marks, 2)
-'Ŏ' + any(low_sfrj) > 'Ŏ' index(tone_marks, 2)
-'Ŏ' + any(upper_sfrj) > 'Ŏ' index(tone_marks, 2)
-'ŏ' + any(two_u) > 'a' index(two_u, 2)
-'ŏ́' + any(two_u) > 'á' index(two_u, 3)
-'ŏ̀' + any(two_u) > 'à' index(two_u, 3)
-'ŏ̉' + any(two_u) > 'ả' index(two_u, 3)
-'ŏ̃' + any(two_u) > 'ã' index(two_u, 3)
-'ọ̆' + any(two_u) > 'ạ' index(two_u, 3)
-'Ŏ' + any(two_u) > 'A' index(two_u, 2)
-'Ŏ́' + any(two_u) > 'Á' index(two_u, 3)
-'Ŏ̀' + any(two_u) > 'À' index(two_u, 3)
-'Ŏ̉' + any(two_u) > 'Ả' index(two_u, 3)
-'Ŏ̃' + any(two_u) > 'Ã' index(two_u, 3)
-'Ọ̆' + any(two_u) > 'Ạ' index(two_u, 3)
-'a' any(n) any(g) + any(two_u) > 'ŏ' index(n, 2) index(g, 3)
-'á' any(n) any(g) + any(two_u) > 'ŏ́' index(n, 2) index(g, 3)
-'à' any(n) any(g) + any(two_u) > 'ŏ̀' index(n, 2) index(g, 3)
-'ả' any(n) any(g) + any(two_u) > 'ŏ̉' index(n, 2) index(g, 3)
-'ã' any(n) any(g) + any(two_u) > 'ŏ̃' index(n, 2) index(g, 3)
-'ạ' any(n) any(g) + any(two_u) > 'ọ̆' index(n, 2) index(g, 3)
-'A' any(n) any(g) + any(two_u) > 'Ŏ' index(n, 2) index(g, 3)
-'Á' any(n) any(g) + any(two_u) > 'Ŏ́' index(n, 2) index(g, 3)
-'À' any(n) any(g) + any(two_u) > 'Ŏ̀' index(n, 2) index(g, 3)
-'Ả' any(n) any(g) + any(two_u) > 'Ŏ̉' index(n, 2) index(g, 3)
-'Ã' any(n) any(g) + any(two_u) > 'Ŏ̃' index(n, 2) index(g, 3)
-'Ạ' any(n) any(g) + any(two_u) > 'Ọ̆' index(n, 2) index(g, 3)
-'ŏ' any(n) any(g) + any(low_sfrj) > 'ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
-'ŏ' any(n) any(g) + any(upper_sfrj) > 'ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
-'Ŏ' any(n) any(g) + any(low_sfrj) > 'Ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
-'Ŏ' any(n) any(g) + any(upper_sfrj) > 'Ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
-'ŏ' any(n) any(g) + any(two_u) > 'a' index(n, 2) index(g, 3) index(two_u, 4)
-'ŏ́' any(n) any(g) + any(two_u) > 'á' index(n, 3) index(g, 4) index(two_u, 5)
-'ŏ̀' any(n) any(g) + any(two_u) > 'à' index(n, 3) index(g, 4) index(two_u, 5)
-'ŏ̉' any(n) any(g) + any(two_u) > 'ả' index(n, 3) index(g, 4) index(two_u, 5)
-'ŏ̃' any(n) any(g) + any(two_u) > 'ã' index(n, 3) index(g, 4) index(two_u, 5)
-'ọ̆' any(n) any(g) + any(two_u) > 'ạ' index(n, 3) index(g, 4) index(two_u, 5)
-'Ŏ' any(n) any(g) + any(two_u) > 'A' index(n, 2) index(g, 3) index(two_u, 4)
-'Ŏ́' any(n) any(g) + any(two_u) > 'Á' index(n, 3) index(g, 4) index(two_u, 5)
-'Ŏ̀' any(n) any(g) + any(two_u) > 'À' index(n, 3) index(g, 4) index(two_u, 5)
-'Ŏ̉' any(n) any(g) + any(two_u) > 'Ả' index(n, 3) index(g, 4) index(two_u, 5)
-'Ŏ̃' any(n) any(g) + any(two_u) > 'Ã' index(n, 3) index(g, 4) index(two_u, 5)
-'Ọ̆' any(n) any(g) + any(two_u) > 'Ạ' index(n, 3) index(g, 4) index(two_u, 5)
+'ô' + any(w) > 'ŏ'
+'ố' + any(w) > 'ŏ́'
+'ồ' + any(w) > 'ŏ̀'
+'ổ' + any(w) > 'ŏ̉'
+'ỗ' + any(w) > 'ŏ̃'
+'ộ' + any(w) > 'ọ̆'
+'Ô' + any(w) > 'Ŏ'
+'Ố' + any(w) > 'Ŏ́'
+'Ồ' + any(w) > 'Ŏ̀'
+'Ổ' + any(w) > 'Ŏ̉'
+'Ỗ' + any(w) > 'Ŏ̃'
+'Ộ' + any(w) > 'Ọ̆'
+'ŏ' + any(low_sfrxj) > 'ŏ' index(tone_marks, 2)
+'ŏ' + any(upper_sfrxj) > 'ŏ' index(tone_marks, 2)
+'Ŏ' + any(low_sfrxj) > 'Ŏ' index(tone_marks, 2)
+'Ŏ' + any(upper_sfrxj) > 'Ŏ' index(tone_marks, 2)
+'ŏ' + any(w) > 'ô' index(w, 2)
+'ŏ́' + any(w) > 'ố' index(w, 3)
+'ŏ̀' + any(w) > 'ồ' index(w, 3)
+'ŏ̉' + any(w) > 'ổ' index(w, 3)
+'ŏ̃' + any(w) > 'ỗ' index(w, 3)
+'ọ̆' + any(w) > 'ộ' index(w, 3)
+'Ŏ' + any(w) > 'Ô' index(w, 2)
+'Ŏ́' + any(w) > 'Ố' index(w, 3)
+'Ŏ̀' + any(w) > 'Ồ' index(w, 3)
+'Ŏ̉' + any(w) > 'Ổ' index(w, 3)
+'Ŏ̃' + any(w) > 'Ỗ' index(w, 3)
+'Ọ̆' + any(w) > 'Ộ' index(w, 3)
+'ô' any(n) any(g) + any(w) > 'ŏ' index(n, 2) index(g, 3)
+'ố' any(n) any(g) + any(w) > 'ŏ́' index(n, 2) index(g, 3)
+'ồ' any(n) any(g) + any(w) > 'ŏ̀' index(n, 2) index(g, 3)
+'ổ' any(n) any(g) + any(w) > 'ŏ̉' index(n, 2) index(g, 3)
+'ỗ' any(n) any(g) + any(w) > 'ŏ̃' index(n, 2) index(g, 3)
+'ộ' any(n) any(g) + any(w) > 'ọ̆' index(n, 2) index(g, 3)
+'Ô' any(n) any(g) + any(w) > 'Ŏ' index(n, 2) index(g, 3)
+'Ố' any(n) any(g) + any(w) > 'Ŏ́' index(n, 2) index(g, 3)
+'Ồ' any(n) any(g) + any(w) > 'Ŏ̀' index(n, 2) index(g, 3)
+'Ổ' any(n) any(g) + any(w) > 'Ŏ̉' index(n, 2) index(g, 3)
+'Ỗ' any(n) any(g) + any(w) > 'Ŏ̃' index(n, 2) index(g, 3)
+'Ộ' any(n) any(g) + any(w) > 'Ọ̆' index(n, 2) index(g, 3)
+'ŏ' any(n) any(g) + any(low_sfrxj) > 'ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
+'ŏ' any(n) any(g) + any(upper_sfrxj) > 'ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
+'Ŏ' any(n) any(g) + any(low_sfrxj) > 'Ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
+'Ŏ' any(n) any(g) + any(upper_sfrxj) > 'Ŏ' index(tone_marks, 4) index(n, 2) index(g, 3)
+'ŏ' any(n) any(g) + any(w) > 'ô' index(n, 2) index(g, 3) index(w, 4)
+'ŏ́' any(n) any(g) + any(w) > 'ố' index(n, 3) index(g, 4) index(w, 5)
+'ŏ̀' any(n) any(g) + any(w) > 'ồ' index(n, 3) index(g, 4) index(w, 5)
+'ŏ̉' any(n) any(g) + any(w) > 'ổ' index(n, 3) index(g, 4) index(w, 5)
+'ŏ̃' any(n) any(g) + any(w) > 'ỗ' index(n, 3) index(g, 4) index(w, 5)
+'ọ̆' any(n) any(g) + any(w) > 'ộ' index(n, 3) index(g, 4) index(w, 5)
+'Ŏ' any(n) any(g) + any(w) > 'Ô' index(n, 2) index(g, 3) index(w, 4)
+'Ŏ́' any(n) any(g) + any(w) > 'Ố' index(n, 3) index(g, 4) index(w, 5)
+'Ŏ̀' any(n) any(g) + any(w) > 'Ồ' index(n, 3) index(g, 4) index(w, 5)
+'Ŏ̉' any(n) any(g) + any(w) > 'Ổ' index(n, 3) index(g, 4) index(w, 5)
+'Ŏ̃' any(n) any(g) + any(w) > 'Ỗ' index(n, 3) index(g, 4) index(w, 5)
+'Ọ̆' any(n) any(g) + any(w) > 'Ộ' index(n, 3) index(g, 4) index(w, 5)
 
-'a' any(chn) + any(two_u) > 'ŏ' index(chn, 2)
-'á' any(chn) + any(two_u) > 'ŏ́' index(chn, 2)
-'à' any(chn) + any(two_u) > 'ŏ̀' index(chn, 2)
-'ả' any(chn) + any(two_u) > 'ŏ̉' index(chn, 2)
-'ã' any(chn) + any(two_u) > 'ŏ̃' index(chn, 2)
-'ạ' any(chn) + any(two_u) > 'ọ̆' index(chn, 2)
-'A' any(chn) + any(two_u) > 'Ŏ' index(chn, 2)
-'Á' any(chn) + any(two_u) > 'Ŏ́' index(chn, 2)
-'À' any(chn) + any(two_u) > 'Ŏ̀' index(chn, 2)
-'Ả' any(chn) + any(two_u) > 'Ŏ̉' index(chn, 2)
-'Ã' any(chn) + any(two_u) > 'Ŏ̃' index(chn, 2)
-'Ạ' any(chn) + any(two_u) > 'Ọ̆' index(chn, 2)
-'ŏ' any(chn) + any(low_sfrj) > 'ŏ' index(tone_marks, 3) index(chn, 2)
-'ŏ' any(chn) + any(upper_sfrj) > 'ŏ' index(tone_marks, 3) index(chn, 2)
-'Ŏ' any(chn) + any(low_sfrj) > 'Ŏ' index(tone_marks, 3) index(chn, 2)
-'Ŏ' any(chn) + any(upper_sfrj) > 'Ŏ' index(tone_marks, 3) index(chn, 2)
-'ŏ' any(chn) + any(two_u) > 'a' index(chn, 2) index(two_u, 3)
-'ŏ́' any(chn) + any(two_u) > 'á' index(chn, 3) index(two_u, 4)
-'ŏ̀' any(chn) + any(two_u) > 'à' index(chn, 3) index(two_u, 4)
-'ŏ̉' any(chn) + any(two_u) > 'ả' index(chn, 3) index(two_u, 4)
-'ọ̆' any(chn) + any(two_u) > 'ạ' index(chn, 3) index(two_u, 4)
-'Ŏ' any(chn) + any(two_u) > 'A' index(chn, 2) index(two_u, 3)
-'Ŏ́' any(chn) + any(two_u) > 'Á' index(chn, 3) index(two_u, 4)
-'Ŏ̀' any(chn) + any(two_u) > 'À' index(chn, 3) index(two_u, 4)
-'Ŏ̉' any(chn) + any(two_u) > 'Ả' index(chn, 3) index(two_u, 4)
-'Ọ̆' any(chn) + any(two_u) > 'Ạ' index(chn, 3) index(two_u, 4)
+'ô' any(chn) + any(w) > 'ŏ' index(chn, 2)
+'ố' any(chn) + any(w) > 'ŏ́' index(chn, 2)
+'ồ' any(chn) + any(w) > 'ŏ̀' index(chn, 2)
+'ổ' any(chn) + any(w) > 'ŏ̉' index(chn, 2)
+'ỗ' any(chn) + any(w) > 'ŏ̃' index(chn, 2)
+'ộ' any(chn) + any(w) > 'ọ̆' index(chn, 2)
+'Ô' any(chn) + any(w) > 'Ŏ' index(chn, 2)
+'Ố' any(chn) + any(w) > 'Ŏ́' index(chn, 2)
+'Ồ' any(chn) + any(w) > 'Ŏ̀' index(chn, 2)
+'Ổ' any(chn) + any(w) > 'Ŏ̉' index(chn, 2)
+'Ỗ' any(chn) + any(w) > 'Ŏ̃' index(chn, 2)
+'Ộ' any(chn) + any(w) > 'Ọ̆' index(chn, 2)
+'ŏ' any(chn) + any(low_sfrxj) > 'ŏ' index(tone_marks, 3) index(chn, 2)
+'ŏ' any(chn) + any(upper_sfrxj) > 'ŏ' index(tone_marks, 3) index(chn, 2)
+'Ŏ' any(chn) + any(low_sfrxj) > 'Ŏ' index(tone_marks, 3) index(chn, 2)
+'Ŏ' any(chn) + any(upper_sfrxj) > 'Ŏ' index(tone_marks, 3) index(chn, 2)
+'ŏ' any(chn) + any(w) > 'ô' index(chn, 2) index(w, 3)
+'ŏ́' any(chn) + any(w) > 'ố' index(chn, 3) index(w, 4)
+'ŏ̀' any(chn) + any(w) > 'ồ' index(chn, 3) index(w, 4)
+'ŏ̉' any(chn) + any(w) > 'ổ' index(chn, 3) index(w, 4)
+'ọ̆' any(chn) + any(w) > 'ộ' index(chn, 3) index(w, 4)
+'Ŏ' any(chn) + any(w) > 'Ô' index(chn, 2) index(w, 3)
+'Ŏ́' any(chn) + any(w) > 'Ố' index(chn, 3) index(w, 4)
+'Ŏ̀' any(chn) + any(w) > 'Ồ' index(chn, 3) index(w, 4)
+'Ŏ̉' any(chn) + any(w) > 'Ổ' index(chn, 3) index(w, 4)
+'Ọ̆' any(chn) + any(w) > 'Ộ' index(chn, 3) index(w, 4)
 U+0301 any(n) any(g) + 's' > index(n, 2) index(g, 3) 's'
 U+0301 any(n) any(g) + 'S' > index(n, 2) index(g, 3) 'S'
 U+0300 any(n) any(g) + 'f' > index(n, 2) index(g, 3) 'f'
@@ -1778,25 +1829,29 @@ any(tone_marks) U+0328 + any(z) > U+0328
 'é' + any(w) > 'ě́'
 'è' + any(w) > 'ě̀'
 'ẻ' + any(w) > 'ě̉'
+'ẽ' + any(w) > 'ě̃'
 'ẹ' + any(w) > 'ẹ̌'
 'E' + any(w) > 'Ě'
 'É' + any(w) > 'Ě́'
 'È' + any(w) > 'Ě̀'
 'Ẻ' + any(w) > 'Ě̉'
+'Ẽ' + any(w) > 'Ě̃'
 'Ẹ' + any(w) > 'Ẹ̌'
-'ě' + any(low_sfrj) > 'ě' index(tone_marks, 2)
-'ě' + any(upper_sfrj) > 'ě' index(tone_marks, 2)
-'Ě' + any(low_sfrj) > 'Ě' index(tone_marks, 2)
-'Ě' + any(upper_sfrj) > 'Ě' index(tone_marks, 2)
+'ě' + any(low_sfrxj) > 'ě' index(tone_marks, 2)
+'ě' + any(upper_sfrxj) > 'ě' index(tone_marks, 2)
+'Ě' + any(low_sfrxj) > 'Ě' index(tone_marks, 2)
+'Ě' + any(upper_sfrxj) > 'Ě' index(tone_marks, 2)
 'ě' + any(w) > 'e' index(w, 2)
 'ě́' + any(w) > 'é' index(w, 3)
 'ě̀' + any(w) > 'è' index(w, 3)
 'ě̉' + any(w) > 'ẻ' index(w, 3)
+'ě̃' + any(w) > 'ẽ' index(w, 3)
 'ẹ̌' + any(w) > 'ẹ' index(w, 3)
 'Ě' + any(w) > 'E' index(w, 2)
 'Ě́' + any(w) > 'É' index(w, 3)
 'Ě̀' + any(w) > 'È' index(w, 3)
 'Ě̉' + any(w) > 'Ẻ' index(w, 3)
+'Ě̃' + any(w) > 'Ẽ' index(w, 3)
 'Ẹ̌' + any(w) > 'Ẹ' index(w, 3)
 any(vowels) any(e_1) + any(w) > context index(w, 3)
 
@@ -1810,10 +1865,10 @@ any(vowels) any(e_1) + any(w) > context index(w, 3)
 'Ài' + any(two_i) > 'Ä̀'
 'Ải' + any(two_i) > 'Ä̉'
 'Ại' + any(two_i) > 'Ạ̈'
-'ä' + any(low_sfrj) > 'ä' index(tone_marks, 2)
-'ä' + any(upper_sfrj) > 'ä' index(tone_marks, 2)
-'Ä' + any(low_sfrj) > 'Ä' index(tone_marks, 2)
-'Ä' + any(upper_sfrj) > 'Ä' index(tone_marks, 2)
+'ä' + any(low_sfrxj) > 'ä' index(tone_marks, 2)
+'ä' + any(upper_sfrxj) > 'ä' index(tone_marks, 2)
+'Ä' + any(low_sfrxj) > 'Ä' index(tone_marks, 2)
+'Ä' + any(upper_sfrxj) > 'Ä' index(tone_marks, 2)
 'ä' + any(two_i) > 'ai' index(two_i, 2)
 'ä́' + any(two_i) > 'ái' index(two_i, 3)
 'ä̀' + any(two_i) > 'ài' index(two_i, 3)
@@ -1835,10 +1890,10 @@ any(vowels) any(e_1) + any(w) > context index(w, 3)
 'Òi' + any(two_i) > 'Ö̀'
 'Ỏi' + any(two_i) > 'Ö̉'
 'Ọi' + any(two_i) > 'Ọ̈'
-'ö' + any(low_sfrj) > 'ö' index(tone_marks, 2)
-'ö' + any(upper_sfrj) > 'ö' index(tone_marks, 2)
-'Ö' + any(low_sfrj) > 'Ö' index(tone_marks, 2)
-'Ö' + any(upper_sfrj) > 'Ö' index(tone_marks, 2)
+'ö' + any(low_sfrxj) > 'ö' index(tone_marks, 2)
+'ö' + any(upper_sfrxj) > 'ö' index(tone_marks, 2)
+'Ö' + any(low_sfrxj) > 'Ö' index(tone_marks, 2)
+'Ö' + any(upper_sfrxj) > 'Ö' index(tone_marks, 2)
 'ö' + any(two_i) > 'oi' index(two_i, 2)
 'ö́' + any(two_i) > 'ói' index(two_i, 3)
 'ö̀' + any(two_i) > 'òi' index(two_i, 3)
@@ -1860,10 +1915,10 @@ any(vowels) any(e_1) + any(w) > context index(w, 3)
 'ÀI' + any(two_i) > 'Ä̀' dk(i)
 'ẢI' + any(two_i) > 'Ä̉' dk(i)
 'ẠI' + any(two_i) > 'Ạ̈' dk(i)
-'ä' dk(i) + any(low_sfrj) > 'ä' index(tone_marks, 3)
-'ä' dk(i) + any(upper_sfrj) > 'ä' index(tone_marks, 3)
-'Ä' dk(i) + any(low_sfrj) > 'Ä' index(tone_marks, 3)
-'Ä' dk(i) + any(upper_sfrj) > 'Ä' index(tone_marks, 3)
+'ä' dk(i) + any(low_sfrxj) > 'ä' index(tone_marks, 3)
+'ä' dk(i) + any(upper_sfrxj) > 'ä' index(tone_marks, 3)
+'Ä' dk(i) + any(low_sfrxj) > 'Ä' index(tone_marks, 3)
+'Ä' dk(i) + any(upper_sfrxj) > 'Ä' index(tone_marks, 3)
 'ä' dk(i) + any(two_i) > 'aI' index(two_i, 3)
 'ä́' dk(i) + any(two_i) > 'áI' index(two_i, 4)
 'ä̀' dk(i) + any(two_i) > 'àI' index(two_i, 4)
@@ -1885,10 +1940,10 @@ any(vowels) any(e_1) + any(w) > context index(w, 3)
 'ÒI' + any(two_i) > 'Ö̀' dk(i)
 'ỎI' + any(two_i) > 'Ö̉' dk(i)
 'ỌI' + any(two_i) > 'Ọ̈' dk(i)
-'ö' dk(i) + any(low_sfrj) > 'ö' index(tone_marks, 3)
-'ö' dk(i) + any(upper_sfrj) > 'ö' index(tone_marks, 3)
-'Ö' dk(i) + any(low_sfrj) > 'Ö' index(tone_marks, 3)
-'Ö' dk(i) + any(upper_sfrj) > 'Ö' index(tone_marks, 3)
+'ö' dk(i) + any(low_sfrxj) > 'ö' index(tone_marks, 3)
+'ö' dk(i) + any(upper_sfrxj) > 'ö' index(tone_marks, 3)
+'Ö' dk(i) + any(low_sfrxj) > 'Ö' index(tone_marks, 3)
+'Ö' dk(i) + any(upper_sfrxj) > 'Ö' index(tone_marks, 3)
 'ö' dk(i) + any(two_i) > 'oI' index(two_i, 3)
 'ö́' dk(i) + any(two_i) > 'óI' index(two_i, 4)
 'ö̀' dk(i) + any(two_i) > 'òI' index(two_i, 4)
@@ -1920,10 +1975,10 @@ any(vowels) any(e_1) + any(w) > context index(w, 3)
 'ä' U+0328 dk(n) + any(n) > 'äN' index(n, 4)
 'Ä' U+0328 dk(n) + any(n) > 'ÄN' index(n, 4)
 
-'ä' U+0328 + any(low_sfrj) > 'ä' index(tone_marks, 3) U+0328
-'ä' U+0328 + any(upper_sfrj) > 'ä' index(tone_marks, 3) U+0328
-'Ä' U+0328 + any(low_sfrj) > 'Ä' index(tone_marks, 3) U+0328
-'Ä' U+0328 + any(upper_sfrj) > 'Ä' index(tone_marks, 3) U+0328
+'ä' U+0328 + any(low_sfrxj) > 'ä' index(tone_marks, 3) U+0328
+'ä' U+0328 + any(upper_sfrxj) > 'ä' index(tone_marks, 3) U+0328
+'Ä' U+0328 + any(low_sfrxj) > 'Ä' index(tone_marks, 3) U+0328
+'Ä' U+0328 + any(upper_sfrxj) > 'Ä' index(tone_marks, 3) U+0328
  
 
 any(aoii) any(tone_marks) + [K_BKSP] > nul
@@ -1953,3 +2008,31 @@ any(ee) U+0328 + any(e_1) > index(e, 1) U+0328 index(e_1, 3)
 'Ą̈̀' + any(two_i) > 'Ą̀' index(two_i, 4)
 'Ą̈̉' + any(two_i) > 'Ą̉' index(two_i, 4)
 'Ą̣̈' + any(two_i) > 'Ą̣' index(two_i, 4)
+
++ [RALT K_A] > 'ă' dk(a)
++ [RALT SHIFT K_A] > 'Ă' dk(a)
++ [RALT K_O] > 'ô' dk(a)
++ [RALT SHIFT K_O] > 'Ô' dk(a)
+'ô' dk(a) + [RALT K_O] > 'ŏ' dk(a)
+'ô' dk(a) + [RALT SHIFT K_O] > 'ŏ' dk(a)
+'Ô' dk(a) + [RALT K_O] > 'Ŏ' dk(a)
+'Ô' dk(a) + [RALT SHIFT K_O] > 'Ŏ' dk(a)
++ [RALT K_U] > 'ư' dk(a)
++ [RALT SHIFT K_U] > 'Ư' dk(a)
++ [RALT K_D] > 'đ' dk(a)
++ [RALT SHIFT K_D] > 'Đ' dk(a)
++ [RALT K_S] > 'ș' dk(a)
++ [RALT SHIFT K_S] > 'Ș' dk(a)
++ [RALT K_G] > 'ğ' dk(a)
++ [RALT SHIFT K_G] > 'Ğ' dk(a)
++ [RALT K_K] > 'ķ' dk(a)
++ [RALT SHIFT K_K] > 'Ķ' dk(a)
++ [RALT K_T] > 'ț' dk(a)
++ [RALT SHIFT K_T] > 'Ț' dk(a)
++ [RALT K_C] > 'ç' dk(a)
++ [RALT SHIFT K_C] > 'ç' dk(a)
++ [RALT K_Z] > 'ż' dk(a)
++ [RALT SHIFT K_Z] > 'Ż' dk(a)
+
++ [K_BKQUOTE] > 'ʼ'
+
