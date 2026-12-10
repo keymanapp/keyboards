@@ -1,0 +1,48 @@
+name: Nyiakeng Puachue Hmong typing
+
+on:
+  push:
+    branches: [nyiakeng-official-layout-2.0.0]
+    paths:
+      - release/n/nyiakeng_puachue_hmong/**
+      - release/shared/fonts/noto/Hmnp/**
+      - .github/workflows/nyiakeng-typing.yml
+  pull_request:
+    paths:
+      - release/n/nyiakeng_puachue_hmong/**
+      - release/shared/fonts/noto/Hmnp/**
+      - .github/workflows/nyiakeng-typing.yml
+
+permissions:
+  contents: read
+
+jobs:
+  typing:
+    name: Build and engine typing (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    defaults:
+      run:
+        working-directory: release/n/nyiakeng_puachue_hmong
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            release/n/nyiakeng_puachue_hmong
+            release/shared/fonts/noto/Hmnp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build keyboard and package for publishing
+        run: npx --yes --package=@keymanapp/kmc@18.0.255 kmc build --for-publishing .
+      - name: Install locked test dependencies
+        working-directory: release/n/nyiakeng_puachue_hmong/extras/typing-tests
+        run: npm ci
+      - name: Run Mac and mobile engine-profile typing tests
+        working-directory: release/n/nyiakeng_puachue_hmong/extras/typing-tests
+        run: npm test
