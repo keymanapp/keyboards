@@ -29,15 +29,16 @@ jobs:
       run:
         working-directory: release/n/nyiakeng_puachue_hmong
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
             release/n/nyiakeng_puachue_hmong
             release/shared/fonts/noto/Hmnp
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Build keyboard and package for publishing
         run: npx --yes --package=@keymanapp/kmc@18.0.255 kmc build --for-publishing .
       - name: Install locked test dependencies
