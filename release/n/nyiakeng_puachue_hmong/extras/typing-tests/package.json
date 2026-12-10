@@ -1,0 +1,11 @@
+{
+  "name": "nyiakeng-puachue-hmong-typing-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "node prepare-engine.mjs",
+    "test": "node --test --test-reporter=spec typing.test.mjs"
+  },
+  "engines": { "node": ">=20.16" },
+  "devDependencies": { "jsdom": "26.1.0" }
+}
