@@ -1,6 +1,7 @@
 The MIT License (MIT)
 
-Copyright © 2024 SIL International
+Copyright © 2023 by Nyiakeng Puachue Mhong Committee
+Copyright © 2024 SIL International (prior public release contributions)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
