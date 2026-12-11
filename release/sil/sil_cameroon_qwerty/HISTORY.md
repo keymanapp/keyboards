@@ -1,9 +1,17 @@
 Change History
 =======================
 
-6.1.1 (2024-12-03)
-----------------
-* Fixed language tags
+6.1.3 (2026-11-28)
+-----------------
+* Refactor nuls out of stores (no functional change)
+
+6.1.2 (2025-May)
+-----------------
+Add missing welcome .htm files to KPS.
+
+6.1.1 (2024-Dec-03)
+-----------------
+Fixed language tags.
 
 6.1.0 (2023-Dec)
 -----------------

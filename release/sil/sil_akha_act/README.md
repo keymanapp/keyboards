@@ -1,8 +1,6 @@
 Akha ACT keyboard
 ==============
 
-Version 1.0
-
 Description
 -----------
 A keyboard is designed for the Akha language in Latin Script.

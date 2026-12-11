@@ -1,9 +1,7 @@
 Swiss German Basic keyboard
 ==============
 
-(c) 2009-2020 SIL International
-
-Version 1.1
+(c) SIL Global
 
 Description
 -----------

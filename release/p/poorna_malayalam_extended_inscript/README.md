@@ -1,8 +1,6 @@
 Poorna Malayalam Extended Inscript Keyboard
 ==============
 
-Version 1.0
-
 Description
 -----------
 Poorna Malayalam Extended Inscript keyboard is a complete Malayalam unicode character set keyboard. The key mapping of this keyboard is an extended version of the Malayalam Inscript layout.

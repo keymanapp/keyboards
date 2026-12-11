@@ -1,9 +1,7 @@
 Indonesia Dvorak keyboard
 ==============
 
-(c) 2024 SIL International
-
-Version 1.0
+(c) SIL Global
 
 Description
 -----------

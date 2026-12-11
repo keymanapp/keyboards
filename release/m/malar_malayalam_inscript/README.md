@@ -1,9 +1,7 @@
 Malar Malayalam Inscript keyboard
 ==============
 
-2019-2022 © [Ramesh Kunnappully](mailto:ramesh1@protonmail.com)
-
-Version 1.1
+© [Ramesh Kunnappully](mailto:ramesh1@protonmail.com)
 
 Description
 -----------

@@ -10,6 +10,8 @@ THIS_SCRIPT="$(readlink -f "${BASH_SOURCE[0]}")"
 . "${THIS_SCRIPT%/*}/../../../resources/builder.inc.sh"
 ## END STANDARD BUILD SCRIPT INCLUDE
 
+. "${THIS_SCRIPT_PATH}/node-version.inc.sh"
+
 ################################ Main script ################################
 
 builder_describe \
@@ -17,6 +19,7 @@ builder_describe \
   "all            run all actions" \
   "build          build keyboards" \
   "publish        deploy keyboards" \
+  "report         report changes to affected pull requests" \
   "--downloads-keyman-com=DOWNLOADS_KEYMAN_COM_URL  URL of downloads server" \
   "--help-keyman-com=HELP_KEYMAN_COM                Path to help.keyman.com repository" \
   "--s-keyman-com=S_KEYMAN_COM                      Path to s.keyman.com repository" \
@@ -33,6 +36,7 @@ export RSYNC_DEST
 
 function do_build() {
   builder_echo "Building all keyboards"
+  select_node_version
   "${REPO_ROOT}/build.sh"
   builder_echo "Finished building all keyboards"
 }
@@ -79,12 +83,20 @@ function do_publish() {
   _upload_to_help_keyman_com
 }
 
+function do_report() {
+  "${REPO_ROOT}/resources/build/version/build.sh" configure build
+  local BUILD_ID="${BUILD_URL##*/}"
+  "${REPO_ROOT}/resources/build/version/build.sh" run --teamcity-token "$TEAMCITY_TOKEN" --github-token "$GITHUB_TOKEN" --build-id "$BUILD_ID"
+}
+
 cd "${REPO_ROOT}"
 
 if builder_has_action all; then
   do_build
   do_publish
+  do_report
 else
   builder_run_action  build    do_build
   builder_run_action  publish  do_publish
+  builder_run_action  report   do_report
 fi

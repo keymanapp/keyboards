@@ -1,9 +1,7 @@
 Kmhmu (SIL) Keyboard
 =====================
 
-Copyright (C) 2008-2020 SIL International
-
-Version 1.6
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 Lao-script Kmhmu language keyboard

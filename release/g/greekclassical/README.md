@@ -1,7 +1,7 @@
 Greek Classical keyboard
 ==============
 
-(c) Manuel A. Lopez and SIL International
+(c) Manuel A. Lopez and SIL Global
 
 Description
 -----------

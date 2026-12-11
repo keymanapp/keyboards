@@ -1,9 +1,7 @@
 Albanian Basic keyboard
 ==============
 
-© 2008-2019 SIL International
-
-Version 1.1
+© SIL Global
 
 Description
 -----------

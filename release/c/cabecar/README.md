@@ -1,7 +1,7 @@
 Cabécar Keyboard / Teclado Cabécar
 ==============
 
-© 2020-2022 Victoria Quint
+© Victoria Quint
 
 
 Description
