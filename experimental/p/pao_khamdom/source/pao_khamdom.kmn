@@ -1,0 +1,271 @@
+c pao_khamdom - Gboard 5-row Layout + SIL Myanmar3 (ေ-first) Smart Unicode Rules
+store(&VERSION) '15.0'
+store(&NAME) "Khamdom Pa-O (Experimental)"
+store(&COPYRIGHT) 'Copyright (c) 2026'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'mobile tablet web'
+store(&LAYOUTFILE) 'pao_khamdom.keyman-touch-layout'
+
+begin Unicode > use(main)
+
+c --- UTN #11 Canonical Tier Definitions ---
+store(t_ya)    U+103B
+store(t_ra)    U+103C
+store(t_wa)    U+103D
+store(t_ha)    U+103E
+store(t_e)     U+1031
+store(t_i)     U+102D U+102E
+store(t_u)     U+102F U+1030
+store(t_aa)    U+102B U+102C
+store(t_ai)    U+1032
+store(t_am)    U+1036
+store(t_aia)   U+1032 U+1036
+store(t_dot)   U+1037
+store(t_asat)  U+103A
+store(t_vis)   U+1038
+
+store(medials) outs(t_ya) outs(t_ra) outs(t_wa) outs(t_ha)
+
+c --- Cumulative "strictly higher tier" sets ---
+store(gt_dot)  outs(t_asat) outs(t_vis)
+store(gt_aia)  outs(t_dot) outs(gt_dot)
+store(gt_aa)   outs(t_aia) outs(gt_aia)
+store(gt_u)    outs(t_aa) outs(gt_aa)
+store(gt_i)    outs(t_u) outs(gt_u)
+store(gt_e)    outs(t_i) outs(gt_i)
+store(gt_ha)   outs(t_e) outs(gt_e)
+store(gt_wa)   outs(t_ha) outs(gt_ha)
+store(gt_ra)   outs(t_wa) outs(gt_wa)
+store(gt_ya)   outs(t_ra) outs(gt_ra)
+
+c --- Touch & hardware consonant key-to-char mapping for leading_e ---
+store(touchConsKeys) [U_1000] [U_1001] [U_1002] [U_1003] [U_1004] [U_1005] [U_1006] [U_1007] \
+                     [U_1008] [U_1009] [U_100A] [U_100B] [U_100C] [U_100D] [U_100E] [U_100F] \
+                     [U_1010] [U_1011] [U_1012] [U_1013] [U_1014] [U_1015] [U_1016] [U_1017] \
+                     [U_1018] [U_1019] [U_101A] [U_101B] [U_101C] [U_101D] [U_101E] [U_101F] \
+                     [U_1020] [U_1021] [U_103F]
+
+store(touchConsChars) U+1000 U+1001 U+1002 U+1003 U+1004 U+1005 U+1006 U+1007 \
+                      U+1008 U+1009 U+100A U+100B U+100C U+100D U+100E U+100F \
+                      U+1010 U+1011 U+1012 U+1013 U+1014 U+1015 U+1016 U+1017 \
+                      U+1018 U+1019 U+101A U+101B U+101C U+101D U+101E U+101F \
+                      U+1020 U+1021 U+103F
+
+store(hwConsKeys) [K_Q] [K_W] [K_E] [K_R] [K_T] [K_Y] [K_U] [K_I] [K_O] [K_P] \
+                  [K_Z] [K_X] [K_C] [K_V] [K_B] [K_N] [K_COMMA] [K_LBRKT] \
+                  [SHIFT K_Q] [SHIFT K_W] [SHIFT K_P] [SHIFT K_A] [SHIFT K_K] [SHIFT K_L] \
+                  [SHIFT K_COLON] [SHIFT K_Z] [SHIFT K_X] [SHIFT K_C] [SHIFT K_V] [SHIFT K_B] \
+                  [SHIFT K_N] [SHIFT K_COMMA]
+
+store(hwConsChars) U+1006 U+1010 U+1014 U+1019 U+1021 U+1015 U+1000 U+1004 U+101E U+1005 \
+                   U+1016 U+1011 U+1001 U+101C U+1018 U+100A U+101A U+101F \
+                   U+1008 U+101D U+100F U+1017 U+1012 U+1013 \
+                   U+1002 U+1007 U+100C U+1003 U+1020 U+101B \
+                   U+1009 U+101F
+
+group(main) using keys
+  c ============================================================
+  c 1. Pre-base Vowel E (ေ / U+1031) — SIL Myanmar3 ေ-first
+  c Always starts a fresh leading_e so syllables like ရှေ့နေ, သာနေ,
+  c သူတော်, တောနေ never lose or misplace the next ေ.
+  c ============================================================
+  + [U_1031] > dk(leading_e) U+1031
+  + [K_A]    > dk(leading_e) U+1031
+
+  c --- Clean backspace/space when uncommitted leading_e is at cursor ---
+  dk(leading_e) U+1031 + [K_BKSP]  > nul
+  dk(leading_e) U+1031 + [K_SPACE] > U+1031 ' '
+
+  c --- Consonants following leading_e (including ေ + medial(s) + consonant) ---
+  dk(leading_e) any(medials) any(medials) U+1031 + any(touchConsKeys) > index(touchConsChars, 5) context(2) context(3) U+1031
+  dk(leading_e) any(medials) U+1031 + any(touchConsKeys)              > index(touchConsChars, 4) context(2) U+1031
+  dk(leading_e) U+1031 + any(touchConsKeys)                           > index(touchConsChars, 3) U+1031
+
+  dk(leading_e) any(medials) any(medials) U+1031 + any(hwConsKeys) > index(hwConsChars, 5) context(2) context(3) U+1031
+  dk(leading_e) any(medials) U+1031 + any(hwConsKeys)              > index(hwConsChars, 4) context(2) U+1031
+  dk(leading_e) U+1031 + any(hwConsKeys)                           > index(hwConsChars, 3) U+1031
+
+  dk(leading_e) U+1031 + [U_100B_1039_100C] > U+100B U+1039 U+100C U+1031
+  dk(leading_e) U+1031 + [U_100D_1039_100E] > U+100D U+1039 U+100E U+1031
+  dk(leading_e) U+1031 + [U_100F_1039_100D] > U+100F U+1039 U+100D U+1031
+  dk(leading_e) U+1031 + [U_100F_1039_100C] > U+100F U+1039 U+100C U+1031
+  dk(leading_e) U+1031 + [U_1009_1039_100A] > U+1009 U+1039 U+100A U+1031
+
+  c ============================================================
+  c 2. Medials: ျ (103B), ြ (103C), ွ (103D), ှ (103E)
+  c ============================================================
+  c --- ျ (U+103B) ---
+  dk(leading_e) U+1031 + [U_103B] > dk(leading_e) U+103B U+1031
+  dk(leading_e) U+1031 + [K_S]    > dk(leading_e) U+103B U+1031
+  any(gt_ya) any(gt_ya) any(gt_ya) any(gt_ya) + [U_103B] > U+103B context(1) context(2) context(3) context(4)
+  any(gt_ya) any(gt_ya) any(gt_ya) + [U_103B]            > U+103B context(1) context(2) context(3)
+  any(gt_ya) any(gt_ya) + [U_103B]                       > U+103B context(1) context(2)
+  any(gt_ya) + [U_103B]                                  > U+103B context(1)
+  any(gt_ya) any(gt_ya) any(gt_ya) + [K_S]               > U+103B context(1) context(2) context(3)
+  any(gt_ya) any(gt_ya) + [K_S]                          > U+103B context(1) context(2)
+  any(gt_ya) + [K_S]                                     > U+103B context(1)
+  + [U_103B] > U+103B
+  + [K_S]    > U+103B
+
+  c --- ြ (U+103C) ---
+  dk(leading_e) U+1031 + [U_103C] > dk(leading_e) U+103C U+1031
+  dk(leading_e) U+1031 + [K_J]    > dk(leading_e) U+103C U+1031
+  any(gt_ra) any(gt_ra) any(gt_ra) any(gt_ra) + [U_103C] > U+103C context(1) context(2) context(3) context(4)
+  any(gt_ra) any(gt_ra) any(gt_ra) + [U_103C]            > U+103C context(1) context(2) context(3)
+  any(gt_ra) any(gt_ra) + [U_103C]                       > U+103C context(1) context(2)
+  any(gt_ra) + [U_103C]                                  > U+103C context(1)
+  any(gt_ra) any(gt_ra) any(gt_ra) + [K_J]               > U+103C context(1) context(2) context(3)
+  any(gt_ra) any(gt_ra) + [K_J]                          > U+103C context(1) context(2)
+  any(gt_ra) + [K_J]                                     > U+103C context(1)
+  + [U_103C] > U+103C
+  + [K_J]    > U+103C
+
+  c --- ွ (U+103D) ---
+  dk(leading_e) any(t_ha) U+1031 + [U_103D] > dk(leading_e) U+103D context(2) U+1031
+  dk(leading_e) any(t_ra) U+1031 + [U_103D] > dk(leading_e) context(2) U+103D U+1031
+  dk(leading_e) any(t_ya) U+1031 + [U_103D] > dk(leading_e) context(2) U+103D U+1031
+  dk(leading_e) U+1031 + [U_103D]           > dk(leading_e) U+103D U+1031
+  dk(leading_e) U+1031 + [SHIFT K_G]        > dk(leading_e) U+103D U+1031
+  any(gt_wa) any(gt_wa) any(gt_wa) any(gt_wa) + [U_103D] > U+103D context(1) context(2) context(3) context(4)
+  any(gt_wa) any(gt_wa) any(gt_wa) + [U_103D]            > U+103D context(1) context(2) context(3)
+  any(gt_wa) any(gt_wa) + [U_103D]                       > U+103D context(1) context(2)
+  any(gt_wa) + [U_103D]                                  > U+103D context(1)
+  any(gt_wa) any(gt_wa) any(gt_wa) + [SHIFT K_G]         > U+103D context(1) context(2) context(3)
+  any(gt_wa) any(gt_wa) + [SHIFT K_G]                    > U+103D context(1) context(2)
+  any(gt_wa) + [SHIFT K_G]                               > U+103D context(1)
+  + [U_103D]    > U+103D
+  + [SHIFT K_G] > U+103D
+
+  c --- ှ (U+103E) ---
+  dk(leading_e) any(t_wa) U+1031 + [U_103E] > dk(leading_e) context(2) U+103E U+1031
+  dk(leading_e) any(t_ra) U+1031 + [U_103E] > dk(leading_e) context(2) U+103E U+1031
+  dk(leading_e) any(t_ya) U+1031 + [U_103E] > dk(leading_e) context(2) U+103E U+1031
+  dk(leading_e) U+1031 + [U_103E]           > dk(leading_e) U+103E U+1031
+  dk(leading_e) U+1031 + [SHIFT K_S]        > dk(leading_e) U+103E U+1031
+  any(gt_ha) any(gt_ha) any(gt_ha) any(gt_ha) + [U_103E] > U+103E context(1) context(2) context(3) context(4)
+  any(gt_ha) any(gt_ha) any(gt_ha) + [U_103E]            > U+103E context(1) context(2) context(3)
+  any(gt_ha) any(gt_ha) + [U_103E]                       > U+103E context(1) context(2)
+  any(gt_ha) + [U_103E]                                  > U+103E context(1)
+  any(gt_ha) any(gt_ha) any(gt_ha) + [SHIFT K_S]         > U+103E context(1) context(2) context(3)
+  any(gt_ha) any(gt_ha) + [SHIFT K_S]                    > U+103E context(1) context(2)
+  any(gt_ha) + [SHIFT K_S]                               > U+103E context(1)
+  + [U_103E]    > U+103E
+  + [SHIFT K_S] > U+103E
+
+  c ============================================================
+  c 3. Post-E Vowels & Signs (allow repeated marks; reorder out-of-order)
+  c ============================================================
+  c --- ိ (U+102D) & ီ (U+102E) ---
+  dk(leading_e) U+1031 + [U_102D] > U+1031 U+102D
+  dk(leading_e) U+1031 + [U_102E] > U+1031 U+102E
+  any(gt_i) any(gt_i) any(gt_i) + [U_102D] > U+102D context(1) context(2) context(3)
+  any(gt_i) any(gt_i) + [U_102D]           > U+102D context(1) context(2)
+  any(gt_i) + [U_102D]                     > U+102D context(1)
+  any(gt_i) any(gt_i) any(gt_i) + [U_102E] > U+102E context(1) context(2) context(3)
+  any(gt_i) any(gt_i) + [U_102E]           > U+102E context(1) context(2)
+  any(gt_i) + [U_102E]                     > U+102E context(1)
+  any(gt_i) any(gt_i) + [K_D]              > U+102D context(1) context(2)
+  any(gt_i) + [K_D]                        > U+102D context(1)
+  any(gt_i) any(gt_i) + [SHIFT K_D]        > U+102E context(1) context(2)
+  any(gt_i) + [SHIFT K_D]                  > U+102E context(1)
+  + [U_102D]    > U+102D
+  + [U_102E]    > U+102E
+  + [K_D]       > U+102D
+  + [SHIFT K_D] > U+102E
+
+  c --- ု (U+102F) & ူ (U+1030) ---
+  dk(leading_e) U+1031 + [U_102F] > U+1031 U+102F
+  dk(leading_e) U+1031 + [U_1030] > U+1031 U+1030
+  any(gt_u) any(gt_u) any(gt_u) + [U_102F] > U+102F context(1) context(2) context(3)
+  any(gt_u) any(gt_u) + [U_102F]           > U+102F context(1) context(2)
+  any(gt_u) + [U_102F]                     > U+102F context(1)
+  any(gt_u) any(gt_u) any(gt_u) + [U_1030] > U+1030 context(1) context(2) context(3)
+  any(gt_u) any(gt_u) + [U_1030]           > U+1030 context(1) context(2)
+  any(gt_u) + [U_1030]                     > U+1030 context(1)
+  any(gt_u) any(gt_u) + [K_K]              > U+102F context(1) context(2)
+  any(gt_u) + [K_K]                        > U+102F context(1)
+  any(gt_u) any(gt_u) + [K_L]              > U+1030 context(1) context(2)
+  any(gt_u) + [K_L]                        > U+1030 context(1)
+  + [U_102F] > U+102F
+  + [U_1030] > U+1030
+  + [K_K]    > U+102F
+  + [K_L]    > U+1030
+
+  c --- ါ (U+102B) & ာ (U+102C) ---
+  dk(leading_e) U+1031 + [U_102B] > U+1031 U+102B
+  dk(leading_e) U+1031 + [U_102C] > U+1031 U+102C
+  dk(leading_e) U+1031 + [K_G]    > U+1031 U+102B
+  dk(leading_e) U+1031 + [K_M]    > U+1031 U+102C
+  any(gt_aa) any(gt_aa) + [U_102B] > U+102B context(1) context(2)
+  any(gt_aa) + [U_102B]            > U+102B context(1)
+  any(gt_aa) any(gt_aa) + [U_102C] > U+102C context(1) context(2)
+  any(gt_aa) + [U_102C]            > U+102C context(1)
+  any(gt_aa) + [K_G]               > U+102B context(1)
+  any(gt_aa) + [K_M]               > U+102C context(1)
+  + [U_102B] > U+102B
+  + [U_102C] > U+102C
+  + [K_G]    > U+102B
+  + [K_M]    > U+102C
+
+  c --- ဲ (U+1032) & ံ (U+1036) ---
+  dk(leading_e) U+1031 + [U_1032]    > U+1031 U+1032
+  dk(leading_e) U+1031 + [U_1036]    > U+1031 U+1036
+  dk(leading_e) U+1031 + [SHIFT K_J] > U+1031 U+1032
+  dk(leading_e) U+1031 + [SHIFT K_H] > U+1031 U+1036
+  any(gt_aia) any(gt_aia) + [U_1032] > U+1032 context(1) context(2)
+  any(gt_aia) + [U_1032]             > U+1032 context(1)
+  any(gt_aia) any(gt_aia) + [U_1036] > U+1036 context(1) context(2)
+  any(gt_aia) + [U_1036]             > U+1036 context(1)
+  any(gt_aia) + [SHIFT K_J]          > U+1032 context(1)
+  any(gt_aia) + [SHIFT K_H]          > U+1036 context(1)
+  + [U_1032]    > U+1032
+  + [U_1036]    > U+1036
+  + [SHIFT K_J] > U+1032
+  + [SHIFT K_H] > U+1036
+
+  c --- ့ (U+1037) — follows vowels, precedes ် (U+103A) per UTN #11 ---
+  dk(leading_e) U+1031 + [U_1037] > U+1031 U+1037
+  dk(leading_e) U+1031 + [K_H]    > U+1031 U+1037
+  any(gt_dot) + [U_1037]          > U+1037 context(1)
+  any(gt_dot) + [K_H]             > U+1037 context(1)
+  + [U_1037] > U+1037
+  + [K_H]    > U+1037
+
+  c --- ် (U+103A), း (U+1038), ္ (U+1039), ႋ (U+108B), ⋮ (U+22EE) ---
+  dk(leading_e) U+1031 + [U_103A] > U+1031 U+103A
+  dk(leading_e) U+1031 + [U_1038] > U+1031 U+1038
+  dk(leading_e) U+1031 + [U_1039] > U+1031 U+1039
+  dk(leading_e) U+1031 + [U_108B] > U+1031 U+108B
+  dk(leading_e) U+1031 + [U_22EE] > U+1031 U+22EE
+  dk(leading_e) U+1031 + [K_COLON]> U+1031 U+1038
+  + [U_103A] > U+103A
+  + [U_1038] > U+1038
+  + [U_1039] > U+1039
+  + [U_108B] > U+108B
+
+  c ============================================================
+  c 4. Physical/Hardware Keyboard Consonants & Digits
+  c ============================================================
+  + any(hwConsKeys) > index(hwConsChars, 1)
+  + [K_PERIOD]       > U+104B
+  + [K_RBRKT]        > U+1029
+  + [SHIFT K_E]      > U+1023
+  + [SHIFT K_R]      > U+104E
+  + [SHIFT K_T]      > U+1024
+  + [SHIFT K_Y]      > U+104C
+  + [SHIFT K_U]      > U+1025
+  + [SHIFT K_I]      > U+104D
+  + [SHIFT K_O]      > U+103F
+  + [SHIFT K_F]      > U+1039
+  + [SHIFT K_M]      > U+1026
+  + [SHIFT K_PERIOD] > U+104A
+  + [K_1] > U+1041
+  + [K_2] > U+1042
+  + [K_3] > U+1043
+  + [K_4] > U+1044
+  + [K_5] > U+1045
+  + [K_6] > U+1046
+  + [K_7] > U+1047
+  + [K_8] > U+1048
+  + [K_9] > U+1049
+  + [K_0] > U+1040
