@@ -61,3 +61,6 @@ the keyboard returns to Devanāgarī after <kbd>Space</kbd>.</p>
 <kbd>Q</kbd><kbd>3</kbd> Private Use Area accents for the Sanskrit 2003 font only.
 <kbd>Q</kbd><kbd>0</kbd> returns to the Unicode Devanāgarī accents. <kbd>HH</kbd> also outputs a
 Sanskrit 2003 Private Use Area character (non-combining visarga).</p>
+
+<h2>Contact</h2>
+<p>Questions and suggestions: <a href="mailto:saarthaka.sanskrit@gmail.com">saarthaka.sanskrit@gmail.com</a></p>

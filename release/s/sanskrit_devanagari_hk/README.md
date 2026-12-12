@@ -21,6 +21,7 @@ Other fonts with good Vedic support: Sanskrit 2020, Sanskrit 2003, Chandas.
 
 Links
 -----
+* Contact: [saarthaka.sanskrit@gmail.com](mailto:saarthaka.sanskrit@gmail.com)
 * [Keyboard help](https://help.keyman.com/keyboard/sanskrit_devanagari_hk)
 
 Supported Platforms
