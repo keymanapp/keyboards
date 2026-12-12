@@ -17,6 +17,7 @@ store(translitU)   'ā' 'ī' 'ū' 'ṭ' 'ḍ' 'ṅ' 'ñ' 'ṇ' 'ś' 'ṣ' 'ḥ'
 store(translitUU)  'Ā' 'Ī' 'Ū' 'Ṭ' 'Ḍ' 'Ṅ' 'Ñ' 'Ṇ' 'Ś' 'Ṣ' 'Ḥ' 
 store(vowel)       'a' 'i' 'u' 'A' 'I' 'U' 
 store(vowelDT)     'ā' 'ī' 'ū' 'Ā' 'Ī' 'Ū'
+store(vowelKey)    'a' 'i' 'u'
 store(vowAnU)      'R' 'L'
 store(vowAnT)      'ṛ' 'ḷ'
 store(vowAndhIrgaT)'ṝ' 'ḹ'
@@ -44,7 +45,7 @@ c deadkey
 
 c Rules for uppercase transliteration
 + any(uppercase) > index(translitU,1) use(rota) 
-+ any(vowel) > index(vowel,1) use(rota)
++ any(vowelKey) > index(vowelKey,1) use(rota)
 + any(vowAnU) > index(vowAnT,1) use(rota)
 any(translitU) + '=' > index(translitUU,1)    c Uppercase Translit characters
 any(vowAnTL) + '=' > index(vowAnTU,1)    c Uppercase Translit characters
