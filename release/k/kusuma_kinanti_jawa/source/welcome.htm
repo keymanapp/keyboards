@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Penggunaan Kusuma Kinanti</title>
+    <style>
+        /* === DEKLARASI FONT GABUNGAN + FALLBACK === */
+        @font-face { 
+            font-family: 'KusumaKinantiFonts'; 
+            src: url('NotoSansKawi-Regular.ttf'), local('Kakawin'), local('Noto Sans Kawi'); 
+            unicode-range: U+11F00-11F5F; 
+        }
+        @font-face { 
+            font-family: 'KusumaKinantiFonts'; 
+            src: url('SimbarDwijendra-Regular.otf'), local('Noto Sans Balinese'), local('SimbarDwijendra'); 
+            unicode-range: U+1B00-1B7F; 
+        }
+        @font-face { 
+            font-family: 'KusumaKinantiFonts'; 
+            src: url('jayabaya-Reguler.otf'), local('Noto Sans Javanese'), local('Jayabaya'); 
+            unicode-range: U+A980-A9FF; /* Ditambahkan sampai A9FF */
+        }
+
+        /* 1. Jarak antar blok sampel (Sampel 1 ke Sampel 2) */
+        .sample-block {
+            margin-bottom: 24px; /* Memberi jarak bawah tiap sampel */
+            padding: 12px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        /* 2. Jarak antara teks Latin dengan grup aksara */
+        .sample-latin {
+            margin-bottom: 10px; /* Jarak dari teks Latin ke baris aksara pertama */
+            font-weight: 500;
+        }
+
+        /* 3. Jarak antar baris aksara (Jawa -> Bali -> Kawi) */
+        .sample-aksara-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* Memberi jarak otomatis antar baris aksara */
+        }
+
+        /* 4. Mengatur tinggi baris agar aksara bertumpuk tidak terpotong */
+        .sample-aksara-line {
+            line-height: 1.8; /* Mencegah sandhangan/pasangan bertabrakan */
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* 5. Jarak antara label (misal 'Jawa:') dan teks aksaranya */
+        .sample-aksara-label {
+            min-width: 55px; /* Menjaga label tetap rata kiri */
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* 6. Pengaturan ukuran font aksara agar nyaman dibaca */
+        .aksara {
+            font-size: 1.15em; /* Aksara biasanya butuh sedikit lebih besar dari latin */
+        }
+
+        body { font-family: 'KusumaKinantiFonts', 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px; margin: 0; max-width: 900px; margin-left: auto; margin-right: auto; }
+        h1 { color: #27ae60; font-size: 1.6em; margin-top: 0; }
+        h2 { color: #2c3e50; font-size: 1.25em; border-bottom: 2px solid #27ae60; padding-bottom: 4px; margin-top: 25px; }
+        
+        .alert { background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 0.9em; }
+        .highlight-box { background-color: #f4fbf7; border-left: 5px solid #27ae60; padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 0.95em; }
+        .pdf-section { background-color: #e8f4fd; border: 1px solid #b3d7ff; padding: 15px; border-radius: 6px; margin-top: 25px; text-align: center; }
+        .btn-pdf { display: inline-block; padding: 12px 24px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 1em; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: background 0.2s; }
+        .btn-pdf:hover { background-color: #219653; }
+        
+        kbd { background-color: #e9ecef; border: 1px solid #ced4da; border-radius: 3px; padding: 2px 6px; font-family: monospace; font-weight: bold; font-size: 0.9em; color: #495057; }
+        ul, ol { padding-left: 20px; margin: 8px 0; font-size: 0.95em; }
+        li { margin-bottom: 8px; }
+        .aksara { font-size: 1.2em; font-weight: bold; }
+        
+        .note { font-style: italic; color: #666; font-size: 0.9em; margin-top: 4px; display: block; }
+        
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 0.9em; }
+        th, td { border: 1px solid #dee2e6; padding: 8px 12px; text-align: left; }
+        th { background-color: #f8f9fa; color: #2c3e50; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        
+        /* Sample Code Styling */
+        .sample-block { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 15px; border-radius: 6px; margin: 12px 0; font-size: 0.95em; }
+        .sample-latin { font-family: monospace; font-size: 0.95em; font-weight: bold; color: #d63384; word-break: break-all; margin-bottom: 6px; }
+        .sample-aksara-group { margin-left: 10px; border-left: 3px solid #27ae60; padding-left: 10px; line-height: 1.8; }
+        .sample-aksara-line { font-size: 1.15em; word-break: break-all; }
+        .sample-aksara-label { font-size: 0.75em; font-weight: bold; color: #6c757d; font-family: sans-serif; display: inline-block; width: 50px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎉 Instalasi Berhasil!</h1>
+    
+    <div class="alert">
+        <strong>PENTING:</strong>
+        <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+            <li>Pastikan aplikasi mengetik Anda (seperti MS Word, LibreOffice, atau QuickEdit) menggunakan font Unicode yang sesuai agar aksara tidak muncul sebagai kotak kosong.</li>
+        </ul>
+    </div>
+
+    <h2>Aturan Dasar Pengetikan</h2>
+    <ul>
+        <li>Setiap mengetik huruf dasar akan muncul tanda pemati <span class="aksara">꧀</span> (untuk menjaga akurasi tata tulis kuno). Tanda ini otomatis hilang saat diberi vokal atau konsonan berikutnya. Contoh: <kbd>h</kbd> + <kbd>a</kbd> = <span class="aksara">ꦲ</span>.</li>
+        <li>Pengguna harus menambahkan sandhangan selanjutnya untuk menghilangkan tanda pemati persis seperti pengetikan latin:
+            <ul>
+                <li><kbd>h</kbd> + <kbd>a</kbd> = <span class="aksara">ꦲ</span></li>
+                <li><kbd>h</kbd> + <kbd>i</kbd> = <span class="aksara">ꦲꦶ</span></li>
+                <li><kbd>h</kbd> + <kbd>u</kbd> = <span class="aksara">ꦲꦸ</span></li>
+            </ul>
+        </li>
+        <li>Gunakan tombol <kbd>Spasi</kbd> di akhir kata untuk mengeluarkan Pangkon / Wirama / Pemati.</li>
+    </ul>
+
+    <h2>Pintasan Navigasi & Fitur Spesial</h2>
+    <ol>
+        <li>
+            <strong>Khusus HP / Layar Sentuh (Varian Bentuk & Fonetik):</strong> 
+            Untuk aksara yang memiliki bentuk lain atau varian fonetik (misalnya mengubah huruf <kbd>d</kbd> <span class="aksara">ꦢ꧀</span> menjadi <kbd>dh</kbd> <span class="aksara">ꦣ꧀</span> pada Aksara Jawa), Anda dapat menggunakan dua cara:
+            <ul>
+                <li><em>Tekan-Tahan (Longpress):</em> Sentuh dan tahan tombol huruf dasar, lalu pilih opsi varian yang muncul di atasnya.</li>
+                <li><em>Gesek Cepat (Swipe Up):</em> Cukup sentuh lalu <strong>gesek/usap tombol ke arah atas</strong> secara kilat untuk langsung memunculkan karakter varian tanpa harus menunggu menu pop-up terbuka.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Melalui Tombol Jari (Komputer / HP):</strong> 
+            Ketik huruf dasarnya terlebih dahulu (dengan tanda pemati), lalu tekan tombol <kbd>TAB</kbd> untuk menggulir dan memilih variasi bentuk aksara secara cepat sebelum Anda memasukkan huruf vokal.
+        </li>
+        <li>
+            <strong>Pintasan Pengetikan Aksara Swara:</strong>
+            Dapat dipanggil setelah mengetikkan aksara <kbd>h</kbd> + vokal lalu menekan tombol <kbd>Tab</kbd> / <kbd>Spasi</kbd>:
+            <ul>
+                <li><kbd>h</kbd> + <kbd>a</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦄ</span></li>
+                <li><kbd>h</kbd> + <kbd>i</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦅ</span></li>
+                <li><kbd>h</kbd> + <kbd>u</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦈ</span></li>
+                <li><kbd>h</kbd> + <kbd>e</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦌ</span></li>
+                <li><kbd>h</kbd> + <kbd>ĕ</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦄꦼ</span></li>
+                <li><kbd>h</kbd> + <kbd>o</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦎ</span></li>
+            </ul>
+        </li>
+        <li>
+            <strong>Aksara Swara Panjang:</strong>
+            Bisa didapatkan dengan menekan ulang vokal yang sama setelah aksara swara awal terbentuk:
+            <ul>
+                <li><span class="aksara">ꦄ</span> + <kbd>a</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦄꦴ</span></li>
+                <li><span class="aksara">ꦅ</span> + <kbd>i</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦇ</span></li>
+                <li><span class="aksara">ꦈ</span> + <kbd>u</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦈꦴ</span></li>
+                <li><span class="aksara">ꦌ</span> + <kbd>e</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦍ</span></li>
+                <li><span class="aksara">ꦄꦼ</span> + <kbd>ĕ</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦄꦼꦴ</span></li>
+                <li><span class="aksara">ꦎ</span> + <kbd>o</kbd> + <kbd>Tab/Spasi</kbd> = <span class="aksara">ꦎꦴ</span></li>
+            </ul>
+        </li>
+        <li>
+            <strong>Pemataan & Ligatur Pasangan:</strong>
+            <ul>
+                <li>Jika aksara selanjutnya ingin dimatikan maka langsung mengetikkan konsonan berikutnya.
+                    <br>Contoh: <kbd>k</kbd>+<kbd>n</kbd>+<kbd>a</kbd> = <span class="aksara">ꦏ꧀ꦤ</span> | <kbd>r</kbd>+<kbd>a</kbd>+<kbd>k</kbd>+<kbd>r</kbd>+<kbd>y</kbd>+<kbd>a</kbd> = <span class="aksara">ꦫꦏꦿꦾ</span>
+                </li>
+                <li>Jika tidak ada vokal lagi maka pengetikan diakhiri spasi untuk mengeluarkan wirama.
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦏꦤ꧀</span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Penggunaan Spasi & Sigeg (x=ng, r, h):</strong>
+            <ul>
+                <li>Spasi digunakan untuk memisahkan ligatur dan mengaktifkan sigeg untuk karakter <kbd>x</kbd> (ng), <kbd>r</kbd>, dan <kbd>h</kbd>.
+                    <br>Contoh: <kbd>n</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd>+<kbd>t</kbd>+<kbd>i</kbd> = <span class="aksara">ꦤꦤ꧀‌ꦠꦶ</span>
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>r</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦏꦫ꧀</span>
+                </li>
+                <li>Ketika menekan spasi, akan muncul tanda lingkaran titik (<code>◌</code>) untuk memudahkan pemutusan ligatur: <kbd>t</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦠꦤ꧀◌</span>
+                <li>Pada ujung baris, digunakan <em>ra+wirama</em> otomatis, bukan layar, repha, atau surang.
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>h</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦏꦃ</span>
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>x(ng)</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦏꦁ</span> 
+                </li>
+                <li>Pintasan panglancar ha: tekan <kbd>Spasi</kbd> + <kbd>Vokal</kbd> setelah tanda pemati.
+                    <br>Contoh: <kbd>t</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd>+<kbd>u</kbd>+<kbd>n</kbd>+<kbd>i</kbd> = <span class="aksara">ꦠꦤ꧀ꦲꦸꦤꦶ</span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Otomatisasi Layar/Repha-Dwita Mandiri & Aturan Sigeg:</strong>
+            <ul>
+                <li>Jika setelah karakter “r” tidak mengetik spasi sebagai sigeg, maka otomatis membentuk layar/repha-dwita:
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>r</kbd>+<kbd>n</kbd>+<kbd>a</kbd> = <span class="aksara">ꦏꦂꦟ꧀ꦤ</span>
+                    <br>Contoh: <kbd>d</kbd>+<kbd>i</kbd>+<kbd>r</kbd>+<kbd>Shift+g</kbd>+<kbd>a</kbd> = <span class="aksara">ꦢꦶꦂꦒ꧀ꦓ</span>
+                </li>
+                <li><span class="note">Aturan Sigeg: Sigeg adalah penanda akhir kata untuk r, ng, dan h. Jika kata belum selesai, sigeg tidak boleh dikeluarkan:</span>
+                    <ul>
+                        <li><em>panggung</em> = <span class="aksara">ꦥꦔ꧀ꦒꦸꦁ</span> (bukan <span class="aksara">ꦥꦁꦒꦸꦁ</span>)</li>
+                        <li><em>mayang mekar</em> = <span class="aksara">ꦩꦪꦁꦩꦼꦏꦫ꧀</span></li>
+                        <li><em>brahma</em> = <span class="aksara">ꦧꦿꦲ꧀ꦩ</span> (bukan <span class="aksara">ꦧꦿꦃꦩ</span>)</li>
+                        <li><em>wayah wengi</em> = <span class="aksara">ꦮꦪꦃꦮꦼꦔꦶ</span></li>
+                        <li><em>sarwa</em> = <span class="aksara">ꦱꦂꦮ꧀ꦮ</span> (bukan <span class="aksara">ꦱꦂꦮ</span>)</li>
+                        <li><em>sekar jambu</em> = <span class="aksara">ꦱꦼꦏꦂꦗꦩ꧀ꦧꦸ</span></li>
+                    </ul>
+                </li>
+                <li>Penulisan <em>dwita na-mahaprana</em> (teks spesial): tekan <kbd>n</kbd> + <kbd>Spasi</kbd>:
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>r</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd>+<kbd>o</kbd> = <span class="aksara">ꦏꦂꦟ꧀ꦟꦺꦴ</span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Auto-Koreksi La Pepet, Ra Pepet, & Cakra Pepet:</strong>
+            <ul>
+                <li><kbd>l</kbd> + <kbd>q(ĕ)</kbd> = <span class="aksara">ꦊ</span> </li>
+                <li><kbd>r</kbd> + <kbd>q(ĕ)</kbd> = <span class="aksara">ꦉ</span></li>
+                <li><kbd>k</kbd> + <kbd>r</kbd> + <kbd>q(ĕ)</kbd> = <span class="aksara">ꦏꦽ</span></li>
+                <li>Jika pengguna salah memasukkan sandhangan lagi setelah aksara tersebut, tetap terkoreksi otomatis:
+                    <br>Contoh: <kbd>l</kbd> + <kbd>q(ĕ)</kbd> + <kbd>i</kbd> = <span class="aksara">ꦊ</span>
+                </li>
+                <li>Untuk mengeluarkan pasangan <em>pa-cerek</em>, tambahkan spasi:
+                    <br>Contoh: <kbd>m</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>i</kbd>+<kbd>s</kbd>+<kbd>Spasi</kbd>+<kbd>r</kbd>+<kbd>ĕ</kbd>+<kbd>x(ng)</kbd>+<kbd>g</kbd>+<kbd>a</kbd> = <span class="aksara">ꦩꦤꦶꦱ꧀ꦉꦔ꧀ꦒ</span>
+                </li>
+                <li>Secara otomatis membentuk <em>swara nga lelet</em> jika aksara sebelumnya dimatikan. Untuk mengeluarkan pasangan <em>la pepet</em>, tekan spasi setelah nga lelet muncul:
+                    <br>Contoh: <kbd>t</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>l</kbd>+<kbd>q(ĕ)</kbd>+<kbd>b</kbd>+<kbd>u</kbd>+<kbd>h</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦠꦤ꧀‌ꦊꦧꦸꦃ</span> 
+                    <br>Contoh: <kbd>k</kbd>+<kbd>l</kbd>+<kbd>q(ĕ)</kbd>+<kbd>Spasi</kbd>+<kbd>l</kbd>+<kbd>ĕ</kbd>+<kbd>p</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦏ꧀ꦭ‍‍‍ꦼꦊꦥ꧀‌</span> 
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Auto-Koreksi Variasi Sandhangan & Kombinasi Vokal:</strong>
+            <ul>
+                <li>Bobot sandhangan dapat diubah dengan menekan tombol vokal dua kali:
+                    <br><kbd>a</kbd>+<kbd>a</kbd> = <span class="aksara">ꦴ</span> | <kbd>i</kbd>+<kbd>i</kbd> = <span class="aksara">ꦷ</span> | <kbd>u</kbd>+<kbd>u</kbd> = <span class="aksara">ꦹ</span> | <kbd>e</kbd>+<kbd>e</kbd> = <span class="aksara">ꦻ</span> | <kbd>o</kbd>+<kbd>o</kbd> = <span class="aksara">ꦻꦴ</span> | <kbd>q</kbd>+<kbd>q</kbd> = <span class="aksara">ꦼꦴ</span>
+                </li>
+                <li>Diftong: <kbd>a</kbd>+<kbd>i</kbd> = <span class="aksara">ꦻ</span> (ai) | <kbd>a</kbd>+<kbd>u</kbd> = <span class="aksara">ꦻꦴ</span> (au)</li>
+                <li>Tabel Kombinasi Vokal Tambahan:
+                    <table>
+                        <tr>
+                            <td><kbd>i</kbd>+<kbd>a</kbd> = -ya (kia = <span class="aksara">ꦏꦾ</span>)</td>
+                            <td><kbd>e</kbd>+<kbd>a</kbd> = eya (hea = <span class="aksara">ꦲꦺꦪ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>i</kbd>+<kbd>u</kbd> = -yu (kiu = <span class="aksara">ꦏꦾꦸ</span>)</td>
+                            <td><kbd>e</kbd>+<kbd>i</kbd> = eyi (hei = <span class="aksara">ꦲꦺꦪꦶ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>i</kbd>+<kbd>ĕ</kbd> = -yu (kiĕ = <span class="aksara">ꦏꦾꦼ</span>)</td>
+                            <td><kbd>e</kbd>+<kbd>u</kbd> = eyu (heu = <span class="aksara">ꦲꦺꦪꦸ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>i</kbd>+<kbd>e</kbd> = -ye (kie = <span class="aksara">ꦏꦾꦺ</span>)</td>
+                            <td><kbd>e</kbd>+<kbd>ĕ</kbd> = eyĕ (heĕ = <span class="aksara">ꦲꦺꦲꦼ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>i</kbd>+<kbd>o</kbd> = -yo (kio = <span class="aksara">ꦏꦾꦺꦴ</span>)</td>
+                            <td><kbd>e</kbd>+<kbd>o</kbd> = eyo (heo = <span class="aksara">ꦲꦺꦪꦺꦴ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>u</kbd>+<kbd>a</kbd> = -wa (kua = <span class="aksara">ꦏ꧀ꦮ</span>)</td>
+                            <td><kbd>o</kbd>+<kbd>a</kbd> = owa (hoa = <span class="aksara">ꦲꦺꦴꦮ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>u</kbd>+<kbd>i</kbd> = -wi (kwi = <span class="aksara">ꦏ꧀ꦮꦶ</span>)</td>
+                            <td><kbd>o</kbd>+<kbd>i</kbd> = owi (hoi = <span class="aksara">ꦲꦺꦴꦮꦶ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>u</kbd>+<kbd>ĕ</kbd> = -wi (kwĕ = <span class="aksara">ꦏ꧀ꦮꦼ</span>)</td>
+                            <td><kbd>o</kbd>+<kbd>u</kbd> = owu (hou = <span class="aksara">ꦲꦺꦴꦮꦸ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>u</kbd>+<kbd>e</kbd> = -we (kwe = <span class="aksara">ꦏ꧀ꦮꦺ</span>)</td>
+                            <td><kbd>o</kbd>+<kbd>e</kbd> = owe (hoe = <span class="aksara">ꦲꦺꦴꦮꦺ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><kbd>u</kbd>+<kbd>o</kbd> = -wo (kwo = <span class="aksara">ꦏ꧀ꦮꦺꦴ</span>)</td>
+                            <td><kbd>o</kbd>+<kbd>ĕ</kbd> = owĕ (hoĕ = <span class="aksara">ꦲꦺꦴꦮꦼ</span>)</td>
+                        </tr>
+                    </table>
+                    <span class="note">*Selain kombinasi di atas, setiap pertemuan dua vokal akan membuat vokal kedua ditulis dengan panglancar h- (contoh: hĕa = hĕha = <span class="aksara">ꦲꦼꦲ</span>).</span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Auto-Koreksi Warga Aksara Otomatis:</strong>
+            <ul>
+                <li>Memandu kesesuaian warga aksara secara otomatis tanpa perlu perbaikan manual:
+                    <br>Contoh: <kbd>h</kbd>+<kbd>e</kbd>+<kbd>s</kbd>+<kbd>f</kbd>+<kbd>i</kbd> = <span class="aksara">ꦲꦺꦰ꧀ꦛꦶ</span> 
+                    <br>Contoh: <kbd>k</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>c</kbd>+<kbd>a</kbd> = <span class="aksara">ꦏꦚ꧀ꦕ</span>
+                </li>
+                <li>Kombinasi ka/ga + sa puspa: Jika aksara ka/ga dimatikan aksara sa maka akan membentuk <span class="aksara">ꦏ꧀ꦰ</span>.
+                    <br>Gunakan <kbd>Spasi</kbd> setelah <kbd>k</kbd> jika ingin mencegahnya:
+                    <br><kbd>t</kbd>+<kbd>a</kbd>+<kbd>k</kbd>+<kbd>Spasi</kbd>+<kbd>s</kbd>+<kbd>u</kbd>+<kbd>k</kbd>+<kbd>a</kbd> = <span class="aksara">ꦠꦏ꧀ꦱꦸꦏ</span>
+                    <br><kbd>l</kbd>+<kbd>a</kbd>+<kbd>k</kbd>+<kbd>s</kbd>+<kbd>m</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>a</kbd> = <span class="aksara">ꦭꦏ꧀ꦰ꧀ꦩꦤ</span> 
+                </li>
+                <li>Koreksi s-j atau s-c menjadi śj / śc:
+                    <br><kbd>p</kbd>+<kbd>a</kbd>+<kbd>s</kbd>+<kbd>c</kbd>+<kbd>a</kbd> = <span class="aksara">ꦥꦯ꧀ꦕ</span> 
+                    <br><kbd>h</kbd>+<kbd>a</kbd>+<kbd>s</kbd>+<kbd>j</kbd>+<kbd>a</kbd> = <span class="aksara">ꦲꦯ꧀ꦗ</span>
+                    <br><span class="note">Gunakan spasi setelah s/j jika ingin mengembalikannya:</span>
+                    <br><kbd>p</kbd>+<kbd>a</kbd>+<kbd>s</kbd>+<kbd>c</kbd>+<kbd>Spasi</kbd>+<kbd>a</kbd> = <span class="aksara">ꦥꦱ꧀ꦕ</span> 
+                    <br><kbd>h</kbd>+<kbd>a</kbd>+<kbd>s</kbd>+<kbd>j</kbd>+<kbd>Spasi</kbd>+<kbd>a</kbd> = <span class="aksara">ꦲꦱ꧀ꦗ</span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Pencegahan Penumpukan Tiga Aksara:</strong>
+            Otomatis menyisipkan adeg-adeg atau pangkon agar tidak terjadi tumpuk tiga berlebih:
+            <ul>
+                <li><kbd>g</kbd>+<kbd>ĕ</kbd>+<kbd>m</kbd>+<kbd>b</kbd>+<kbd>l</kbd>+<kbd>u</kbd>+<kbd>ng</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦒꦼꦩ꧀‌ꦧ꧀ꦭꦸꦁ</span></li>
+                <li><kbd>t</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>w</kbd>+<kbd>w</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>t</kbd>+<kbd>ĕ</kbd>+<kbd>n</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦠꦤ꧀‌ꦮ꧀ꦮꦤ꧀ꦠꦼꦤ꧀‌</span></li>
+                <li><kbd>d</kbd>+<kbd>a</kbd>+<kbd>ng</kbd>+<kbd>s</kbd>+<kbd>t</kbd>+<kbd>r</kbd>+<kbd>y</kbd>+<kbd>a</kbd> = <span class="aksara">ꦢꦁꦱ꧀ꦠꦿꦾ</span> </li>
+            </ul>
+        </li>
+        <li>
+            <strong>Pengetikan Aksara Mahaprana & Dwita-Mahaprana:</strong>
+            <span class="note">(Kredit: Salomo Christian)</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Urutan Pengetikan</th>
+                        <th>Hasil Akhir</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>k</kbd> + <kbd>h</kbd></td><td>kh / ꝁ</td></tr>
+                    <tr><td><kbd>g</kbd> + <kbd>h</kbd></td><td>gh / ǥ</td></tr>
+                    <tr><td><kbd>c</kbd> + <kbd>h</kbd></td><td>ch / ꞓ</td></tr>
+                    <tr><td><kbd>j</kbd> + <kbd>h</kbd></td><td>jh / ɉ</td></tr>
+                    <tr><td><kbd>s</kbd> + <kbd>h</kbd></td><td>ś</td></tr>
+                    <tr><td><kbd>t</kbd> + <kbd>h</kbd></td><td>th / ŧ</td></tr>
+                    <tr><td><kbd>ṭ</kbd> + <kbd>h</kbd></td><td>ṭh / ṫ</td></tr>
+                    <tr><td><kbd>d</kbd> + <kbd>h</kbd></td><td>dh / đ</td></tr>
+                    <tr><td><kbd>ḍ</kbd> + <kbd>h</kbd></td><td>ḍh / ḋ</td></tr>
+                    <tr><td><kbd>p</kbd> + <kbd>h</kbd></td><td>ph / ꝑ</td></tr>
+                    <tr><td><kbd>b</kbd> + <kbd>h</kbd></td><td>bh / ƀ</td></tr>
+                </tbody>
+            </table>
+            <span class="note">*Pengubahan aksara juga bisa dilakukan dengan menekan Tab setelah huruf kgcjstṭdḍpb ditekan. Untuk mencegah agar tidak langsung berubah ke mahaprana, selipkan spasi setelah konsonan+h.
+            <br>Contoh: <kbd>p</kbd>+<kbd>a</kbd>+<kbd>k</kbd>+<kbd>Spasi</kbd>+<kbd>h</kbd>+<kbd>a</kbd>+<kbd>n</kbd>+<kbd>o</kbd>+<kbd>m</kbd>+<kbd>Spasi</kbd> = <span class="aksara">ꦥꦏ꧀ꦤꦺꦴꦩ꧀‌</span>
+            <br>Atau langsung tekan vokal setelah spasi:
+            <br><kbd>p</kbd>+<kbd>a</kbd>+<kbd>s</kbd>+<kbd>Spasi</kbd>+<kbd>i</kbd>+<kbd>t</kbd>+<kbd>u</kbd> = <span class="aksara">ꦥꦱ꧀ꦲꦶꦠꦸ</span> 
+            </span>
+
+            <h4 style="margin-bottom: 5px; margin-top: 15px;">Pintasan Dwita-Mahaprana:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Urutan Pengetikan</th>
+                        <th>Hasil Akhir</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>r</kbd> + <kbd>k</kbd> + <kbd>h</kbd></td><td>ṙkkh / ṙkꝁ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>g</kbd> + <kbd>h</kbd></td><td>ṙggh / ṙgǥ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>c</kbd> + <kbd>h</kbd></td><td>ṙcch / ṙcꞓ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>j</kbd> + <kbd>h</kbd></td><td>ṙjjh / ṙjɉ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>ṭ</kbd> + <kbd>h</kbd></td><td>ṙtṭh / ṙtṫ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>ḍ</kbd> + <kbd>h</kbd></td><td>ṙdḍh / ṙdḋ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>t</kbd> + <kbd>h</kbd></td><td>ṙth / ṙŧ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>d</kbd> + <kbd>h</kbd></td><td>ṙddh / ṙdđ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>p</kbd> + <kbd>h</kbd></td><td>ṙpph / ṙpꝑ</td></tr>
+                    <tr><td><kbd>r</kbd> + <kbd>b</kbd> + <kbd>h</kbd></td><td>ṙbbh / ṙbƀ</td></tr>
+                    <tr><td><kbd>ṙ</kbd> + <kbd>s</kbd> + <kbd>h</kbd></td><td>ṙś</td></tr>
+                </tbody>
+            </table>
+            <span class="note">*Ingat, jika tidak ingin dwita maka setelah r harus diberikan spasi.</span>
+        </li>
+        <li>
+            <strong>Auto-Koreksi Pengetikan Angka:</strong>
+            Pengguna tidak perlu mengetik tanda pangkat/pemisah secara manual.
+            <br>Contoh: <code>selasa+28+April</code> = <span class="aksara">ꦱꦼꦭꦱ꧇꧒꧘꧇ꦄꦥꦿꦶꦭ꧀</span> 
+        </li>
+    </ol>
+
+    <h2>Sampel Pengetikan Layout QWERTY</h2>
+    <p style="font-size: 0.9em; color: #555;">
+        Berikut adalah sampel pengetikan menggunakan layout Latin QWERTY beserta hasil keluaran aksaranya:
+    </p>
+
+    <!-- Sampel 1 -->
+    <div class="sample-block">
+        <div class="sample-latin">
+            tanwarnanrilawasniraarqjamanoharahinunixanix wwaxix puri,
+        </div>
+        <div class="sample-aksara-group">
+            <div class="sample-aksara-line">
+                <span class="sample-aksara-label">Jawa:</span>
+                <span class="aksara">ꦠꦤ꧀ꦮꦂꦟ꧀ꦤꦤꦿꦶꦭꦮꦤꦶꦫꦴꦉꦗꦩꦤꦺꦴꦲꦫꦲꦶꦤꦸꦤꦶꦔꦤꦶꦁꦮ꧀ꦮꦔꦶꦁꦲꦺꦴꦮꦸꦫꦶ꧈</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sampel 2 -->
+    <div class="sample-block">
+        <div class="sample-latin">
+            striistryakweh madulur dulur rara wulanjarikapavamaxaxsurix lqbuh,
+        </div>
+        <div class="sample-aksara-group">
+            <div class="sample-aksara-line">
+                <span class="sample-aksara-label">Jawa:</span>
+                <span class="aksara">ꦱ꧀ꦠꦿꦷꦱꦿꦾꦏ꧀ꦮꦺꦃꦩꦢꦸꦭꦸꦂꦢꦸꦭꦸꦂꦫꦫꦮꦸꦭꦚ꧀ꦗꦫꦶꦏꦥꦝꦩꦔꦔ꧀ꦱꦸꦫꦶꦁꦊꦧꦸꦃ꧈</span>
+            </div>
+        </div>
+    </div>
+
+    <ul style="font-size: 0.85em; color: #666; margin-top: 10px;">
+        <li><kbd>x</kbd> merupakan tombol “ng” pada keyboard Mobile.</li>
+        <li><kbd>q</kbd> merupakan tombol “ĕ” pada keyboard Mobile.</li>
+        <li><kbd>v</kbd> merupakan tombol “ḍ” pada keyboard Mobile.</li>
+    </ul>
+
+    <div class="alert" style="margin-top: 10px;">
+        <em>Catatan: Pada beberapa kasus, aksara mungkin terlihat terpotong atau bertabrakan. Hal ini bisa disebabkan oleh ligatur yang terlalu rumit sehingga pengolah kata (seperti LibreOffice / MS Word) tidak dapat merender secara sempurna, atau karena keterbatasan font.</em>
+    </div>
+
+    <!-- === BAGIAN TAMPILAN LAYOUT KEYBOARD === -->
+    <h2 style="color: #2c3e50; font-size: 1.25em; border-bottom: 2px solid #27ae60; padding-bottom: 4px; margin-top: 25px;">
+        📱 & 💻 Tampilan Layout Keyboard
+    </h2>
+    <p style="font-size: 0.9em; color: #555; margin-bottom: 20px;">
+        Berikut adalah visualisasi tata letak tombol keyboard Kusuma Kinanti pada perangkat Smartphone dan Desktop:
+    </p>
+
+    <!-- Sub-bagian 1: Smartphone -->
+    <h3 style="color: #27ae60; font-size: 1.05em; margin-top: 15px; margin-bottom: 10px;">
+        1. Layout Smartphone
+    </h3>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; align-items: center;">
+        <!-- Smartphone Default -->
+        <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 12px; text-align: center; width: 100%; max-width: 420px; box-sizing: border-box;">
+            <img src="layout-phone-default.png" alt="Layout Smartphone Default" style="width: 100%; max-width: 380px; height: auto; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+            <span style="display: block; font-size: 0.85em; font-weight: bold; color: #495057; margin-top: 8px;">
+                Layout Smartphone — Mode Default
+            </span>
+        </div>
+
+        <!-- Smartphone Numbers -->
+        <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 12px; text-align: center; width: 100%; max-width: 420px; box-sizing: border-box;">
+            <img src="layout-phone-numbers.png" alt="Layout Smartphone Numbers" style="width: 100%; max-width: 380px; height: auto; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+            <span style="display: block; font-size: 0.85em; font-weight: bold; color: #495057; margin-top: 8px;">
+                Layout Smartphone — Mode Angka & Simbol (Numbers)
+            </span>
+        </div>
+    </div>
+
+    <!-- Sub-bagian 2: Desktop -->
+    <h3 style="color: #27ae60; font-size: 1.05em; margin-top: 20px; margin-bottom: 10px;">
+        2. Layout Desktop / Komputer
+    </h3>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 25px; align-items: center;">
+        <!-- Desktop Default -->
+        <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 12px; text-align: center; width: 100%; max-width: 700px; box-sizing: border-box;">
+            <img src="layout-desktop-default.png" alt="Layout Desktop Default" style="width: 100%; max-width: 650px; height: auto; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+            <span style="display: block; font-size: 0.85em; font-weight: bold; color: #495057; margin-top: 8px;">
+                Layout Desktop — Mode Default
+            </span>
+        </div>
+
+        <!-- Desktop Shift -->
+        <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 12px; text-align: center; width: 100%; max-width: 700px; box-sizing: border-box;">
+            <img src="layout-desktop-shift.png" alt="Layout Desktop Shift" style="width: 100%; max-width: 650px; height: auto; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+            <span style="display: block; font-size: 0.85em; font-weight: bold; color: #495057; margin-top: 8px;">
+                Layout Desktop — Mode Shift
+            </span>
+        </div>
+
+        <!-- Desktop Alt -->
+        <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 12px; text-align: center; width: 100%; max-width: 700px; box-sizing: border-box;">
+            <img src="layout-desktop-alt.png" alt="Layout Desktop Alt" style="width: 100%; max-width: 650px; height: auto; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+            <span style="display: block; font-size: 0.85em; font-weight: bold; color: #495057; margin-top: 8px;">
+                Layout Desktop — Mode Alt / AltGr
+            </span>
+        </div>
+    </div>
+
+    <p style="margin-top: 30px; font-size: 0.85em; color: #7f8c8d; text-align: center; line-height: 1.4;">
+        Keyboard Kusuma Kinanti — Dikembangkan oleh Gesha Mahendra Cunyadha<br>
+        <span style="font-size: 0.9em; color: #95a5a6;">Ide Pokok & Konsep Tata Letak oleh: Waskitha Kinanti</span>
+    </p>
+
+</body>
+</html>
