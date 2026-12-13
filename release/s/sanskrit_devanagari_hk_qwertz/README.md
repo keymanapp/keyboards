@@ -5,10 +5,10 @@ Sanskrit Devanāgarī (HK, QWERTZ)
 
 Description
 -----------
-Touch keyboard with a QWERTZ layout for writing Sanskrit (saṃskṛtam) in
+Keyboard with a QWERTZ touch layout for writing Sanskrit (saṃskṛtam) in
 Devanāgarī script using the Harvard-Kyoto input scheme, including Vedic accents.
-The input rules are identical to `sanskrit_devanagari_hk`, which also provides
-the desktop keyboard and a QWERTY touch layout.
+The input rules are identical to `sanskrit_devanagari_hk` (QWERTY touch layout).
+On desktop the keyboard is mnemonic, so it works with any Latin base layout.
 
 The package includes the Siddhanta font by Mihail Bayaryn (CC BY-NC-ND 3.0).
 
@@ -19,6 +19,9 @@ Links
 
 Supported Platforms
 -------------------
+* Windows
+* macOS
+* Linux
 * Web
 * iPhone
 * iPad
