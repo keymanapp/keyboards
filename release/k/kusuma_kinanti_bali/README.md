@@ -1,4 +1,4 @@
-gugahĕn ñawaku (Bali)
+Kusuma Kinanti (Bali)
 =====================
 
 Description
