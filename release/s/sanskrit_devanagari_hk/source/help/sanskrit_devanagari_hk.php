@@ -18,7 +18,7 @@ table.hk th { font-weight:normal; text-align:left; }
 <p>A phonetic keyboard for writing Sanskrit in Devanāgarī script, based on the
 <strong>Harvard-Kyoto</strong> input scheme. Capital letters are used for characters
 that have no Latin counterpart. On desktop the keyboard is mnemonic, so it works with any Latin
-keyboard layout. On touch devices there is a QWERTY and a QWERTZ variant.
+keyboard layout. The touch layout is QWERTY; a QWERTZ touch layout is available as the separate keyboard <em>Sanskrit Devanāgarī (HK, QWERTZ)</em>.
 On touch keyboards, long-press a letter to get its capital (HK) form, e.g. long-press <kbd>a</kbd> for आ.</p>
 
 <p>The package includes the Siddhanta font by Mihail Bayaryn, which supports Vedic signs. Other suitable fonts are Sanskrit 2020, Sanskrit 2003 and Chandas.</p>

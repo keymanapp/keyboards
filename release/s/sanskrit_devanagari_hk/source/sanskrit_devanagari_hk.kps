@@ -14,7 +14,7 @@
     <Name URL="">Sanskrit Devanāgarī (HK)</Name>
     <Copyright URL="">© 2019-2026 Saarthaka Schoen</Copyright>
     <Author URL="mailto:saarthaka.sanskrit@gmail.com">Saarthaka Schoen</Author>
-    <Description URL="">A phonetic keyboard for writing Sanskrit in Devanāgarī script with the Harvard-Kyoto input scheme, including Vedic accents. Mnemonic on desktop; QWERTY and QWERTZ touch layouts.</Description>
+    <Description URL="">A phonetic keyboard for writing Sanskrit in Devanāgarī script with the Harvard-Kyoto input scheme, including Vedic accents. Mnemonic on desktop; QWERTY touch layout (a QWERTZ touch variant is available as sanskrit_devanagari_hk_qwertz).</Description>
   </Info>
   <Files>
     <File>
@@ -26,12 +26,6 @@
     <File>
       <Name>..\build\sanskrit_devanagari_hk.js</Name>
       <Description>Touch keyboard Sanskrit Devanāgarī (HK)</Description>
-      <CopyLocation>0</CopyLocation>
-      <FileType>.js</FileType>
-    </File>
-    <File>
-      <Name>..\build\sanskrit_devanagari_hk_qwertz.js</Name>
-      <Description>Touch keyboard Sanskrit Devanāgarī (HK, QWERTZ)</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.js</FileType>
     </File>
@@ -77,16 +71,10 @@
         <Language ID="sa">Sanskrit</Language>
       </Languages>
     </Keyboard>
-    <Keyboard>
-      <Name>Sanskrit Devanāgarī (HK, QWERTZ)</Name>
-      <ID>sanskrit_devanagari_hk_qwertz</ID>
-      <Version>1.4</Version>
-      <OSKFont>..\..\..\shared\fonts\deva\siddhanta\siddhanta.ttf</OSKFont>
-      <DisplayFont>..\..\..\shared\fonts\deva\siddhanta\siddhanta.ttf</DisplayFont>
-      <Languages>
-        <Language ID="sa">Sanskrit</Language>
-      </Languages>
-    </Keyboard>
   </Keyboards>
+  <RelatedPackages>
+    <RelatedPackage ID="sanskrit_devanagari_hk_qwertz"/>
+    <RelatedPackage ID="sanskrit_iast_transliteration_hk"/>
+  </RelatedPackages>
   <Strings/>
 </Package>
