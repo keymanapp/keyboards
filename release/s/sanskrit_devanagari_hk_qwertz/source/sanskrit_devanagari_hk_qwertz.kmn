@@ -1,0 +1,168 @@
+﻿store(&VERSION) '14.0'
+store(&COPYRIGHT) '© 2019-2026 Saarthaka Schoen'
+store(&KEYBOARDVERSION) '1.4'
+store(&mnemoniclayout) "1"
+store(&hotkey) '[CTRL ALT K_D]'   c Ctrl+Alt+d
+store(&TARGETS) 'web mobile tablet'
+store(&LAYOUTFILE) 'sanskrit_devanagari_hk_qwertz.keyman-touch-layout'
+store(&MESSAGE) 'Touch keyboard (QWERTZ layout) for writing Saṃskṛtaṃ with devanāgarī letters and Harvard-Kyoto input scheme. Support of common vedic svaras.'
+store(&NAME) 'Sanskrit Devanāgarī (HK, QWERTZ)'
+c Touch-only QWERTZ variant. Rules are identical to sanskrit_devanagari_hk.kmn - keep both files in sync!
+c ॥ अइउण् । ऋऌक् । एओङ् । ऐऔच् । हयवरट् । लण् । ञमङणनम् । झभञ् । घधदष् । जबगडदश् । खफछठथचटतव् । कपय् । शषसर् । हल् ॥ 
+
+begin Unicode > use(main)
+
+group(main) using keys
+
+c Store 
+store(consonantsL) 'kgcjtdnpbmyrlvshx'
+store(consonantsLD)'कगचजतदनपबमयरलवसहळ'
+store(consonantsU) 'GJTDNZS' 
+store(consonantsUD)'ङञटडणशष' 
+store(alpaprAnAH) 'कगचजटडतदपब'
+store(mahAprAnAHD) 'खघछझठढथधफभ'
+store(vowelsL)     'aiu'
+store(vowelsLD)    'अइउ'
+store(vowelsU)     'AIU'
+store(diphtongsL)  'eo'
+store(diphtongsLD) 'एओ'
+store(vowAnU)     'RL'         c M out
+store(vowAnUD)    'ऋऌ'        c 'ं' out
+store(vowelsDoLD)  'आईऊ'
+store(vowelsDoUD)   'ॠॡ'      c "ँ" out c or U+310 ?
+
+store(hal) outs(consonantsLD) outs(consonantsUD) outs(mahAprAnAHD) 
+
+store(all) "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ()%$§!&ßäöüÄÖÜ1234567890.°~#_"  c all latin keyboard letters
+
+store(number) '1234567890'
+store(numberD) '१२३४५६७८९०'
+
+store(opt1) '0'
+'Q' + '1' > set(opt1='latinsvara')
+'Q' + '2' > set(opt1='latinsvara_san2003')
+'Q' + '3' > set(opt1='latinsvara_san2003L')
+'Q' + '0' > reset(opt1)
+
+
+c numbers
++ any(number) > index(numberD,1)      c devanagari numerals
+any(numberD) + '=' > index(number,1)  c western numerals
+
+c Vedic svaras
++ '#' > U+0951            c svarita for QWERTZ keyboard (DE)
++ '"' > U+0951            c svarita for QWERTY keyboard (UK/US)
+U+0951 + '#' > U+1CDA     c dIrgha svarita for QWERTZ keyboard (DE)
+U+0951 + '"' > U+1CDA     c dIrgha svarita for QWERTY keyboard (UK/US)
+U+1CDA + '#' > '#'        c #
+U+1CDA + '"' > '"'        c "
++ '_' > U+0952            c anudAtta
+U+0952 + '_' > '_'        c _
+
+$keyman: if(opt1='latinsvara') + '#' > U+030D
+$keyman: if(opt1='latinsvara') + '"' > U+030D
+$keyman: if(opt1='latinsvara') U+030D + '#' > U+030E
+$keyman: if(opt1='latinsvara') U+030D + '"' > U+030E
+$keyman: if(opt1='latinsvara') + '_' > U+0331   
+         
+$keyman: if(opt1='latinsvara_san2003') + '#' > U+030D
+$keyman: if(opt1='latinsvara_san2003') + '"' > U+030D
+$keyman: if(opt1='latinsvara_san2003') U+030D + '#' > U+0304
+$keyman: if(opt1='latinsvara_san2003') U+030D + '"' > U+0304     
+$keyman: if(opt1='latinsvara_san2003') + '_' > U+0331
+
+c Option Q+3 outputs Private Use Area characters, only for the Sanskrit 2003 font
+$keyman: if(opt1='latinsvara_san2003L') + '#' > U+E007
+$keyman: if(opt1='latinsvara_san2003L') + '"' > U+E007
+$keyman: if(opt1='latinsvara_san2003L') U+E007 + '#' > U+E008
+$keyman: if(opt1='latinsvara_san2003L') U+E007 + '"' > U+E008
+$keyman: if(opt1='latinsvara_san2003L') + '_' > U+E009
+$keyman: if(opt1='latinsvara_san2003L') U+E007 + '+' > U+F208
+$keyman: if(opt1='latinsvara_san2003L') U+E008 + '+' > U+F209
+
+c Touch: separator key (replaces [ESC] on desktop), breaks sequences like k|h or a|a
++ [T_SEP] > dk(sep)
+
+c Punctuation
++ '.' > '।'         c danda
+'।' + '.' > '॥'     c double danda
+'।' + 'Q' > '.'      c period
+'--' + '^' > U+2013 c long hyphen
+
++ '^' > '्'          c virAmaH
+any(hal) '्' + '^' > context U+200C          c explicit virAmaH / (ZWNJ)
+any(hal) '्' + '°' > context U+200D          c (ZWNJ)
++ "'" > 'ऽ'         c avagrahaH
++ '°' > '॰'         c abrevation
++ 'V' > '√'         c root/dhAtuH
+'ँ' + '^' > U+A8F3  c candrabinduH with virAmaH
+'३' + '^' > U+A8E3  c plutiH  HH
+
+c english insertion
++ '=' > '=' dk(noD)
+'=' dk(noD) + any(all) > ' ' index(all,3)
+any(all) + any(all) > context index(all,2)
+  
+c Consonants
++ any(consonantsL) > index(consonantsLD,1) U+094D
++ any(consonantsU) > index(consonantsUD,1) U+094D
+any(alpaprAnAH) U+094D + 'h' > index(mahAprAnAHD,1) U+094D  c aspirates
+'स्' + 'h' > 'श्'                                             c alternative for श
+'ग्' + 'M' > context 'ं'   c Taittiriya: g with viramaH + anusvAraH (MM -> candrabinduH)
+'्' + 'M' > context beep  c no anunAsikaH after virAmaH
++ 'H' > 'ः'              c visargaH 
+'ः' + 'H' > U+E003       c non combining visargaH (Private Use Area, Sanskrit 2003 font only)
++ 'M' > 'ं'               c anusvAraH
+'ं' + 'M' > "ँ"           c candrabinduH
++ 'f' > U+1CF6           c upadhmAnIyaH (Unicode VEDIC SIGN UPADHMANIYA)
+'ः' + 'X' > U+1CF5       c jihvAmUlIyaH (Unicode VEDIC SIGN JIHVAMULIYA)
+
+c Vowels
++ any(vowelsL) > index(vowelsLD,1) use(rota)  c a,i,u
++ any(vowAnU) > index(vowAnUD,1) use(rota)    c R,L,M
++ any(diphtongsL) > index(diphtongsLD,1)      c e,o
++ any(vowelsU) > index(vowelsDoLD,1)          c A,I,U
+'अ' + 'i' > 'ऐ'       c ai
+'अ' + 'u' > 'औ'      c au
++ 'O' > 'ॐ'          c OM
+
+c Rules for Consonant-Vowel combination
+store(svaramAtrAH)     'iuRL'
+store(svaramAtrAHD)   U+093F 'ु' 'ृ' 'ॢ'         c short i,u,ṛ,ḷ 
+store(svaramAtrAHDoD)  'ी' 'ू' 'ॄ' 'ॢ'         c long ī,ū,ṝ,ḹ 
+store(svaramAtrAHU)    'ा' 'ी' 'ू'            c long ā,ī,ū
+store(diphtongmAtrAH)  'eo'
+store(diphtongmAtrAHD) 'े' 'ो'                c e,o
+
+U+094D + any(svaramAtrAH) > index(svaramAtrAHD,2)          c mAtrAH i,u,r,l
+U+094D + any(diphtongmAtrAH) > index(diphtongmAtrAHD,2)    c mAtrAH e,o
+U+094D + any(vowelsU) > index(svaramAtrAHU,2)            c mAtrAH A,I,U 
+
+any(hal) U+094D + 'a' > context(1)     c a 
+any(hal) + 'a' > context(1) 'ा'        c aa
+any(hal) 'ि' + 'i' >context(1) 'ी'     c ii
+any(hal) 'ु' + 'u' > context(1) 'ू'     c uu
+any(hal) 'ृ' + 'R' > context(1) 'ॄ'     c RR
+any(hal) 'ॢ' + 'L' > context(1) 'ॣ'     c LL
+any(hal) + 'i' > context(1) 'ै'        c ai
+any(hal) + 'u' > context(1) 'ौ'        c au
+
+'्अ' + 'a' > 'ा'
+'्अ' + 'i' > 'ै'
+'्अ' + 'u' > 'ौ' 
+'ि' + 'i' > 'ी'
+'ु' + 'u' > 'ू'
+'ृ' + 'R' > 'ॄ'
+'ॢ' + 'L' > 'ॣ' 
+
+
+group(rota)
+
+c Rules for doubbeling vowels
+any(vowelsLD) index(vowelsLD,1) > index(vowelsDoLD,1)             c aa,ii,uu
+
+c Rules for doubbeling R and L 
+any(vowAnUD) index(vowAnUD,1) > index(vowelsDoUD,1)               c RR,LL
+
+ 
+c end of keyboard
