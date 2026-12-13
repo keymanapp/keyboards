@@ -1,9 +1,7 @@
 Sanskrit IAST Transliteration (HK)
 ==================================
 
-© 2019-2026 Saarthaka Schoen
-
-Version 1.4
+© Saarthaka Schoen
 
 Description
 -----------
