@@ -1,0 +1,1345 @@
+﻿store(&Version) "10.0"
+store(&NAME) 'KK Bali'
+store(&TARGETS) 'windows macosx linux iphone ipad androidphone androidtablet mobile desktop tablet'
+store(&VISUALKEYBOARD) 'kusuma_kinanti_bali.kvks'
+store(&BITMAP) 'kusuma_kinanti_bali.ico'
+store(&COPYRIGHT) 'Copyright ©  Gesha Mahendra Cunyadha & Waṣkiṭa Kinaṇṭi'
+store(&LAYOUTFILE) 'kusuma_kinanti_bali.keyman-touch-layout'
+store(&KEYBOARDVERSION) '12.1'
+
+store(char) '᭄᭞᭞ᬁᬡᬪᬎᬙᬂᬠᬞᬔᬛᬄᬖᬺᬥᬱᬅᬊᬁ᬴ᬨᬑᬇᬉᬣᬏᬅᭂᬈᬐᬁᭋᭆᭊᭉᭈ᭽᭚᭾᭛ᬒᬰ᭄᭟᭞ᬫᬦᬩᬍᬘᬗᬜᬟᬝᬮᬓᬚᬳᬕᬋᬤᬲᬵᬹᬂᬃᬧᭀᬶᬸᬬᬢᬭᬾᬯᭂᬷᬿᭁ'
+store(consonants_a) 'ᬓᬔᬕᬖᬗᬘᬙᬚᬛᬜᬝᬞᬟᬠᬡᬢᬣᬤᬥᬦᬧᬨᬩᬪᬫᬬᬭᬮᬯᬲᬰᬱᬳᭈᭉᭊᭆᭋ'
+store(non_stack_3) 'ᬓᬔᬕᬖᬗᬘᬙᬚᬛᬜᬝᬞᬟᬠᬡᬢᬣᬤᬥᬦᬩᬪᬫᬮᬯᬰ'
+store(aksara_numbers) '᭞᭟ᬅᬇᬑᬏᬉᬐᬈᬋᬍᬎᬓᬔᬕᬖᬗᬘᬙᬚᬛᬜᬝᬞᬟᬠᬡᬽᬢᬣᬤᬥᬦᬧᬨᬩᬼᬪᬫᬬᬭᬻᬮᬯᭈᭉᭊᭆᭋᬲᬰᬺᬱᬳ᭄ᬬ᭄ᬭ᭄ ᬶ ᬸ ᭂ ᬾ ᭀᬀ ᬿ ᭁ ᬴ ᬁ ᬵᬂᬂ'
+store(symbol) '᭛᭾᭚᭽᭟᭞‍ '
+store(numbers)     '᭑᭒᭓᭔᭕᭖᭗᭘᭙᭐'
+store(sandhangan_non_sigeg) 'ᬵꦵᬶᬷᬸᬹᬾᬿᭂ᬴'
+
+store(aksara_combined) 'ᬅᬇᬑᬏᬉᬐᬈᬋᬍᬎᬓᬔᬕᬖᬗᬘᬙᬚᬛᬜᬝᬞᬟᬠᬡᬽᬢᬣᬤᬥᬦᬧᬨᬩᬼᬪᬫᬬᭈᭉᭊᭆᭋᬭᬻᬮᬯᬲᬰᬺᬱᬳᬵꦵᬀᬶᬷᬸᬹᬾᬿᭂ᬴'
+
+begin Unicode > use(main)
+
+group(main) using keys
+
+c sigeg
+any(aksara_combined) 'ᬗ᭄' + [K_SPACE] > index(aksara_combined, 1) 'ᬂ'
+any(aksara_combined) 'ᬳ᭄' + [K_SPACE] > index(aksara_combined, 1) 'ᬄ'
+any(aksara_combined) 'ᬭ᭄' + [K_SPACE] > index(aksara_combined, 1) 'ᬃ◌'
+
+any(aksara_combined) 'ᬀ' + [K_BKSP] > index(aksara_combined, 1) 
+any(aksara_combined) 'ᬂ' + [K_BKSP] > index(aksara_combined, 1) 'ᬗ᭄'
+any(aksara_combined) 'ᬄ' + [K_BKSP] > index(aksara_combined, 1) 'ᬳ᭄'
+any(aksara_combined) 'ᬃ◌' + [K_BKSP] > index(aksara_combined, 1) 'ᬭ᭄'
+
+any(aksara_combined) 'ᬗ᭄' + [K_ENTER] > index(aksara_combined, 1) 'ᬂ' U+000D U+000A
+any(aksara_combined) 'ᬳ᭄' + [K_ENTER] > index(aksara_combined, 1) 'ᬄ' U+000D U+000A
+any(aksara_combined) 'ᬃ◌' + [K_ENTER] > index(aksara_combined, 1) 'ᬭ᭄' U+000D U+000A
+
+'ᬗ᭄' + [K_SPACE] > context
+'ᬳ᭄' + [K_SPACE] > context
+
+c paksa sigeg aksara
+'ᬗ᭄' + [SHIFT K_A] > 'ᬂᬅ'
+'ᬗ᭄' + [SHIFT K_I] > 'ᬂᬇ'
+'ᬗ᭄' + [SHIFT K_U] > 'ᬂᬉ'
+'ᬗ᭄' + [SHIFT K_O] > 'ᬂᬑ'
+'ᬗ᭄' + [SHIFT K_E] > 'ᬂᬏ'
+'ᬗ᭄' + [SHIFT K_Q] > 'ᬂᬅᭂ'
+
+'ᬳ᭄' + [SHIFT K_A] > 'ᬄᬅ'
+'ᬳ᭄' + [SHIFT K_I] > 'ᬄᬇ'
+'ᬳ᭄' + [SHIFT K_U] > 'ᬄᬉ'
+'ᬳ᭄' + [SHIFT K_O] > 'ᬄᬑ'
+'ᬳ᭄' + [SHIFT K_E] > 'ᬄᬏ'
+'ᬳ᭄' + [SHIFT K_Q] > 'ᬄᬅᭂ'
+
+'ᬭ᭄' + [SHIFT K_A] > 'ᬃᬅ'
+'ᬭ᭄' + [SHIFT K_I] > 'ᬃᬇ'
+'ᬭ᭄' + [SHIFT K_U] > 'ᬃᬉ'
+'ᬭ᭄' + [SHIFT K_O] > 'ᬃᬑ'
+'ᬭ᭄' + [SHIFT K_E] > 'ᬃᬏ'
+'ᬭ᭄' + [SHIFT K_Q] > 'ᬃᬅᭂ'
+
+c pintasan aksara swara nul
+nul + [K_A] > 'ᬳ'                   
+nul + [K_I] > 'ᬳᬶ'
+nul + [K_U] > 'ᬳᬸ'
+nul + [K_Q] > 'ᬳᭂ'
+nul + [K_E] > 'ᬳᬾ'
+nul + [K_O] > 'ᬳᭀ'
+
+U+000D + [K_A] > context 'ᬳ'                   
+U+000D + [K_I] > context 'ᬳᬶ'
+U+000D + [K_U] > context 'ᬳᬸ'
+U+000D + [K_Q] > context 'ᬳᭂ'
+U+000D + [K_E] > context 'ᬳᬾ'
+U+000D + [K_O] > context 'ᬳᭀ'
+
+U+000A + [K_A] > context 'ᬳ'                   
+U+000A + [K_I] > context 'ᬳᬶ'
+U+000A + [K_U] > context 'ᬳᬸ'
+U+000A + [K_Q] > context 'ᬳᭂ'
+U+000A + [K_E] > context 'ᬳᬾ'
+U+000A + [K_O] > context 'ᬳᭀ'
+
+U+000D 'ᬳ' + [K_BKSP] > U+000D
+U+000A 'ᬳ' + [K_BKSP] > U+000A
+
+any(symbol) + [K_A] > index(symbol, 1) 'ᬳ'
+any(symbol) + [K_I] > index(symbol, 1) 'ᬳᬶ'
+any(symbol) + [K_U] > index(symbol, 1) 'ᬳᬸ'
+any(symbol) + [K_Q] > index(symbol, 1) 'ᬳᭂ'
+any(symbol) + [K_E] > index(symbol, 1) 'ᬳᬾ'
+any(symbol) + [K_O] > index(symbol, 1) 'ᬳᭀ'
+
+c hati2 ini pangkon zwnj untuk pintasan
+any(consonants_a) '᭄◌' + [K_A] >  index(consonants_a,1) '᭄ᬳ'                   
+any(consonants_a) '᭄◌' + [K_I] >  index(consonants_a,1) '᭄ᬳᬶ'
+any(consonants_a) '᭄◌' + [K_U] >  index(consonants_a,1) '᭄ᬳᬸ'
+any(consonants_a) '᭄◌' + [K_Q] >  index(consonants_a,1) '᭄ᬳᭂ'
+any(consonants_a) '᭄◌' + [K_E] >  index(consonants_a,1) '᭄ᬳᬾ'
+any(consonants_a) '᭄◌' + [K_O] >  index(consonants_a,1) '᭄ᬳᭀ'
+
+any(consonants_a) '᭄◌' + [SHIFT K_A] > index(consonants_a,1) '᭄' U+200C 'ᬅ'
+any(consonants_a) '᭄◌' + [SHIFT K_I] > index(consonants_a,1) '᭄' U+200C 'ᬇ'
+any(consonants_a) '᭄◌' + [SHIFT K_U] > index(consonants_a,1) '᭄' U+200C 'ᬉ'
+any(consonants_a) '᭄◌' + [SHIFT K_Q] > index(consonants_a,1) '᭄' U+200C 'ᬅᭂ'
+any(consonants_a) '᭄◌' + [SHIFT K_E] > index(consonants_a,1) '᭄' U+200C 'ᬏ'
+any(consonants_a) '᭄◌' + [SHIFT K_O] > index(consonants_a,1) '᭄' U+200C 'ᬑ'
+
+c paksa aksara swara diatas
+any(consonants_a) '᭄' + [SHIFT K_A] > index(consonants_a, 1) '᭄' U+200C 'ᬅ'
+any(consonants_a) '᭄' + [SHIFT K_I] > index(consonants_a, 1) '᭄' U+200C 'ᬇ'
+any(consonants_a) '᭄' + [SHIFT K_U] > index(consonants_a, 1) '᭄' U+200C 'ᬉ'
+any(consonants_a) '᭄' + [SHIFT K_O] > index(consonants_a, 1) '᭄' U+200C 'ᬑ'
+any(consonants_a) '᭄' + [SHIFT K_E] > index(consonants_a, 1) '᭄' U+200C 'ᬏ'
+any(consonants_a) '᭄' + [SHIFT K_Q] > index(consonants_a, 1) '᭄' U+200C 'ᬅᭂ'
+
+c atur pasangan la pepet
+any(consonants_a) '᭄ᬮ᭄' + [K_Q] > index(consonants_a, 1)  '᭄ᬮᭂ'
+
+any(consonants_a) '᭄ᬮᭂ' + [K_TAB] > index(consonants_a, 1) '᭄' U+200C 'ᬍ'
+any(consonants_a) '᭄ᬮᭂ' + [K_SPACE] > index(consonants_a, 1) '᭄' U+200C 'ᬍ'
+any(consonants_a) '᭄' U+200C 'ᬍ' + [K_TAB] > index(consonants_a, 1)  '᭄ᬮᭂ' 
+any(consonants_a) '᭄' U+200C 'ᬍ' + [K_SPACE] > index(consonants_a, 1) '᭄ᬮᭂ'
+
+any(consonants_a) '᭄' U+200C 'ᬍ' + [K_BKSP] > index(consonants_a, 1) '᭄'
+
+c pengecualian aksara pepet dipepet
+'ᬮ᭄' + [K_Q] > 'ᬍ'
+'ᬍ' + [K_BKSP] > 'ᬮ᭄'
+
+'ᬭ᭄' + [K_Q] > 'ᬋ'
+'ᬋ' + [K_BKSP] > 'ᬭ᭄'
+
+'᭄ᬭ᭄' + [K_Q] > 'ᬺ'
+'ᬺ' + [K_BKSP] > '᭄ᬭ᭄'
+
+c atur pasangan la pepet
+c '᭄ᬮ᭄'  + [K_Q] > '᭄' U+200C 'ᬍ'
+c '᭄' U+200C 'ᬍ' + [K_SPACE] > '᭄ᬮᭂ'
+c '᭄ᬍ' + [K_SPACE] > '᭄ᬮᭂ'
+
+c '᭄' U+200C 'ᬍ' + [K_TAB] > '᭄ᬮᭂ'
+c '᭄ᬍ' + [K_TAB] > '᭄ᬮᭂ'
+
+c pemanjangan aksara swara
+'ᬅ' + [SHIFT K_A] > 'ᬆ'
+'ᬇ' + [SHIFT K_I] > 'ᬈ'
+'ᬑ' + [SHIFT K_O] > 'ᬒ'
+'ᬅᭂ' + [SHIFT K_Q] > 'ᬅᭃ'
+'ᬏ' + [SHIFT K_E] > 'ᬐ'
+'ᬉ' + [SHIFT K_U] > 'ᬊ'
+
+c perbaikan pasangan pa cerek
+'᭄' U+200C 'ᬭ᭄' + [K_Q] > '᭄ᬋ'
+
+c perbaikan ejaan swara khusus
+'ᬇ' + [K_A] > 'ᬈ'
+
+'ᬋ' + [K_I] > context
+'ᬋ' + [K_U] > context
+'ᬋ' + [K_E] > context
+'ᬋ' + [K_O] > context
+'ᬋ' + [K_Q] > 'ᬌ'
+
+'ᬋ' + [K_F] > context
+'ᬋ' + [K_SLASH] > context
+
+'ᬍ' + [K_A] > context
+'ᬍ' + [K_I] > context
+'ᬍ' + [K_U] > context
+'ᬍ' + [K_E] > context
+'ᬍ' + [K_O] > context
+
+'ᬍ' + [K_Q] > 'ᬎ'
+'ᬍ' + [K_SPACE] > 'ᬎ'
+'ᬍ' + [K_TAB] > 'ᬎ'
+'ᬎ' + [K_BKSP] > 'ᬍ'
+
+'ᬍ' + [K_F] > context
+'ᬍ' + [K_SLASH] > context
+
+'ᬺ' + [K_I] > context
+'ᬺ' + [K_U] > context
+'ᬺ' + [K_E] > context
+'ᬺ' + [K_O] > context
+'ᬺ' + [K_Q] > 'ᬻ'
+'ᬺ' + [K_F] > context
+'ᬺ' + [K_SLASH] > context
+
+c kembalikan sandhangan
+any(consonants_a) '᭄' + [K_A] > index(consonants_a, 1)
+any(consonants_a) '᭄' + [K_I] > index(consonants_a, 1) 'ᬶ'
+any(consonants_a) '᭄' + [K_U] > index(consonants_a, 1) 'ᬸ'
+any(consonants_a) '᭄' + [K_Q] > index(consonants_a, 1) 'ᭂ'
+any(consonants_a) '᭄' + [K_E] > index(consonants_a, 1) 'ᬾ'
+any(consonants_a) '᭄' + [K_O] > index(consonants_a, 1) 'ᭀ'
+any(consonants_a) '᭄' + [SHIFT K_0] > index(consonants_a, 1) '᬴᭄'
+any(consonants_a) '᭄' + [SHIFT K_M] > index(consonants_a, 1) 'ᬁ'
+any(consonants_a) '᭄' + [K_SPACE] > index(consonants_a, 1) '᭄◌'
+
+c khusus cecak telu
+any(consonants_a) '᬴᭄' + [K_A] > index(consonants_a, 1) '᬴'
+any(consonants_a) '᬴᭄' + [K_I] > index(consonants_a, 1) '᬴ᬶ'
+any(consonants_a) '᬴᭄' + [K_U] > index(consonants_a, 1) '᬴ᬸ'
+any(consonants_a) '᬴᭄' + [K_Q] > index(consonants_a, 1) '᬴ᭂ'
+any(consonants_a) '᬴᭄' + [K_E] > index(consonants_a, 1) '᬴ᬾ'
+any(consonants_a) '᬴᭄' + [K_O] > index(consonants_a, 1) '᬴ᭀ'
+
+any(consonants_a) '᬴' + [K_I] > index(consonants_a, 1) '᬴ᬿ'
+any(consonants_a) '᬴' + [K_U] > index(consonants_a, 1) '᬴ᭁ'
+
+c perbaikan sandhangan
+any(consonants_a) + [K_I] > index(consonants_a, 1) 'ᬿ'
+any(consonants_a) + [K_U] > index(consonants_a, 1) 'ᭁ'
+
+any(consonants_a) + [K_Q] > index(consonants_a, 1) 'ᬳᭂ'
+any(consonants_a) + [K_E] > index(consonants_a, 1) 'ᬳᬾ'
+any(consonants_a) + [K_O] > index(consonants_a, 1) 'ᬳᭀ'
+
+'ᬃ◌' + [K_A] > context 'ᬳ'
+'ᬃ◌' + [K_I] > context 'ᬳᬶ'
+'ᬃ◌' + [K_U] > context 'ᬳᬸ'
+'ᬃ◌' + [K_Q] > context 'ᬳᭂ'
+'ᬃ◌' + [K_E] > context 'ᬳᬾ'
+'ᬃ◌' + [K_O] > context 'ᬳᭀ'
+
+'ᬂ' + [K_A] > context 'ᬳ'
+'ᬂ' + [K_I] > context 'ᬳᬶ'
+'ᬂ' + [K_U] > context 'ᬳᬸ'
+'ᬂ' + [K_Q] > context 'ᬳᭂ'
+'ᬂ' + [K_E] > context 'ᬳᬾ'
+'ᬂ' + [K_O] > context 'ᬳᭀ'
+
+'ᬄ' + [K_A] > context 'ᬳ'
+'ᬄ' + [K_I] > context 'ᬳᬶ'
+'ᬄ' + [K_U] > context 'ᬳᬸ'
+'ᬄ' + [K_Q] > context 'ᬳᭂ'
+'ᬄ' + [K_E] > context 'ᬳᬾ'
+'ᬄ' + [K_O] > context 'ᬳᭀ'
+
+'ᬅ' + [K_I] > context 'ᬳᬶ'
+'ᬅ' + [K_U] > context 'ᬳᬸ'
+'ᬅ' + [K_Q] > context 'ᬳᭂ'
+'ᬅ' + [K_E] > context 'ᬳᬾ'
+'ᬅ' + [K_O] > context 'ᬳᭀ'
+
+'ᬆ' + [K_I] > context 'ᬳᬶ'
+'ᬆ' + [K_U] > context 'ᬳᬸ'
+'ᬆ' + [K_Q] > context 'ᬳᭂ'
+'ᬆ' + [K_E] > context 'ᬳᬾ'
+'ᬆ' + [K_O] > context 'ᬳᭀ'
+
+'ᬇ' + [K_U] > context 'ᬳᬸ'
+'ᬇ' + [K_Q] > context 'ᬳᭂ'
+'ᬇ' + [K_E] > context 'ᬳᬾ'
+'ᬇ' + [K_O] > context 'ᬳᭀ'
+
+'ᬈ' + [K_A] > context 'ᬳ' 
+'ᬈ' + [K_U] > context 'ᬳᬸ'
+'ᬈ' + [K_Q] > context 'ᬳᭂ'
+'ᬈ' + [K_E] > context 'ᬳᬾ'
+'ᬈ' + [K_O] > context 'ᬳᭀ'
+
+'ᬑ' + [K_A] > context 'ᬳ' 
+'ᬑ' + [K_I] > context 'ᬳᬶ'
+'ᬑ' + [K_U] > context 'ᬳᬸ'
+'ᬑ' + [K_Q] > context 'ᬳᭂ'
+'ᬑ' + [K_E] > context 'ᬳᬾ'
+
+'ᬒ' + [K_A] > context 'ᬳ' 
+'ᬒ' + [K_I] > context 'ᬳᬶ'
+'ᬒ' + [K_Q] > context 'ᬳᭂ'
+'ᬒ' + [K_E] > context 'ᬳᬾ'
+'ᬒ' + [K_O] > context 'ᬳᭀ'
+
+'ᬏ' + [K_A] > context 'ᬳ' 
+'ᬏ' + [K_I] > context 'ᬳᬶ'
+'ᬏ' + [K_U] > context 'ᬳᬸ'
+'ᬏ' + [K_Q] > context 'ᬳᭂ'
+'ᬏ' + [K_O] > context 'ᬳᭀ'
+
+'ᬐ' + [K_A] > context 'ᬳ' 
+'ᬐ' + [K_I] > context 'ᬳᬶ'
+'ᬐ' + [K_U] > context 'ᬳᬸ'
+'ᬐ' + [K_Q] > context 'ᬳᭂ'
+'ᬐ' + [K_E] > context 'ᬳᬾ'
+'ᬐ' + [K_O] > context 'ᬳᭀ'
+
+'ᬅᭂ' + [K_A] > context 'ᬳ' 
+'ᬅᭂ' + [K_I] > context 'ᬳᬶ'
+'ᬅᭂ' + [K_U] > context 'ᬳᬸ'
+'ᬅᭂ' + [K_E] > context 'ᬳᬾ'
+'ᬅᭂ' + [K_O] > context 'ᬳᭀ'
+
+'ᬅᭃ' + [K_A] > context 'ᬳ' 
+'ᬅᭃ' + [K_I] > context 'ᬳᬶ'
+'ᬅᭃ' + [K_U] > context 'ᬳᬸ'
+'ᬅᭃ' + [K_E] > context 'ᬳᬾ'
+'ᬅᭃ' + [K_O] > context 'ᬳᭀ'
+
+'ᬉ' + [K_A] > context 'ᬳ' 
+'ᬉ' + [K_I] > context 'ᬳᬶ'
+'ᬉ' + [K_Q] > context 'ᬳᭂ'
+'ᬉ' + [K_E] > context 'ᬳᬾ'
+
+'ᬊ' + [K_A] > context 'ᬳ' 
+'ᬊ' + [K_I] > context 'ᬳᬶ'
+'ᬊ' + [K_U] > context 'ᬳᬸ'
+'ᬊ' + [K_Q] > context 'ᬳᭂ'
+'ᬊ' + [K_E] > context 'ᬳᬾ'
+'ᬊ' + [K_O] > context 'ᬳᭀ'
+
+c pertemuan sandhangan-vokal
+any(consonants_a) 'ᬶ' + [K_Q] > index(consonants_a, 1) '᭄ᬬᭂ'   
+any(consonants_a) 'ᬶ' + [K_E] > index(consonants_a, 1) '᭄ᬬᬾ'   
+any(consonants_a) 'ᬶ' + [K_O] > index(consonants_a, 1) '᭄ᬬᭀ'
+
+any(consonants_a) 'ᬷ' + [K_Q] > index(consonants_a, 1) '᭄ᬬᭂ'   
+any(consonants_a) 'ᬷ' + [K_E] > index(consonants_a, 1) '᭄ᬬᬾ'   
+any(consonants_a) 'ᬷ' + [K_O] > index(consonants_a, 1) '᭄ᬬᭀ'
+
+any(consonants_a) 'ᬸ' + [K_Q] > index(consonants_a, 1) '᭄ᬯᭂ'
+any(consonants_a) 'ᬸ' + [K_E] > index(consonants_a, 1) '᭄ᬯᬾ'
+any(consonants_a) 'ᬸ' + [K_O] > index(consonants_a, 1) '᭄ᬯᭀ'
+
+any(consonants_a) 'ᬹ' + [K_Q] > index(consonants_a, 1) '᭄ᬯᭂ'
+any(consonants_a) 'ᬹ' + [K_E] > index(consonants_a, 1) '᭄ᬯᬾ'
+any(consonants_a) 'ᬹ' + [K_O] > index(consonants_a, 1) '᭄ᬯᭀ'
+
+'ᬵ' + [K_I] > context 'ᬳᬶ'
+'ᬵ' + [K_U] > context 'ᬳᬸ'
+'ᬵ' + [K_Q] > context 'ᬳᭂ'
+'ᬵ' + [K_E] > context 'ᬳᬾ'
+'ᬵ' + [K_O] > context 'ᬳᭀ'
+
+'ᬾ' + [K_A] >  context 'ᬬ'
+'ᬾ' + [K_I] >  context 'ᬬᬶ'
+'ᬾ' + [K_U] >  context 'ᬬᬸ'
+'ᬾ' + [K_Q] >  context 'ᬬᭂ'
+'ᬾ' + [K_O] >  context 'ᬬᭀ'
+
+'ᭂ' + [K_A] > context 'ᬳ'
+'ᭂ' + [K_I] > context 'ᬳᬶ'
+'ᭂ' + [K_U] > context 'ᬳᬸ'
+'ᭂ' + [K_E] > context 'ᬳᬾ'
+'ᭂ' + [K_O] > context 'ᬳᭀ'
+
+'ᭃ' + [K_A] > context 'ᬳ'
+'ᭃ' + [K_I] > context 'ᬳᬶ'
+'ᭃ' + [K_U] > context 'ᬳᬸ'
+'ᭃ' + [K_E] > context 'ᬳᬾ'
+'ᭃ' + [K_O] > context 'ᬳᭀ'
+
+'ᭀ' + [K_A] > context 'ᬯ'
+'ᭀ' + [K_I] > context 'ᬯᬶ'
+'ᭀ' + [K_U] > context 'ᬯᬸ'
+'ᭀ' + [K_Q] > context 'ᬯᭂ'
+'ᭀ' + [K_E] > context 'ᬯᬾ'
+
+c pintasan swara panjang
+'ᬅ' + [K_A] > 'ᬆ'
+'ᬇ' + [K_I] > 'ᬈ'
+'ᬉ' + [K_U] > 'ᬊ'
+'ᬅᭂ' + [K_Q] > 'ᬅᭃ'
+'ᬏ' + [K_E] > 'ᬐ'
+'ᬑ' + [K_O] > 'ᬒ'
+
+c swaraisasi panglancar h
+'᭄ᬳ' + [K_SPACE] > '᭄' U+200C 'ᬅ'
+'᭄ᬳᬵ' + [K_SPACE] > '᭄' U+200C 'ᬆ'
+'᭄ᬳᬶ' + [K_SPACE] > '᭄' U+200C 'ᬇ'
+'᭄ᬳᬷ' + [K_SPACE] > '᭄' U+200C 'ᬈ'
+'᭄ᬳᬸ' + [K_SPACE] > '᭄' U+200C 'ᬉ'
+'᭄ᬳᬹ' + [K_SPACE] > '᭄' U+200C 'ᬊ'
+'᭄ᬳᭂ' + [K_SPACE] > '᭄' U+200C 'ᬅᭂ'
+'᭄ᬳᭃ' + [K_SPACE] > '᭄' U+200C 'ᬅᭃ'
+'᭄ᬳᬾ' + [K_SPACE] > '᭄' U+200C 'ᬏ'
+'᭄ᬳᭀ' + [K_SPACE] > '᭄' U+200C 'ᬑ'
+'᭄ᬳᬿ' + [K_SPACE] > '᭄' U+200C 'ᬐ'
+'᭄ᬳᭁ' + [K_SPACE] > '᭄' U+200C 'ᬒ'
+
+'ᬳ' + [K_SPACE] > 'ᬅ'
+'ᬳᬵ' + [K_SPACE] > 'ᬆ'
+'ᬳᬶ' + [K_SPACE] > 'ᬇ'
+'ᬳᬷ' + [K_SPACE] > 'ᬈ'
+'ᬳᬸ' + [K_SPACE] > 'ᬉ'
+'ᬳᬹ' + [K_SPACE] > 'ᬊ'
+'ᬳᭂ' + [K_SPACE] > 'ᬅᭂ'
+'ᬳᭃ' + [K_SPACE] > 'ᬅᭃ'
+'ᬳᬾ' + [K_SPACE] > 'ᬏ'
+'ᬳᭀ' + [K_SPACE] > 'ᬑ'
+'ᬳᬿ' + [K_SPACE] > 'ᬐ'
+'ᬳᭁ' + [K_SPACE] > 'ᬒ'
+
+'᭄ᬳ' + [K_TAB] > '᭄' U+200C 'ᬅ'
+'᭄ᬳᬵ' + [K_TAB] > '᭄' U+200C 'ᬆ'
+'᭄ᬳᬶ' + [K_TAB] > '᭄' U+200C 'ᬇ'
+'᭄ᬳᬷ' + [K_TAB] > '᭄' U+200C 'ᬈ'
+'᭄ᬳᬸ' + [K_TAB] > '᭄' U+200C 'ᬉ'
+'᭄ᬳᬹ' + [K_TAB] > '᭄' U+200C 'ᬊ'
+'᭄ᬳᭂ' + [K_TAB] > '᭄' U+200C 'ᬅᭂ'
+'᭄ᬳᭃ' + [K_TAB] > '᭄' U+200C 'ᬅᭃ'
+'᭄ᬳᬾ' + [K_TAB] > '᭄' U+200C 'ᬏ'
+'᭄ᬳᭀ' + [K_TAB] > '᭄' U+200C 'ᬑ'
+'᭄ᬳᬿ' + [K_TAB] > '᭄' U+200C 'ᬐ'
+'᭄ᬳᭁ' + [K_TAB] > '᭄' U+200C 'ᬒ'
+
+'ᬳ' + [K_TAB] > 'ᬅ'
+'ᬳᬵ' + [K_TAB] > 'ᬆ'
+'ᬳᬶ' + [K_TAB] > 'ᬇ'
+'ᬳᬷ' + [K_TAB] > 'ᬈ'
+'ᬳᬸ' + [K_TAB] > 'ᬉ'
+'ᬳᬹ' + [K_TAB] > 'ᬊ'
+'ᬳᭂ' + [K_TAB] > 'ᬅᭂ'
+'ᬳᭃ' + [K_TAB] > 'ᬅᭃ'
+'ᬳᬾ' + [K_TAB] > 'ᬏ'
+'ᬳᭀ' + [K_TAB] > 'ᬑ'
+'ᬳᬿ' + [K_TAB] > 'ᬐ'
+'ᬳᭁ' + [K_TAB] > 'ᬒ'
+
+c ubah kembali panglancar h
+'᭄' U+200C 'ᬅ' + [K_SPACE] > '᭄ᬳ'
+'᭄' U+200C 'ᬆ' + [K_SPACE] > '᭄ᬳᬵ'
+'᭄' U+200C 'ᬇ' + [K_SPACE] > '᭄ᬳᬶ'
+'᭄' U+200C 'ᬈ' + [K_SPACE] > '᭄ᬳᬷ'
+'᭄' U+200C 'ᬉ' + [K_SPACE] > '᭄ᬳᬸ'
+'᭄' U+200C 'ᬊ' + [K_SPACE] > '᭄ᬳᬹ'
+'᭄' U+200C 'ᬅᭂ' + [K_SPACE] > '᭄ᬳᭂ'
+'᭄' U+200C 'ᬅᭃ' + [K_SPACE] > '᭄ᬳᭃ'
+'᭄' U+200C 'ᬏ' + [K_SPACE] > '᭄ᬳᬾ'
+'᭄' U+200C 'ᬑ' + [K_SPACE] > '᭄ᬳᭀ'
+'᭄' U+200C 'ᬐ' + [K_SPACE] > '᭄ᬳᬿ'
+'᭄' U+200C 'ᬒ' + [K_SPACE] > '᭄ᬳᭁ'
+
+'ᬅ' + [K_SPACE] > 'ᬳ'
+'ᬆ' + [K_SPACE] > 'ᬳᬵ'
+'ᬇ' + [K_SPACE] > 'ᬳᬶ'
+'ᬈ' + [K_SPACE] > 'ᬳᬷ'
+'ᬉ' + [K_SPACE] > 'ᬳᬸ'
+'ᬊ' + [K_SPACE] > 'ᬳᬹ'
+'ᬅᭂ' + [K_SPACE] > 'ᬳᭂ'
+'ᬅᭃ' + [K_SPACE] > 'ᬳᭃ'
+'ᬏ' + [K_SPACE] > 'ᬳᬾ'
+'ᬑ' + [K_SPACE] > 'ᬳᭀ'
+'ᬐ' + [K_SPACE] > 'ᬳᬿ'
+'ᬒ' + [K_SPACE] > 'ᬳᭁ'
+
+'᭄' U+200C 'ᬅ' + [K_TAB] > '᭄ᬳ'
+'᭄' U+200C 'ᬆ' + [K_TAB] > '᭄ᬳᬵ'
+'᭄' U+200C 'ᬇ' + [K_TAB] > '᭄ᬳᬶ'
+'᭄' U+200C 'ᬈ' + [K_TAB] > '᭄ᬳᬷ'
+'᭄' U+200C 'ᬉ' + [K_TAB] > '᭄ᬳᬸ'
+'᭄' U+200C 'ᬊ' + [K_TAB] > '᭄ᬳᬹ'
+'᭄' U+200C 'ᬅᭂ' + [K_TAB] > '᭄ᬳᭂ'
+'᭄' U+200C 'ᬅᭃ' + [K_TAB] > '᭄ᬳᭃ'
+'᭄' U+200C 'ᬏ' + [K_TAB] > '᭄ᬳᬾ'
+'᭄' U+200C 'ᬑ' + [K_TAB] > '᭄ᬳᭀ'
+'᭄' U+200C 'ᬐ' + [K_TAB] > '᭄ᬳᬿ'
+'᭄' U+200C 'ᬒ' + [K_TAB] > '᭄ᬳᭁ'
+
+'ᬅ' + [K_TAB] > 'ᬳ'
+'ᬆ' + [K_TAB] > 'ᬳᬵ'
+'ᬇ' + [K_TAB] > 'ᬳᬶ'
+'ᬈ' + [K_TAB] > 'ᬳᬷ'
+'ᬉ' + [K_TAB] > 'ᬳᬸ'
+'ᬊ' + [K_TAB] > 'ᬳᬹ'
+'ᬅᭂ' + [K_TAB] > 'ᬳᭂ'
+'ᬅᭃ' + [K_TAB] > 'ᬳᭃ'
+'ᬏ' + [K_TAB] > 'ᬳᬾ'
+'ᬑ' + [K_TAB] > 'ᬳᭀ'
+'ᬐ' + [K_TAB] > 'ᬳᬿ'
+'ᬒ' + [K_TAB] > 'ᬳᭁ'
+
+c penghapusan swara
+'ᬅᭂ' + [K_BKSP] > nul
+'ᬅᭃ' + [K_BKSP] > 'ᬅᭂ'
+
+'ᬆ' + [K_BKSP] > 'ᬅ'
+'ᬈ' + [K_BKSP] > 'ᬇ'
+'ᬐ' + [K_BKSP] > 'ᬏ'
+
+'ᬊ' + [K_BKSP] > 'ᬉ'
+'ᬒ' + [K_BKSP] > 'ᬑ'
+
+'ᬌ' +  [K_BKSP] > 'ᬋ'
+'ᬻ' +  [K_BKSP] > 'ᬺ'
+
+c modifikasi sandhangan
+'ᬵ' + [K_A] > 'ᬵ'
+
+'ᬶ' + [K_I] > 'ᬷ'
+'ᬷ' + [K_I] > 'ᬷ'
+
+'ᬸ' + [K_U] > 'ᬹ'
+'ᬹ' + [K_U] > 'ᬹ'
+
+'ᬾ' + [K_E] > 'ᬿ'
+'ᬿ' + [K_E] > 'ᬿ'
+
+'ᭀ' + [K_O] > 'ᭁ'
+'ᭁ' + [K_O] > 'ᭁ'
+
+'ᬄ' + [SHIFT K_H] > 'ᬄ'
+'ᬂ' + [SHIFT K_X] > 'ᬂ'
+'ᬃ◌' + [SHIFT K_R] > 'ᬃ◌'
+
+'᬴' + [SHIFT K_0] > '᬴'
+'ᬁ' + [SHIFT K_M] > 'ᬁ'
+
+'ᭂ' + [K_Q] > 'ᭃ'
+'ᭃ' + [K_Q] > 'ᭃ'
+
+'ᬶ' + [K_A] > '᭄ᬬ'
+'ᬶ' + [K_U] > '᭄ᬬᬸ'
+'ᬸ' + [K_A] > '᭄ᬯ'
+'ᬸ' + [K_I] > '᭄ᬯᬶ'
+
+'ᬵ' + [K_BKSP] > '᭄'
+
+'ᬷ' + [K_BKSP] > 'ᬶ'
+'ᬶ' + [K_BKSP] > '᭄'
+
+'ᬹ' + [K_BKSP] > 'ᬸ'
+'ᬸ' + [K_BKSP] > '᭄'
+
+'ᭃ' + [K_BKSP] > 'ᭂ'
+'ᭂ' + [K_BKSP] > '᭄'
+
+'ᬿ' + [K_BKSP] > 'ᬾ'
+'ᬾ' + [K_BKSP] > '᭄'
+
+'ᭁ' + [K_BKSP] > 'ᭀ'
+'ᭀ' + [K_BKSP] > '᭄'
+
+c kasus warga aksara
+'ᬦ᭄' + [K_C] > 'ᬜ᭄ᬘ᭄'
+'ᬜ᭄ᬘ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [SHIFT K_C] > 'ᬜ᭄ᬙ᭄'
+'ᬜ᭄ᬙ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [K_J] > 'ᬜ᭄ᬚ᭄'
+'ᬜ᭄ᬚ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [SHIFT K_Y] > 'ᬜ᭄ᬛ᭄'
+'ᬜ᭄ᬛ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [K_F] > 'ᬡ᭄ᬝ᭄'
+'ᬡ᭄ᬝ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [SHIFT K_F] > 'ᬡ᭄ᬞ᭄'
+'ᬡ᭄ᬞ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [K_V] > 'ᬡ᭄ᬟ᭄'
+'ᬡ᭄ᬟ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬦ᭄' + [SHIFT K_V] > 'ᬡ᭄ᬠ᭄'
+'ᬡ᭄ᬠ᭄' + [K_BKSP] > 'ᬦ᭄'
+
+'ᬡ᭄' + [SHIFT K_D] > 'ᬦ᭄ᬥ᭄'
+'ᬡ᭄ᬤ᭄' + [K_H] > 'ᬦ᭄ᬥ᭄'
+
+'ᬲ᭄' + [K_F] > 'ᬱ᭄ᬝ᭄'
+'ᬱ᭄ᬝ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+'ᬲ᭄' + [SHIFT K_F] > 'ᬱ᭄ᬞ᭄'
+'ᬱ᭄ᬞ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+'ᬲ᭄' + [K_C] > 'ᬰ᭄ᬘ᭄'
+'ᬰ᭄ᬘ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+'ᬲ᭄' + [SHIFT K_C] > 'ᬰ᭄ᬙ᭄'
+'ᬰ᭄ᬙ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+'ᬲ᭄' + [K_J] > 'ᬰ᭄ᬚ᭄'
+'ᬰ᭄ᬚ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+'ᬲ᭄' + [SHIFT K_Y] > 'ᬰ᭄ᬛ᭄'
+'ᬰ᭄ᬛ᭄' + [K_BKSP] > 'ᬲ᭄'
+
+c kembalikan warga aksara
+'ᬜ᭄ᬘ᭄' + [K_SPACE] > 'ᬦ᭄ᬘ᭄'
+'ᬦ᭄ᬘ᭄' + [K_SPACE] > 'ᬜ᭄ᬘ᭄'
+
+'ᬜ᭄ᬙ᭄' + [K_SPACE] > 'ᬦ᭄ᬙ᭄'
+'ᬦ᭄ᬙ᭄' + [K_SPACE] > 'ᬜ᭄ᬙ᭄'
+
+'ᬜ᭄ᬚ᭄' + [K_SPACE] > 'ᬦ᭄ᬚ᭄'
+'ᬦ᭄ᬚ᭄' + [K_SPACE] > 'ᬜ᭄ᬚ᭄'
+
+'ᬜ᭄ᬛ᭄' + [K_SPACE] > 'ᬦ᭄ᬛ᭄'
+'ᬦ᭄ᬛ᭄' + [K_SPACE] > 'ᬜ᭄ᬛ᭄'
+
+'ᬡ᭄ᬝ᭄' + [K_SPACE] > 'ᬦ᭄ᬝ᭄'
+'ᬦ᭄ᬝ᭄' + [K_SPACE] > 'ᬡ᭄ᬝ᭄'
+
+'ᬡ᭄ᬞ᭄' + [K_SPACE] > 'ᬦ᭄ᬞ᭄'
+'ᬦ᭄ᬞ᭄' + [K_SPACE] > 'ᬡ᭄ᬞ᭄'
+
+'ᬡ᭄ᬟ᭄' + [K_SPACE] > 'ᬦ᭄ᬟ᭄'
+'ᬦ᭄ᬟ᭄' + [K_SPACE] > 'ᬡ᭄ᬟ᭄'
+
+'ᬡ᭄ᬠ᭄' + [K_SPACE] > 'ᬦ᭄ᬠ᭄'
+'ᬦ᭄ᬠ᭄' + [K_SPACE] > 'ᬡ᭄ᬠ᭄'
+
+'ᬱ᭄ᬝ᭄' + [K_SPACE] > 'ᬲ᭄ᬝ᭄'
+'ᬲ᭄ᬝ᭄' + [K_SPACE] > 'ᬱ᭄ᬝ᭄'
+
+'ᬱ᭄ᬞ᭄' + [K_SPACE] > 'ᬲ᭄ᬞ᭄'
+'ᬲ᭄ᬞ᭄' + [K_SPACE] > 'ᬱ᭄ᬞ᭄'
+
+'ᬰ᭄ᬘ᭄' + [K_SPACE] > 'ᬲ᭄ᬘ᭄'
+'ᬲ᭄ᬘ᭄' + [K_SPACE] > 'ᬰ᭄ᬘ᭄'
+
+'ᬰ᭄ᬙ᭄' + [K_SPACE] > 'ᬲ᭄ᬙ᭄'
+'ᬲ᭄ᬙ᭄' + [K_SPACE] > 'ᬰ᭄ᬙ᭄'
+
+'ᬰ᭄ᬚ᭄' + [K_SPACE] > 'ᬲ᭄ᬚ᭄'
+'ᬲ᭄ᬚ᭄' + [K_SPACE] > 'ᬰ᭄ᬚ᭄'
+
+'ᬰ᭄ᬛ᭄' + [K_SPACE] > 'ᬲ᭄ᬛ᭄'
+'ᬲ᭄ᬛ᭄' + [K_SPACE] > 'ᬰ᭄ᬛ᭄'
+
+
+'ᬜ᭄ᬘ᭄' + [K_TAB] > 'ᬦ᭄ᬘ᭄'
+'ᬦ᭄ᬘ᭄' + [K_TAB] > 'ᬜ᭄ᬘ᭄'
+
+'ᬜ᭄ᬙ᭄' + [K_TAB] > 'ᬦ᭄ᬙ᭄'
+'ᬦ᭄ᬙ᭄' + [K_TAB] > 'ᬜ᭄ᬙ᭄'
+
+'ᬜ᭄ᬚ᭄' + [K_TAB] > 'ᬦ᭄ᬚ᭄'
+'ᬦ᭄ᬚ᭄' + [K_TAB] > 'ᬜ᭄ᬚ᭄'
+
+'ᬜ᭄ᬛ᭄' + [K_TAB] > 'ᬦ᭄ᬛ᭄'
+'ᬦ᭄ᬛ᭄' + [K_TAB] > 'ᬜ᭄ᬛ᭄'
+
+'ᬡ᭄ᬝ᭄' + [K_TAB] > 'ᬦ᭄ᬝ᭄'
+'ᬦ᭄ᬝ᭄' + [K_TAB] > 'ᬡ᭄ᬝ᭄'
+
+'ᬡ᭄ᬞ᭄' + [K_TAB] > 'ᬦ᭄ᬞ᭄'
+'ᬦ᭄ᬞ᭄' + [K_TAB] > 'ᬡ᭄ᬞ᭄'
+
+'ᬡ᭄ᬟ᭄' + [K_TAB] > 'ᬦ᭄ᬟ᭄'
+'ᬦ᭄ᬟ᭄' + [K_TAB] > 'ᬡ᭄ᬟ᭄'
+
+'ᬡ᭄ᬠ᭄' + [K_TAB] > 'ᬦ᭄ᬠ᭄'
+'ᬦ᭄ᬠ᭄' + [K_TAB] > 'ᬡ᭄ᬠ᭄'
+
+'ᬱ᭄ᬝ᭄' + [K_TAB] > 'ᬲ᭄ᬝ᭄'
+'ᬲ᭄ᬝ᭄' + [K_TAB] > 'ᬱ᭄ᬝ᭄'
+
+'ᬱ᭄ᬞ᭄' + [K_TAB] > 'ᬲ᭄ᬞ᭄'
+'ᬲ᭄ᬞ᭄' + [K_TAB] > 'ᬱ᭄ᬞ᭄'
+
+'ᬰ᭄ᬘ᭄' + [K_TAB] > 'ᬲ᭄ᬘ᭄'
+'ᬲ᭄ᬘ᭄' + [K_TAB] > 'ᬰ᭄ᬘ᭄'
+
+'ᬰ᭄ᬙ᭄' + [K_TAB] > 'ᬲ᭄ᬙ᭄'
+'ᬲ᭄ᬙ᭄' + [K_TAB] > 'ᬰ᭄ᬙ᭄'
+
+'ᬰ᭄ᬚ᭄' + [K_TAB] > 'ᬲ᭄ᬚ᭄'
+'ᬰ᭄ᬛ᭄' + [K_TAB] > 'ᬲ᭄ᬛ᭄'
+
+c kamus warga aksara
+'ᬓ᭄' + [K_S] > 'ᬓ᭄ᬱ᭄'
+'ᬕ᭄' + [K_S] > 'ᬕ᭄ᬱ᭄'
+
+'ᬓ᭄ᬱ᭄' + [K_TAB] > 'ᬓ᭄ᬲ᭄'
+'ᬓ᭄ᬲ᭄' + [K_TAB] > 'ᬓ᭄ᬱ᭄'
+
+'ᬓ᭄ᬱ᭄' + [K_SPACE] > 'ᬓ᭄ᬲ᭄'
+'ᬓ᭄ᬲ᭄' + [K_SPACE] > 'ᬓ᭄ᬱ᭄'
+
+c 'ᬕ᭄ᬱ᭄' + [K_TAB] > 'ᬕ᭄ᬲ᭄'
+c 'ᬕ᭄ᬲ᭄'  + [K_TAB] > 'ᬕ᭄ᬱ᭄'
+
+c 'ᬕ᭄ᬱ᭄' + [K_SPACE] > 'ᬕ᭄ᬲ᭄'
+c 'ᬕ᭄ᬲ᭄' + [K_SPACE] > 'ᬕ᭄ᬱ᭄'
+
+'ᬓ᭄ᬲ᭄' + [K_M] > 'ᬓ᭄ᬱ᭄ᬫ᭄'
+
+c 'ᬓ᭄◌' + [K_S] > 'ᬓ᭄ᬲ᭄'
+'ᬕ᭄◌' + [K_S] > 'ᬕ᭄ᬲ᭄'
+
+'ᬓᬺᬲ᭄' + [K_N] > 'ᬓᬺᬱ᭄ᬡ᭄'
+
+'ᬯᬶᬲ᭄' + [K_N] > 'ᬯᬶᬱ᭄ᬡ᭄'
+
+'ᬯᬶᬱ᭄ᬡ᭄' + [K_SPACE] > 'ᬯᬶᬲ᭄ᬦ᭄'
+'ᬯᬶᬱ᭄ᬡ᭄' + [K_TAB] > 'ᬯᬶᬲ᭄ᬦ᭄'
+
+'ᬚ᭄ᬜ᭄' + [K_SPACE] > 'ᭌ᭄'
+'ᬚ᭄ᬜ᭄' + [K_TAB] > 'ᭌ᭄'
+
+'ᬺᬲ᭄' + [K_N] > 'ᬺᬱ᭄ᬡ᭄'
+'ᬺᬲ᭄' + [K_T] > 'ᬺᬱ᭄ᬝ᭄'
+'ᬺᬤ᭄' + [K_D] > 'ᬺᬤ᭄ᬥ᭄'
+
+'ᬧᬸᬲ᭄' + [K_P] > 'ᬧᬸᬱ᭄ᬧ᭄'
+'ᬧᬸᬱ᭄ᬧ᭄' + [K_U] > 'ᬧᬸᬲ᭄ᬧᬸ'
+
+c pisahkan zwnj
+any(consonants_a) '᭄◌' + [K_ENTER] > index(consonants_a, 1) '᭄' U+000D U+000A
+
+any(consonants_a) '᭄◌' + [SHIFT K_SLASH] > index(consonants_a, 1) '᭄' U+200C '?'
+any(consonants_a) '᭄◌' + [SHIFT K_COLON] > index(consonants_a, 1) '᭄' U+200C '᭝'
+any(consonants_a) '᭄◌' + [SHIFT K_N] > index(consonants_a, 1) '᭄' U+200C 'ᬡ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_B] > index(consonants_a, 1) '᭄' U+200C 'ᬪ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_V] > index(consonants_a, 1) '᭄' U+200C 'ᬠ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_C] > index(consonants_a, 1) '᭄' U+200C 'ᬙ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_Z] > index(consonants_a, 1) '᭄' U+200C 'ᬚ᭄ᬜ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_L] > index(consonants_a, 1) '᭄' U+200C '᭄ᬮ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_K] > index(consonants_a, 1) '᭄' U+200C 'ᬔ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_J] > index(consonants_a, 1) '᭄' U+200C 'ᬛ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_H] > index(consonants_a, 1) '᭄' U+200C 'ᬄ'
+any(consonants_a) '᭄◌' + [SHIFT K_G] > index(consonants_a, 1) '᭄' U+200C 'ᬖ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_F] > index(consonants_a, 1) '᭄' U+200C 'ᬞ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_D] > index(consonants_a, 1) '᭄' U+200C 'ᬥ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_S] > index(consonants_a, 1) '᭄' U+200C 'ᬱ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_P] > index(consonants_a, 1) '᭄' U+200C 'ᬨ᭄'
+any(consonants_a) '᭄◌' + [SHIFT K_T] > index(consonants_a, 1) '᭄' U+200C 'ᬣ᭄'
+any(consonants_a) '᭄◌' + [ALT K_S] > index(consonants_a, 1) '᭄' U+200C 'ᬰ᭄'
+
+any(consonants_a) '᭄◌' + [K_M] > index(consonants_a, 1) '᭄' U+200C 'ᬫ᭄'
+any(consonants_a) '᭄◌' + [K_N] > index(consonants_a, 1) '᭄' U+200C 'ᬦ᭄'
+any(consonants_a) '᭄◌' + [K_B] > index(consonants_a, 1) '᭄' U+200C 'ᬩ᭄'
+any(consonants_a) '᭄◌' + [K_V] > index(consonants_a, 1) '᭄' U+200C 'ᬟ᭄'
+any(consonants_a) '᭄◌' + [K_C] > index(consonants_a, 1) '᭄' U+200C 'ᬘ᭄'
+any(consonants_a) '᭄◌' + [K_X] > index(consonants_a, 1) '᭄' U+200C 'ᬗ᭄'
+any(consonants_a) '᭄◌' + [K_Z] > index(consonants_a, 1) '᭄' U+200C 'ᬜ᭄'
+any(consonants_a) '᭄◌' + [K_L] > index(consonants_a, 1) '᭄' U+200C 'ᬮ᭄'
+any(consonants_a) '᭄◌' + [K_K] > index(consonants_a, 1) '᭄' U+200C 'ᬓ᭄'
+any(consonants_a) '᭄◌' + [K_J] > index(consonants_a, 1) '᭄' U+200C 'ᬚ᭄'
+any(consonants_a) '᭄◌' + [K_H] > index(consonants_a, 1) '᭄' U+200C 'ᬳ᭄'
+any(consonants_a) '᭄◌' + [K_G] > index(consonants_a, 1) '᭄' U+200C 'ᬕ᭄'
+any(consonants_a) '᭄◌' + [K_F] > index(consonants_a, 1) '᭄' U+200C 'ᬝ᭄'
+any(consonants_a) '᭄◌' + [K_D] > index(consonants_a, 1) '᭄' U+200C 'ᬤ᭄'
+any(consonants_a) '᭄◌' + [K_S] > index(consonants_a, 1) '᭄' U+200C 'ᬲ᭄'
+any(consonants_a) '᭄◌' + [K_P] > index(consonants_a, 1) '᭄' U+200C 'ᬧ᭄'
+any(consonants_a) '᭄◌' + [K_Y] > index(consonants_a, 1) '᭄' U+200C 'ᬬ᭄'
+any(consonants_a) '᭄◌' + [K_T] > index(consonants_a, 1) '᭄' U+200C 'ᬢ᭄'
+any(consonants_a) '᭄◌' + [K_R] > index(consonants_a, 1) '᭄' U+200C 'ᬭ᭄'
+any(consonants_a) '᭄◌' + [K_W] > index(consonants_a, 1) '᭄' U+200C 'ᬯ᭄'
+ 
+any(consonants_a) '᭄◌' + [SHIFT K_9] > index(consonants_a, 1) '᭄' 'ᭋ'
+any(consonants_a) '᭄◌' + [SHIFT K_8] > index(consonants_a, 1) '᭄' 'ᭆ'
+any(consonants_a) '᭄◌' + [SHIFT K_7] > index(consonants_a, 1) '᭄' 'ᭊ'
+any(consonants_a) '᭄◌' + [SHIFT K_6] > index(consonants_a, 1) '᭄' 'ᭉ'
+any(consonants_a) '᭄◌' + [SHIFT K_5] > index(consonants_a, 1) '᭄' 'ᭈ'
+any(consonants_a) '᭄◌' + [SHIFT K_4] > index(consonants_a, 1) '᭄' '᭽'
+any(consonants_a) '᭄◌' + [SHIFT K_3] > index(consonants_a, 1) '᭄' '᭚'
+any(consonants_a) '᭄◌' + [SHIFT K_2] > index(consonants_a, 1) '᭄' '᭾'
+any(consonants_a) '᭄◌' + [SHIFT K_1] > index(consonants_a, 1) '᭄' '᭛'
+any(consonants_a) '᭄◌' + [K_SLASH] > index(consonants_a, 1) '᭄'
+any(consonants_a) '᭄◌' + [K_PERIOD] > index(consonants_a, 1) '᭄' '᭟'
+any(consonants_a) '᭄◌' + [K_COMMA] > index(consonants_a, 1) '᭄' '᭞'
+
+c kasus symbol
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_1] > index(aksara_combined, 1) 'ᬂ᭽'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_2] > index(aksara_combined, 1) 'ᬂ᭚'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_3] > index(aksara_combined, 1) 'ᬂ꧌'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_4] > index(aksara_combined, 1) 'ᬂ꧍'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_5] > index(aksara_combined, 1) 'ᬂ᭛'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_6] > index(aksara_combined, 1) 'ᬂ᭛'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_7] > index(aksara_combined, 1) 'ᬂ᭛'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_8] > index(aksara_combined, 1) 'ᬂ᭛'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_9] > index(aksara_combined, 1) 'ᬂ᭾'   
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_COMMA] > index(aksara_combined, 1) 'ᬂ᭝'
+any(aksara_combined) 'ᬗ᭄' + [K_1] > index(aksara_combined, 1) 'ᬂ᭝᭑'
+any(aksara_combined) 'ᬗ᭄' + [K_2] > index(aksara_combined, 1) 'ᬂ᭝᭒'
+any(aksara_combined) 'ᬗ᭄' + [K_3] > index(aksara_combined, 1) 'ᬂ᭝᭓'
+any(aksara_combined) 'ᬗ᭄' + [K_4] > index(aksara_combined, 1) 'ᬂ᭝᭔'
+any(aksara_combined) 'ᬗ᭄' + [K_5] > index(aksara_combined, 1) 'ᬂ᭝᭕'
+any(aksara_combined) 'ᬗ᭄' + [K_6] > index(aksara_combined, 1) 'ᬂ᭝᭖'
+any(aksara_combined) 'ᬗ᭄' + [K_7] > index(aksara_combined, 1) 'ᬂ᭝᭗'
+any(aksara_combined) 'ᬗ᭄' + [K_8] > index(aksara_combined, 1) 'ᬂ᭝᭘'
+any(aksara_combined) 'ᬗ᭄' + [K_9] > index(aksara_combined, 1) 'ᬂ᭝᭙'
+any(aksara_combined) 'ᬗ᭄' + [K_0] > index(aksara_combined, 1) 'ᬂ᭝᭐'
+any(aksara_combined) 'ᬗ᭄' + [K_COMMA] > index(aksara_combined, 1) 'ᬂ᭞'
+any(aksara_combined) 'ᬗ᭄' + [K_PERIOD] > index(aksara_combined, 1) 'ᬂ᭟'
+any(aksara_combined) 'ᬗ᭄' + [SHIFT K_SLASH] > index(aksara_combined, 1) 'ᬂ?'
+
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_1] > index(aksara_combined, 1) 'ᬄ᭽'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_2] > index(aksara_combined, 1) 'ᬄ᭚'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_3] > index(aksara_combined, 1) 'ᬄ꧌'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_4] > index(aksara_combined, 1) 'ᬄ꧍'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_5] > index(aksara_combined, 1) 'ᬄ᭛'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_6] > index(aksara_combined, 1) 'ᬄ᭛'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_7] > index(aksara_combined, 1) 'ᬄ᭛'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_8] > index(aksara_combined, 1) 'ᬄ᭛'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_9] > index(aksara_combined, 1) 'ᬄ᭾'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_COMMA] > index(aksara_combined, 1) 'ᬄ᭝'
+any(aksara_combined) 'ᬳ᭄' + [K_1] > index(aksara_combined, 1) 'ᬄ᭝᭑'
+any(aksara_combined) 'ᬳ᭄' + [K_2] > index(aksara_combined, 1) 'ᬄ᭝᭒'
+any(aksara_combined) 'ᬳ᭄' + [K_3] > index(aksara_combined, 1) 'ᬄ᭝᭓'
+any(aksara_combined) 'ᬳ᭄' + [K_4] > index(aksara_combined, 1) 'ᬄ᭝᭔'
+any(aksara_combined) 'ᬳ᭄' + [K_5] > index(aksara_combined, 1) 'ᬄ᭝᭕'
+any(aksara_combined) 'ᬳ᭄' + [K_6] > index(aksara_combined, 1) 'ᬄ᭝᭖'
+any(aksara_combined) 'ᬳ᭄' + [K_7] > index(aksara_combined, 1) 'ᬄ᭝᭗'
+any(aksara_combined) 'ᬳ᭄' + [K_8] > index(aksara_combined, 1) 'ᬄ᭝᭘'
+any(aksara_combined) 'ᬳ᭄' + [K_9] > index(aksara_combined, 1) 'ᬄ᭝᭙'
+any(aksara_combined) 'ᬳ᭄' + [K_0] > index(aksara_combined, 1) 'ᬄ᭝᭐'
+any(aksara_combined) 'ᬳ᭄' + [K_COMMA] > index(aksara_combined, 1) 'ᬄ᭞'
+any(aksara_combined) 'ᬳ᭄' + [K_PERIOD] > index(aksara_combined, 1) 'ᬄ᭟'
+any(aksara_combined) 'ᬳ᭄' + [SHIFT K_SLASH] > index(aksara_combined, 1) 'ᬄ?'
+
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_1] > index(aksara_combined, 1) 'ᬭ᭄᭽'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_2] > index(aksara_combined, 1) 'ᬭ᭄᭚'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_3] > index(aksara_combined, 1) 'ᬭ᭄꧌'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_4] > index(aksara_combined, 1) 'ᬭ᭄꧍'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_5] > index(aksara_combined, 1) 'ᬭ᭄᭛'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_6] > index(aksara_combined, 1) 'ᬭ᭄᭛'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_7] > index(aksara_combined, 1) 'ᬭ᭄᭛'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_8] > index(aksara_combined, 1) 'ᬭ᭄᭛'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_9] > index(aksara_combined, 1) 'ᬭ᭄᭾' 
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_COMMA] > index(aksara_combined, 1) 'ᬭ᭄᭝'
+any(aksara_combined) 'ᬃ◌' + [K_1] > index(aksara_combined, 1) 'ᬭ᭄᭝᭑'
+any(aksara_combined) 'ᬃ◌' + [K_2] > index(aksara_combined, 1) 'ᬭ᭄᭝᭒'
+any(aksara_combined) 'ᬃ◌' + [K_3] > index(aksara_combined, 1) 'ᬭ᭄᭝᭓'
+any(aksara_combined) 'ᬃ◌' + [K_4] > index(aksara_combined, 1) 'ᬭ᭄᭝᭔'
+any(aksara_combined) 'ᬃ◌' + [K_5] > index(aksara_combined, 1) 'ᬭ᭄᭝᭕'
+any(aksara_combined) 'ᬃ◌' + [K_6] > index(aksara_combined, 1) 'ᬭ᭄᭝᭖'
+any(aksara_combined) 'ᬃ◌' + [K_7] > index(aksara_combined, 1) 'ᬭ᭄᭝᭗'
+any(aksara_combined) 'ᬃ◌' + [K_8] > index(aksara_combined, 1) 'ᬭ᭄᭝᭘'
+any(aksara_combined) 'ᬃ◌' + [K_9] > index(aksara_combined, 1) 'ᬭ᭄᭝᭙'
+any(aksara_combined) 'ᬃ◌' + [K_0] > index(aksara_combined, 1) 'ᬭ᭄᭝᭐'
+any(aksara_combined) 'ᬃ◌' + [K_COMMA] > index(aksara_combined, 1) 'ᬭ᭄᭞'
+any(aksara_combined) 'ᬃ◌' + [K_PERIOD] > index(aksara_combined, 1) 'ᬭ᭄᭟'
+any(aksara_combined) 'ᬃ◌' + [SHIFT K_SLASH] > index(aksara_combined, 1) 'ᬭ᭄?'
+
+c penghapusan layar + aksara
+
+any(aksara_combined) 'ᬃ' any(consonants_a)  '᭄' + [K_BKSP] > index(aksara_combined, 1) 'ᬭ᭄'
+
+c kembalikan layar + aksara
+'ᬃ◌' + [K_K]            > 'ᬃ' 'ᬓ᭄'
+'ᬃ◌' + [SHIFT K_K]      > 'ᬃ' 'ᬔ᭄'
+'ᬃ◌' + [K_G]            > 'ᬃ' 'ᬕ᭄'
+'ᬃ◌' + [SHIFT K_G]      > 'ᬃ' 'ᬖ᭄'
+'ᬃ◌' + [K_X]            > 'ᬃ' 'ᬗ᭄'
+'ᬃ◌' + [K_C]            > 'ᬃ' 'ᬘ᭄'
+'ᬃ◌' + [SHIFT K_C]      > 'ᬃ' 'ᬙ᭄'
+'ᬃ◌' + [K_J]            > 'ᬃ' 'ᬚ᭄'
+'ᬃ◌' + [SHIFT K_J]      > 'ᬃ' 'ᬛ᭄'
+'ᬃ◌' + [K_Z]            > 'ᬃ' 'ᬜ᭄'
+'ᬃ◌' + [K_F]            > 'ᬃ' 'ᬝ᭄'
+'ᬃ◌' + [SHIFT K_F]      > 'ᬃ' 'ᬞ᭄'
+'ᬃ◌' + [K_V]            > 'ᬃ' 'ᬟ᭄'
+'ᬃ◌' + [SHIFT K_V]      > 'ᬃ' 'ᬠ᭄'
+'ᬃ◌' + [SHIFT K_N]      > 'ᬃ' 'ᬡ᭄'
+'ᬃ◌' + [K_T]            > 'ᬃ' 'ᬢ᭄'
+'ᬃ◌' + [SHIFT K_T]      > 'ᬃ' 'ᬣ᭄'
+'ᬃ◌' + [K_D]            > 'ᬃ' 'ᬤ᭄'
+'ᬃ◌' + [SHIFT K_D]      > 'ᬃ' 'ᬥ᭄'
+'ᬃ◌' + [K_N]            > 'ᬃ' 'ᬦ᭄'
+'ᬃ◌' + [K_P]            > 'ᬃ' 'ᬧ᭄'
+'ᬃ◌' + [SHIFT K_P]      > 'ᬃ' 'ᬨ᭄'
+'ᬃ◌' + [K_B]            > 'ᬃ' 'ᬩ᭄'
+'ᬃ◌' + [SHIFT K_B]      > 'ᬃ' 'ᬪ᭄'
+'ᬃ◌' + [K_M]            > 'ᬃ' 'ᬫ᭄'
+'ᬃ◌' + [K_Y]            > 'ᬃ' 'ᬬ᭄'
+'ᬃ◌' + [K_R]            > 'ᬃ' 'ᬭ᭄'
+'ᬃ◌' + [K_L]            > 'ᬃ' 'ᬮ᭄'
+'ᬃ◌' + [K_W]            > 'ᬃ' 'ᬯ᭄'
+'ᬃ◌' + [ALT K_S]        > 'ᬃ' 'ᬰ᭄'
+'ᬃ◌' + [SHIFT K_S]      > 'ᬃ' 'ᬱ᭄'
+'ᬃ◌' + [K_S]            > 'ᬃ' 'ᬲ᭄'
+'ᬃ◌' + [K_H]            > 'ᬃ' 'ᬳ᭄'
+
+c layar dwita
+any(aksara_combined) 'ᬭ᭄' + [K_K] > index(aksara_combined, 1) 'ᬃᬓ᭄ᬓ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_K] > index(aksara_combined, 1) 'ᬃᬓ᭄ᬔ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_G] > index(aksara_combined, 1) 'ᬃᬕ᭄ᬕ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_G] > index(aksara_combined, 1) 'ᬃᬕ᭄ᬖ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_X] > index(aksara_combined, 1) 'ᬃᬗ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_C] > index(aksara_combined, 1) 'ᬃᬘ᭄ᬘ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_C] > index(aksara_combined, 1) 'ᬃᬘ᭄ᬙ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_J] > index(aksara_combined, 1) 'ᬃᬚ᭄ᬚ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_J] > index(aksara_combined, 1) 'ᬃᬚ᭄ᬛ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_Z] > index(aksara_combined, 1) 'ᬃᬜ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_F] > index(aksara_combined, 1) 'ᬃᬝ᭄ᬝ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_F] > index(aksara_combined, 1) 'ᬃᬝ᭄ᬞ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_V] > index(aksara_combined, 1) 'ᬃᬤ᭄ᬟ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_V] > index(aksara_combined, 1) 'ᬃᬤ᭄ᬠ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_N] > index(aksara_combined, 1) 'ᬃᬡ᭄ᬦ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_T] > index(aksara_combined, 1) 'ᬃᬢ᭄ᬢ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_T] > index(aksara_combined, 1) 'ᬃᬣ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_D] > index(aksara_combined, 1) 'ᬃᬤ᭄ᬤ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_D] > index(aksara_combined, 1) 'ᬃᬤ᭄ᬥ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_N] > index(aksara_combined, 1) 'ᬃᬡ᭄ᬦ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_P] > index(aksara_combined, 1) 'ᬃᬧ᭄ᬧ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_P] > index(aksara_combined, 1) 'ᬃᬧ᭄ᬨ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_B] > index(aksara_combined, 1) 'ᬃᬩ᭄ᬩ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_B] > index(aksara_combined, 1) 'ᬃᬩ᭄ᬪ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_M] > index(aksara_combined, 1) 'ᬃᬫ᭄ᬫ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_Y] > index(aksara_combined, 1) 'ᬃᬬ᭄ᬬ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_R] > index(aksara_combined, 1) 'ᬃᬭ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_L] > index(aksara_combined, 1) 'ᬃᬮ᭄ᬮ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_W] > index(aksara_combined, 1) 'ᬃᬯ᭄ᬯ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_S] > index(aksara_combined, 1) 'ᬃᬱ᭄'
+any(aksara_combined) 'ᬭ᭄' + [ALT K_S] > index(aksara_combined, 1) 'ᬃᬰ᭄ᬰ᭄'
+any(aksara_combined) 'ᬭ᭄' + [SHIFT K_S] > index(aksara_combined, 1) 'ᬃᬱ᭄'
+any(aksara_combined) 'ᬭ᭄' + [K_H] > index(aksara_combined, 1) 'ᬃᬳ᭄'
+
+c pintasan aksara hembus
+'ᬓ᭄' + [K_TAB] > 'ᬔ᭄'
+'ᬓ᭄' + [K_H] > 'ᬔ᭄'
+'ᬔ᭄' + [K_TAB] > 'ᬓ᭄ᬳ᭄'
+'ᬓ᭄ᬳ᭄' + [K_TAB] > 'ᬓ᭄'
+
+'ᬕ᭄' + [K_TAB] > 'ᬖ᭄'
+'ᬕ᭄' + [K_H] > 'ᬖ᭄'
+'ᬖ᭄' + [K_TAB] > 'ᬕ᭄ᬳ᭄'
+'ᬕ᭄ᬳ᭄' + [K_TAB] > 'ᬕ᭄'
+
+'ᬘ᭄' + [K_TAB] > 'ᬙ᭄'
+'ᬘ᭄' + [K_H] > 'ᬙ᭄'
+'ᬙ᭄' + [K_TAB] > 'ᬘ᭄ᬳ᭄'
+'ᬘ᭄ᬳ᭄' + [K_TAB] > 'ᬘ᭄'
+
+'ᬚ᭄' + [K_TAB] > 'ᬛ᭄'
+'ᬚ᭄' + [K_H] > 'ᬛ᭄'
+'ᬛ᭄' + [K_TAB] > 'ᬚ᭄ᬳ᭄'
+'ᬚ᭄ᬳ᭄' + [K_TAB] > 'ᬚ᭄'
+
+'ᬲ᭄' + [K_TAB] > 'ᬱ᭄'
+'ᬱ᭄' + [K_TAB] > 'ᬰ᭄'
+'ᬰ᭄' + [K_TAB] > 'ᬲ᭄ᬳ᭄'
+'ᬲ᭄'  + [K_H] > 'ᬰ᭄'
+'ᬲ᭄ᬳ᭄' + [K_TAB] > 'ᬲ᭄'
+
+'ᬢ᭄' + [K_TAB] > 'ᬣ᭄'
+'ᬢ᭄' + [K_H] > 'ᬣ᭄'
+'ᬣ᭄' + [K_TAB] > 'ᬢ᭄ᬳ᭄'
+'ᬢ᭄ᬳ᭄' + [K_TAB] > 'ᬢ᭄'
+
+'ᬝ᭄' + [K_TAB] > 'ᬞ᭄'
+'ᬝ᭄' + [K_H] > 'ᬞ᭄'
+'ᬞ᭄' + [K_TAB] > 'ᬝ᭄ᬳ᭄'
+'ᬝ᭄ᬳ᭄' + [K_TAB] > 'ᬝ᭄'
+
+'ᬤ᭄' + [K_TAB] > 'ᬥ᭄'
+'ᬤ᭄' + [K_H] > 'ᬥ᭄'
+'ᬥ᭄' + [K_TAB] > 'ᬤ᭄ᬳ᭄'
+'ᬤ᭄ᬳ᭄' + [K_TAB] > 'ᬤ᭄'
+
+'ᬟ᭄' + [K_TAB] > 'ᬠ᭄'
+'ᬟ᭄' + [K_H] > 'ᬠ᭄'
+'ᬠ᭄' + [K_TAB] > 'ᬟ᭄ᬳ᭄'
+'ᬟ᭄ᬳ᭄' + [K_TAB] > 'ᬟ᭄'
+
+'ᬦ᭄' + [K_TAB] > 'ᬡ᭄'
+'ᬡ᭄' + [K_TAB] > 'ᬦ᭄'
+
+'ᬧ᭄' + [K_TAB] > 'ᬨ᭄'
+'ᬧ᭄' + [K_H] > 'ᬨ᭄'
+'ᬨ᭄' + [K_TAB] > 'ᬧ᭄ᬳ᭄'
+'ᬧ᭄ᬳ᭄' + [K_TAB] > 'ᬧ᭄'
+
+'ᬩ᭄' + [K_TAB] > 'ᬪ᭄'
+'ᬩ᭄' + [K_H] > 'ᬪ᭄'
+'ᬪ᭄' + [K_TAB] > 'ᬩ᭄ᬳ᭄'
+'ᬩ᭄ᬳ᭄' + [K_TAB] > 'ᬩ᭄'
+
+any(consonants_a) '᭄ᬓ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬔ᭄'
+any(consonants_a) '᭄ᬕ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬖ᭄'
+any(consonants_a) '᭄ᬘ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬙ᭄'
+any(consonants_a) '᭄ᬚ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬛ᭄'
+any(consonants_a) '᭄ᬢ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬣ᭄'
+any(consonants_a) '᭄ᬝ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬞ᭄'
+any(consonants_a) '᭄ᬤ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬥ᭄'
+any(consonants_a) '᭄ᬟ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬠ᭄'
+any(consonants_a) '᭄ᬩ᭄' + [K_H] > index(consonants_a, 1) '᭄ᬪ᭄'
+
+c jangan biarkan pasangan ha berubah jadi wignyan
+'᭄ᬳ᭄' + [K_SPACE] > '᭄ᬳ᭄'
+
+c jangan biarkan sa numpuk
+
+'ᬲ᭄' + [K_S] > 'ᬲ᭄' U+200C 'ᬲ᭄'
+
+c tumpuk tiga kasus ha
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_K]            > 'ᬄ' index(consonants_a, 3) '᭄ᬓ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_K]      > 'ᬄ' index(consonants_a, 3) '᭄ᬔ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_G]            > 'ᬄ' index(consonants_a, 3) '᭄ᬕ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_G]      > 'ᬄ' index(consonants_a, 3) '᭄ᬖ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_X]            > 'ᬄ' index(consonants_a, 3) '᭄ᬗ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_C]            > 'ᬄ' index(consonants_a, 3) '᭄ᬘ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_C]      > 'ᬄ' index(consonants_a, 3) '᭄ᬙ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_J]            > 'ᬄ' index(consonants_a, 3) '᭄ᬚ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_J]      > 'ᬄ' index(consonants_a, 3) '᭄ᬛ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_Z]            > 'ᬄ' index(consonants_a, 3) '᭄ᬜ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_F]            > 'ᬄ' index(consonants_a, 3) '᭄ᬝ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_F]      > 'ᬄ' index(consonants_a, 3) '᭄ᬞ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_V]            > 'ᬄ' index(consonants_a, 3) '᭄ᬟ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_V]      > 'ᬄ' index(consonants_a, 3) '᭄ᬠ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_N]      > 'ᬄ' index(consonants_a, 3) '᭄ᬡ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_T]            > 'ᬄ' index(consonants_a, 3) '᭄ᬢ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_T]      > 'ᬄ' index(consonants_a, 3) '᭄ᬣ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_D]            > 'ᬄ' index(consonants_a, 3) '᭄ᬤ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_D]      > 'ᬄ' index(consonants_a, 3) '᭄ᬥ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_N]            > 'ᬄ' index(consonants_a, 3) '᭄ᬦ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_P]            > 'ᬄ' index(consonants_a, 3) '᭄ᬧ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_P]      > 'ᬄ' index(consonants_a, 3) '᭄ᬨ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_B]            > 'ᬄ' index(consonants_a, 3) '᭄ᬩ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_B]      > 'ᬄ' index(consonants_a, 3) '᭄ᬪ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_M]            > 'ᬄ' index(consonants_a, 3) '᭄ᬫ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_Y]            > 'ᬄ' index(consonants_a, 3) '᭄ᬬ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_L]            > 'ᬄ' index(consonants_a, 3) '᭄ᬮ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [ALT K_S]        > 'ᬄ' index(consonants_a, 3) '᭄ᬰ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [SHIFT K_S]      > 'ᬄ' index(consonants_a, 3) '᭄ᬱ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_S]            > 'ᬄ' index(consonants_a, 3) '᭄ᬲ᭄'
+'ᬳ᭄' any(consonants_a) '᭄'  + [K_H]            > 'ᬄ' index(consonants_a, 3) '᭄ᬳ᭄'
+
+c tumpuk tiga kasus nga
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_K]            > 'ᬂ' index(consonants_a, 3) '᭄ᬓ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_K]      > 'ᬂ' index(consonants_a, 3) '᭄ᬔ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_G]            > 'ᬂ' index(consonants_a, 3) '᭄ᬕ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_G]      > 'ᬂ' index(consonants_a, 3) '᭄ᬖ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_X]            > 'ᬂ' index(consonants_a, 3) '᭄ᬗ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_C]            > 'ᬂ' index(consonants_a, 3) '᭄ᬘ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_C]      > 'ᬂ' index(consonants_a, 3) '᭄ᬙ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_J]            > 'ᬂ' index(consonants_a, 3) '᭄ᬚ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_J]      > 'ᬂ' index(consonants_a, 3) '᭄ᬛ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_Z]            > 'ᬂ' index(consonants_a, 3) '᭄ᬜ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_F]            > 'ᬂ' index(consonants_a, 3) '᭄ᬝ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_F]      > 'ᬂ' index(consonants_a, 3) '᭄ᬞ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_V]            > 'ᬂ' index(consonants_a, 3) '᭄ᬟ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_V]      > 'ᬂ' index(consonants_a, 3) '᭄ᬠ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_N]      > 'ᬂ' index(consonants_a, 3) '᭄ᬡ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_T]            > 'ᬂ' index(consonants_a, 3) '᭄ᬢ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_T]      > 'ᬂ' index(consonants_a, 3) '᭄ᬣ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_D]            > 'ᬂ' index(consonants_a, 3) '᭄ᬤ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_D]      > 'ᬂ' index(consonants_a, 3) '᭄ᬥ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_N]            > 'ᬂ' index(consonants_a, 3) '᭄ᬦ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_P]            > 'ᬂ' index(consonants_a, 3) '᭄ᬧ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_P]      > 'ᬂ' index(consonants_a, 3) '᭄ᬨ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_B]            > 'ᬂ' index(consonants_a, 3) '᭄ᬩ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_B]      > 'ᬂ' index(consonants_a, 3) '᭄ᬪ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_M]            > 'ᬂ' index(consonants_a, 3) '᭄ᬫ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [ALT K_S]        > 'ᬂ' index(consonants_a, 3) '᭄ᬰ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [SHIFT K_S]      > 'ᬂ' index(consonants_a, 3) '᭄ᬱ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_S]            > 'ᬂ' index(consonants_a, 3) '᭄ᬲ᭄'
+'ᬗ᭄' any(consonants_a) '᭄'  + [K_H]            > 'ᬂ' index(consonants_a, 3) '᭄ᬳ᭄'
+
+c 'ᬗ᭄' any(consonants_a) '᭄'  + [K_L]            > 'ᬂ' index(consonants_a, 3) '᭄ᬮ᭄'
+
+c aksara tumpuk tiga
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_K]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬓ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_K]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬔ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_G]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬕ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_G]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬖ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_X]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬗ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_C]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬘ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_C]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬙ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_J]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬚ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_J]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬛ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_Z]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬜ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_F]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬝ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_F]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬞ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_V]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬟ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_V]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬠ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_N]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬡ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_T]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬢ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_T]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬣ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_D]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬤ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_D]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬥ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_N]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬦ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_P]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬧ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_P]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬨ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_B]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬩ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_B]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬪ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_M]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬫ᭄'
+c any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_L]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬮ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [ALT K_S]        > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬰ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [SHIFT K_S]      > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬱ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_S]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬲ᭄'
+any(consonants_a) '᭄' any(non_stack_3) '᭄' + [K_H]            > index(consonants_a, 1) '᭄' U+200C index(non_stack_3, 3) '᭄ᬳ᭄'
+
+c kembalikan pasangan
+any(consonants_a) '᭄' + [K_K]            > index(consonants_a, 1) '᭄ᬓ᭄'
+any(consonants_a) '᭄' + [SHIFT K_K]      > index(consonants_a, 1) '᭄ᬔ᭄'
+any(consonants_a) '᭄' + [K_G]            > index(consonants_a, 1) '᭄ᬕ᭄'
+any(consonants_a) '᭄' + [SHIFT K_G]      > index(consonants_a, 1) '᭄ᬖ᭄'
+any(consonants_a) '᭄' + [K_X]            > index(consonants_a, 1) '᭄ᬗ᭄'
+any(consonants_a) '᭄' + [K_C]            > index(consonants_a, 1) '᭄ᬘ᭄'
+any(consonants_a) '᭄' + [SHIFT K_C]      > index(consonants_a, 1) '᭄ᬙ᭄'
+any(consonants_a) '᭄' + [K_J]            > index(consonants_a, 1) '᭄ᬚ᭄'
+any(consonants_a) '᭄' + [SHIFT K_J]      > index(consonants_a, 1) '᭄ᬛ᭄'
+any(consonants_a) '᭄' + [K_Z]            > index(consonants_a, 1) '᭄ᬜ᭄'
+any(consonants_a) '᭄' + [K_F]            > index(consonants_a, 1) '᭄ᬝ᭄'
+any(consonants_a) '᭄' + [SHIFT K_F]      > index(consonants_a, 1) '᭄ᬞ᭄'
+any(consonants_a) '᭄' + [K_V]            > index(consonants_a, 1) '᭄ᬟ᭄'
+any(consonants_a) '᭄' + [SHIFT K_V]      > index(consonants_a, 1) '᭄ᬠ᭄'
+any(consonants_a) '᭄' + [SHIFT K_N]      > index(consonants_a, 1) '᭄ᬡ᭄'
+any(consonants_a) '᭄' + [K_T]            > index(consonants_a, 1) '᭄ᬢ᭄'
+any(consonants_a) '᭄' + [SHIFT K_T]      > index(consonants_a, 1) '᭄ᬣ᭄'
+any(consonants_a) '᭄' + [K_D]            > index(consonants_a, 1) '᭄ᬤ᭄'
+any(consonants_a) '᭄' + [SHIFT K_D]      > index(consonants_a, 1) '᭄ᬥ᭄'
+any(consonants_a) '᭄' + [K_N]            > index(consonants_a, 1) '᭄ᬦ᭄'
+any(consonants_a) '᭄' + [K_P]            > index(consonants_a, 1) '᭄ᬧ᭄'
+any(consonants_a) '᭄' + [SHIFT K_P]      > index(consonants_a, 1) '᭄ᬨ᭄'
+any(consonants_a) '᭄' + [K_B]            > index(consonants_a, 1) '᭄ᬩ᭄'
+any(consonants_a) '᭄' + [SHIFT K_B]      > index(consonants_a, 1) '᭄ᬪ᭄'
+any(consonants_a) '᭄' + [K_M]            > index(consonants_a, 1) '᭄ᬫ᭄'
+any(consonants_a) '᭄' + [K_Y]            > index(consonants_a, 1) '᭄ᬬ᭄'
+any(consonants_a) '᭄' + [K_R]            > index(consonants_a, 1) '᭄ᬭ᭄'
+any(consonants_a) '᭄' + [K_L]            > index(consonants_a, 1) '᭄ᬮ᭄'
+any(consonants_a) '᭄' + [K_W]            > index(consonants_a, 1) '᭄ᬯ᭄'
+any(consonants_a) '᭄' + [ALT K_S]        > index(consonants_a, 1) '᭄ᬰ᭄'
+any(consonants_a) '᭄' + [SHIFT K_S]      > index(consonants_a, 1) '᭄ᬱ᭄'
+any(consonants_a) '᭄' + [K_S]            > index(consonants_a, 1) '᭄ᬲ᭄'
+any(consonants_a) '᭄' + [K_H]            > index(consonants_a, 1) '᭄ᬳ᭄'
+
+c kasus cakra
+'᭄ᬭ᭄' + [K_Y] > '᭄ᬭ᭄ᬬ᭄'
+'᭄ᬭ᭄' + [K_W] > '᭄ᬭ᭄ᬯ᭄'
+
+c rwa rya
+'ᬃᬬ᭄ᬬ᭄' + [K_SPACE] > 'ᬭ᭄ᬬ᭄'
+'ᬭ᭄ᬬ᭄' + [K_SPACE] > 'ᬬ᭄ᬬᬃ᭄'
+'ᬬ᭄ᬬᬃ᭄' + [K_SPACE] > 'ᬃᬬ᭄ᬬ᭄'
+
+'ᬃᬬ᭄ᬬ᭄' + [K_TAB] > 'ᬭ᭄ᬬ᭄'
+'ᬭ᭄ᬬ᭄' + [K_TAB] > 'ᬬ᭄ᬬᬃ᭄'
+'ᬬ᭄ᬬᬃ᭄' + [K_TAB] > 'ᬃᬬ᭄ᬬ᭄'
+
+'ᬃᬯ᭄ᬯ᭄' + [K_SPACE] > 'ᬭ᭄ᬯ᭄'
+'ᬭ᭄ᬯ᭄' + [K_SPACE] > 'ᬃᬯ᭄ᬯ᭄'
+
+'ᬃᬯ᭄ᬯ᭄' + [K_TAB] > 'ᬭ᭄ᬯ᭄'
+'ᬭ᭄ᬯ᭄' + [K_TAB] > 'ᬃᬯ᭄ᬯ᭄'
+
+c pintasan dwita-hembus
+'ᬃᬓ᭄ᬓ᭄' + [K_H] > 'ᬃᬓ᭄ᬔ᭄'
+'ᬃᬕ᭄ᬕ᭄' + [K_H] > 'ᬃᬕ᭄ᬖ᭄'
+'ᬃᬘ᭄ᬘ᭄' + [K_H] > 'ᬃᬘ᭄ᬙ᭄'
+'ᬃᬚ᭄ᬚ᭄' + [K_H] > 'ᬃᬚ᭄ᬛ᭄'
+'ᬃᬝ᭄ᬝ᭄' + [K_H] > 'ᬃᬝ᭄ᬞ᭄'
+'ᬃᬤ᭄ᬟ᭄' + [K_H] > 'ᬃᬤ᭄ᬠ᭄'
+'ᬃᬤ᭄ᬤ᭄' + [K_H] > 'ᬃᬤ᭄ᬥ᭄'
+'ᬃᬧ᭄ᬧ᭄' + [K_H] > 'ᬃᬧ᭄ᬨ᭄'
+'ᬃᬩ᭄ᬩ᭄' + [K_H] >  'ᬃᬩ᭄ᬪ᭄'
+'ᬃᬱ᭄' + [K_H] >  'ᬃᬰ᭄'
+'ᬃᬢ᭄ᬢ᭄' + [K_H] > 'ᬃᬣ᭄'
+
+c perbaikan ejaan layar
+'ᬃᬡ᭄ᬦ᭄' + [K_SPACE] > 'ᬃᬡ᭄ᬡ᭄'
+'ᬃᬯ᭄' + [K_SPACE] > 'ᬭ᭄ᬯ᭄'
+'ᬃᬬ᭄' + [K_SPACE] > 'ᬭ᭄ᬬ᭄'
+'ᬃᬮ᭄ᬮ᭄' + [K_Q] > 'ᬃᬍ'
+
+'ᬃᬡ᭄ᬦ᭄' + [K_TAB] > 'ᬃᬡ᭄ᬡ᭄'
+'ᬃᬯ᭄' + [K_TAB] > 'ᬭ᭄ᬯ᭄'
+'ᬃᬬ᭄' + [K_TAB] > 'ᬭ᭄ᬬ᭄'
+
+c perbaikan ejaan sigeg
+'ᬃᬡ᭄ᬦ᭄' + [K_Y] > 'ᬃᬦ᭄ᬬ᭄'
+'ᬳ᭄ᬦ᭄' + [K_Y] >  'ᬄᬦ᭄ᬬ᭄'
+'ᬗ᭄ᬦ᭄' + [K_Y] >  'ᬂᬦ᭄ᬬ᭄'
+
+c block r
+'ᬭ᭄' + [K_SPACE] > context
+
+c konsonan + numbers
+any(aksara_numbers) + [K_1] > index(aksara_numbers, 1) '᭝᭑'
+any(aksara_numbers) + [K_2] > index(aksara_numbers, 1) '᭝᭒'
+any(aksara_numbers) + [K_3] > index(aksara_numbers, 1) '᭝᭓'
+any(aksara_numbers) + [K_4] > index(aksara_numbers, 1) '᭝᭔'
+any(aksara_numbers) + [K_5] > index(aksara_numbers, 1) '᭝᭕'
+any(aksara_numbers) + [K_6] > index(aksara_numbers, 1) '᭝᭖'
+any(aksara_numbers) + [K_7] > index(aksara_numbers, 1) '᭝᭗'
+any(aksara_numbers) + [K_8] > index(aksara_numbers, 1) '᭝᭘'
+any(aksara_numbers) + [K_9] > index(aksara_numbers, 1) '᭝᭙'
+any(aksara_numbers) + [K_0] > index(aksara_numbers, 1) '᭝᭐'
+
+'◌' + [K_1] > '᭝᭑'
+'◌' + [K_2] > '᭝᭒'
+'◌' + [K_3] > '᭝᭓'
+'◌' + [K_4] > '᭝᭔'
+'◌' + [K_5] > '᭝᭕'
+'◌' + [K_6] > '᭝᭖'
+'◌' + [K_7] > '᭝᭗'
+'◌' + [K_8] > '᭝᭘'
+'◌' + [K_9] > '᭝᭙'
+'◌' + [K_0] > '᭝᭐'
+
+c numbers + konsonan
+any(numbers) + [K_K]          > index(numbers, 1) '᭝ᬓ᭄'
+any(numbers) + [SHIFT K_K]    > index(numbers, 1) '᭝ᬔ᭄'
+any(numbers) + [K_G]          > index(numbers, 1) '᭝ᬕ᭄'
+any(numbers) + [SHIFT K_G]    > index(numbers, 1) '᭝ᬖ᭄'
+any(numbers) + [K_X]          > index(numbers, 1) '᭝ᬗ᭄'
+any(numbers) + [K_C]          > index(numbers, 1) '᭝ᬘ᭄'
+any(numbers) + [SHIFT K_C]    > index(numbers, 1) '᭝ᬙ᭄'
+any(numbers) + [K_J]          > index(numbers, 1) '᭝ᬚ᭄'
+any(numbers) + [SHIFT K_J]    > index(numbers, 1) '᭝ᬛ᭄'
+any(numbers) + [K_Z]          > index(numbers, 1) '᭝ᬜ᭄'
+any(numbers) + [SHIFT K_N]    > index(numbers, 1) '᭝ᬡ᭄'
+any(numbers) + [K_T]          > index(numbers, 1) '᭝ᬢ᭄'
+any(numbers) + [SHIFT K_T]    > index(numbers, 1) '᭝ᬣ᭄'
+any(numbers) + [K_D]          > index(numbers, 1) '᭝ᬤ᭄'
+any(numbers) + [SHIFT K_D]    > index(numbers, 1) '᭝ᬥ᭄'
+any(numbers) + [K_N]          > index(numbers, 1) '᭝ᬦ᭄'
+any(numbers) + [K_P]          > index(numbers, 1) '᭝ᬧ᭄'
+any(numbers) + [SHIFT K_P]    > index(numbers, 1) '᭝ᬨ᭄'
+any(numbers) + [K_B]          > index(numbers, 1) '᭝ᬩ᭄'
+any(numbers) + [SHIFT K_B]    > index(numbers, 1) '᭝ᬪ᭄'
+any(numbers) + [K_M]          > index(numbers, 1) '᭝ᬫ᭄'
+any(numbers) + [K_Y]          > index(numbers, 1) '᭝ᬬ᭄'
+any(numbers) + [K_R]          > index(numbers, 1) '᭝ᬭ᭄'
+any(numbers) + [K_L]          > index(numbers, 1) '᭝ᬮ᭄'
+any(numbers) + [K_W]          > index(numbers, 1) '᭝ᬯ᭄'
+any(numbers) + [K_S]          > index(numbers, 1) '᭝ᬲ᭄'
+any(numbers) + [ALT K_S]      > index(numbers, 1) '᭝ᬰ᭄'
+any(numbers) + [SHIFT K_S]    > index(numbers, 1) '᭝ᬱ᭄'
+any(numbers) + [K_H]          > index(numbers, 1) '᭝ᬳ᭄'
+any(numbers) + [K_A]          > index(numbers, 1) '᭝ᬳ'
+any(numbers) + [K_I]          > index(numbers, 1) '᭝ᬳᬶ'
+any(numbers) + [K_U]          > index(numbers, 1) '᭝ᬳᬸ'
+any(numbers) + [K_Q]          > index(numbers, 1) '᭝ᬳᭂ'
+any(numbers) + [K_E]          > index(numbers, 1) '᭝ᬳᬾ'
+any(numbers) + [K_O]          > index(numbers, 1) '᭝ᬳᭀ'
+any(numbers) + [SHIFT K_A]          > index(numbers, 1) '᭝ᬅ'
+any(numbers) + [SHIFT K_I]          > index(numbers, 1) '᭝ᬇ'
+any(numbers) + [SHIFT K_U]          > index(numbers, 1) '᭝ᬉ'
+any(numbers) + [SHIFT K_Q]          > index(numbers, 1) '᭝ᬅᭂ'
+any(numbers) + [SHIFT K_E]          > index(numbers, 1) '᭝ᬏ'
+any(numbers) + [SHIFT K_O]          > index(numbers, 1) '᭝ᬑ'
+
+any(numbers) + [K_F]                > index(numbers, 1) '᭝ᬝ᭄'
+any(numbers) + [SHIFT K_F]          > index(numbers, 1) '᭝ᬞ᭄'
+any(numbers) + [K_V]                > index(numbers, 1) '᭝ᬟ᭄'
+any(numbers) + [SHIFT K_V]          > index(numbers, 1) '᭝ᬠ᭄'
+
+c any(numbers) + [K_COMMA]                > index(numbers, 1) '᭝᭞'
+c any(numbers) + [K_PERIOD]               > index(numbers, 1) '᭝᭟'
+any(numbers) + [SHIFT K_SLASH]          > index(numbers, 1) '᭝‌?'
+any(numbers) + [K_SPACE]                > index(numbers, 1) '᭝'
+
+c penghapusan jika belum jadi
+any(consonants_a) '᭄' + [K_BKSP] > nul
+
+any(consonants_a) '᭄' U+200C any(consonants_a) '᭄' + [K_BKSP] > index(consonants_a, 1) '᭄◌'
+
+any(consonants_a) '᭄' any(consonants_a) '᭄' + [K_BKSP] > index(consonants_a, 1) '᭄'
+any(aksara_combined) any(consonants_a) '᭄' + [K_BKSP] > index(aksara_combined, 1)
+any(consonants_a) + [K_BKSP] > index(consonants_a, 1) '᭄'
+U+200C any(aksara_combined)  + [K_BKSP] > nul
+
+'‌᭄' + [K_BKSP] > nul
+'?' + [K_BKSP] > nul
+
+'?' + [K_SPACE] > context ' '
+
+nul + [K_SPACE] > ' '
+'' + [K_SPACE] > nul
+' ' + [K_SPACE] > nul
+
++ [K_TAB] > nul
+
+c cegah spasi
+any(char) + [K_SPACE] > index(char, 1)
+
+c nglegena
++ [SHIFT K_SLASH] > '?'
++ [ALT K_PERIOD] > '' U+200C
++ [ALT K_COMMA] > '‍'
++ [SHIFT K_COLON] > '᭝'
++ [SHIFT K_M] > 'ᬁ'
++ [ALT K_M] > 'ᬀ'
++ [SHIFT K_N] > 'ᬡ᭄'
++ [SHIFT K_B] > 'ᬪ᭄'
++ [SHIFT K_V] > 'ᬠ᭄'
++ [SHIFT K_C] > 'ᬙ᭄'
++ [SHIFT K_X] > 'ᬂ'
++ [SHIFT K_Z] > 'ᬚ᭄ᬜ᭄'
++ [SHIFT K_L] > '᭄ᬮ᭄'
++ [SHIFT K_K] > 'ᬔ᭄'
++ [SHIFT K_J] > 'ᬛ᭄'
++ [SHIFT K_H] > 'ᬄ'
++ [SHIFT K_G] > 'ᬖ᭄'
++ [SHIFT K_F] > 'ᬞ᭄'
++ [SHIFT K_D] > 'ᬥ᭄'
++ [SHIFT K_S] > 'ᬱ᭄'
++ [SHIFT K_A] > 'ᬅ'
++ [SHIFT K_P] > 'ᬨ᭄'
++ [SHIFT K_O] > 'ᬑ'
++ [SHIFT K_I] > 'ᬇ'
++ [SHIFT K_U] > 'ᬉ'
++ [SHIFT K_T] > 'ᬣ᭄'
++ [SHIFT K_R] > 'ᬃ◌'
++ [SHIFT K_E] > 'ᬏ'
++ [SHIFT K_Q] > 'ᬅᭂ'
++ [SHIFT K_0] > '᬴'
++ [SHIFT K_9] > 'ᭋ'
++ [SHIFT K_8] > 'ᭆ'
++ [SHIFT K_7] > 'ᭊ'
++ [SHIFT K_6] > 'ᭉ'
++ [SHIFT K_5] > 'ᭈ'
++ [SHIFT K_4] > '᭽'
++ [SHIFT K_3] > '᭚'
++ [SHIFT K_2] > '᭾'
++ [SHIFT K_1] > '᭛'
++ [ALT K_S] > 'ᬰ᭄'
++ [K_SLASH] > '᭄'
++ [K_PERIOD] > '᭟'
++ [K_COMMA] > '᭞'
++ [K_M] > 'ᬫ᭄'
++ [K_N] > 'ᬦ᭄'
++ [K_B] > 'ᬩ᭄'
++ [K_V] > 'ᬟ᭄'
++ [K_C] > 'ᬘ᭄'
++ [K_X] > 'ᬗ᭄'
++ [K_Z] > 'ᬜ᭄'
++ [K_L] > 'ᬮ᭄'
++ [K_K] > 'ᬓ᭄'
++ [K_J] > 'ᬚ᭄'
++ [K_H] > 'ᬳ᭄'
++ [K_G] > 'ᬕ᭄'
++ [K_F] > 'ᬝ᭄'
++ [K_D] > 'ᬤ᭄'
++ [K_S] > 'ᬲ᭄'
++ [K_A] > 'ᬵ'
++ [K_P] > 'ᬧ᭄'
++ [K_O] > 'ᭀ'
++ [K_I] > 'ᬶ'
++ [K_U] > 'ᬸ'
++ [K_Y] > 'ᬬ᭄'
++ [K_T] > 'ᬢ᭄'
++ [K_R] > 'ᬭ᭄'
++ [K_E] > 'ᬾ'
++ [K_W] > 'ᬯ᭄'
++ [K_Q] > 'ᭂ'
++ [K_0] > '᭐'
++ [K_9] > '᭙'
++ [K_8] > '᭘'
++ [K_7] > '᭗'
++ [K_6] > '᭖'
++ [K_5] > '᭕'
++ [K_4] > '᭔'
++ [K_3] > '᭓'
++ [K_2] > '᭒'
++ [K_1] > '᭑'
