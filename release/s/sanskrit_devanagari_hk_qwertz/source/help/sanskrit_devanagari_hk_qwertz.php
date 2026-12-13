@@ -1,9 +1,8 @@
 <?php
   $pagename = 'Sanskrit Devanāgarī (HK, QWERTZ) Keyboard Help';
   $pagetitle = $pagename;
-  require_once('header.php');
-?>
-<style>
+  $pagestyle = <<<END
+
 .hk-help h1 { color:#262626; border-bottom:1px solid #ED7D31; padding-bottom:2px; }
 .hk-help h2, .hk-help h3 { color:#C45911; }
 table.hk { border-collapse:collapse; margin:.4em 0 1em; }
@@ -12,7 +11,10 @@ table.hk tr.deva td, table.hk tr.deva th { background:#FBE4D5; }
 table.hk .d { font-family:Siddhanta,"Sanskrit 2003","Sanskrit 2020","Noto Sans Devanagari",sans-serif; font-size:1.4em; }
 table.hk small { font-size:.8em; }
 table.hk th { font-weight:normal; text-align:left; }
-</style>
+END;
+
+  require_once('header.php');
+?>
 <div class="hk-help">
 
 <p>A phonetic keyboard for writing Sanskrit in Devanāgarī script, based on the
