@@ -1,9 +1,7 @@
 QWERTY Farang keyboard
 ==============
 
-© 2021 Sebastian Restrepo & LatamAsia
-
-Version 1.0
+© Sebastian Restrepo & LatamAsia
 
 Description
 -----------

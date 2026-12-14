@@ -1,7 +1,7 @@
 Old Hungarian keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

@@ -1,8 +1,6 @@
 Koreguaje keyboard
 ==============
 
-Version 0.2
-
 Description
 -----------
 Koreguaje (Western Tucanoan, Colombia) keyboard based on the Spanish 102 key layout. The 'ñ' key adds a tilde to a following vowel, and the '-' key 

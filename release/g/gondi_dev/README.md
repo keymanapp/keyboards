@@ -1,7 +1,7 @@
 Gondi (Devanagari) Keyboard
 ===========================
 
-Copyright (C) SIL International
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 This Gondi (Devanagari) keyboard has been designed for typing various Gondi languages spoken in 

@@ -1,7 +1,7 @@
 Northern Sierra Miwok keyboard
 ==============
 
-© 2023 Shingle Springs Band of Miwok Indians
+© Shingle Springs Band of Miwok Indians
 
 Description
 -----------

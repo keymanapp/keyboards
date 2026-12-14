@@ -1,9 +1,7 @@
 Qaliujaaqpait | ᖃᓕᐅᔮᖅᐸᐃᑦ keyboard
 =================================
 
-Copyright (C) 2015-2019 Pirurvik Centre and SIL International
-
-Version 1.3
+Copyright (C) Pirurvik Centre and SIL Global
 
 A Latin script keyboard for Inuktut languages
 

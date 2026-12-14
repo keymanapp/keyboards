@@ -1,7 +1,7 @@
 Tai Dam Typewriter (SIL) Keyboard
 =========================
 
-Copyright © SIL International
+Copyright © SIL Global
 
 __DESCRIPTION__
 

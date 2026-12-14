@@ -1,7 +1,7 @@
 Mro Phonetic keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

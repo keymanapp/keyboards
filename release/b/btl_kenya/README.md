@@ -1,9 +1,7 @@
 Kenya (BTL) keyboard
 ====================
 
-© 1994-2020 Bible Translation & Literacy, SIL International
-
-Version 1.1.1
+© Bible Translation & Literacy, SIL Global
 
 Description
 -----------

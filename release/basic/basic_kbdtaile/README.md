@@ -1,9 +1,7 @@
 Tai Le Basic keyboard
 ==============
 
-(c) 2018-2019 SIL International
-
-Version 1.0.1
+© SIL Global
 
 Description
 -----------

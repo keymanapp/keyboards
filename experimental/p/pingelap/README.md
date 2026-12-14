@@ -1,9 +1,7 @@
 Pingelap keyboard
 =================
 
-©2020 Pingelap Bible Translation Organization
-
-Version 1.0
+© Pingelap Bible Translation Organization
 
 Description
 -----------

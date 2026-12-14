@@ -1,7 +1,5 @@
 # Karakalpak Latin keyboard
 
-Version 0.1
-
 ## Description
 
 This keyboard is designed for Latin script of Karakalpak Language.

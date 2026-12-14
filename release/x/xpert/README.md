@@ -1,9 +1,7 @@
 Xpert keyboard
 ==============
 
-© SIL International
-
-Version 1.0
+© SIL Global
 
 Description
 -----------

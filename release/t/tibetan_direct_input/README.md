@@ -1,7 +1,7 @@
 Tibetan Direct Input Keyboard
 =============================
 
-Copyright (c) 2003-2019 SIL International
+Copyright (c) SIL Global
 
 __DESCRIPTION__
 Tibetan Direct Input is designed to type all Tibetan characters and stacks directly, without 

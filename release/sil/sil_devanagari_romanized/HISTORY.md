@@ -1,6 +1,10 @@
 Devanagari Romanized (SIL) Change History
 ====================
 
+1.7.3 (7 Dec 2026)
+----------------
+* Updated to use new version of "shared" Annapurna SIL font
+
 1.7.2 (2025-03-31)
 ----------------
 * Adjust language tag for kgy

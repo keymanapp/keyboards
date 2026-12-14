@@ -1,9 +1,7 @@
 Anii keyboard
 ==============
 
-© 2015-2020 Martin Zaske
-
-Version 1.0
+© Martin Zaske
 
 Description
 -----------

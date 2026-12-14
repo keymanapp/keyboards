@@ -2,8 +2,7 @@ Keyboard Data
 -------------
 
 * Name:           Persian Phonetic
-* Copyright:      (C) 2017-2020 SIL International
-* Version:        1.0.3
+* Copyright:      (C) SIL Global
 * Keyman Version: 9.0
 * BCP-47 codes:   pes-Arab
 

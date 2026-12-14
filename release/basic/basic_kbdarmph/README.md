@@ -1,9 +1,7 @@
 Armenian Phonetic Basic keyboard
 ==============
 
-(c) SIL International
-
-Version 1.0.1
+(c) SIL Global
 
 Description
 -----------

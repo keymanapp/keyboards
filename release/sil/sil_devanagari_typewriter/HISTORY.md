@@ -1,6 +1,10 @@
 Devanagari Typewriter (SIL) Change History
 ====================
 
+1.1.4 (7 Dec 2026)
+----------------
+* Updated to use new version of "shared" Annapurna SIL font
+
 1.1.3 (2025-03-31)
 ----------------
 * Update language tag from kgy to kgy-Deva

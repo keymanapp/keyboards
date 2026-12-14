@@ -1,9 +1,7 @@
 Thuɔŋjäŋ Keyboard
 =====================
 
-© 2015-2018 Enabling Languages
-
-Version 3.0
+© Enabling Languages
 
 Keyboard layout for the Dinka Language.
 

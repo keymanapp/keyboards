@@ -3,8 +3,6 @@ Wakhi Standard keyboard
 
 © Masood Karim
 
-Version 1.0
-
 Description
 
 -----------

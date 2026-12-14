@@ -1,7 +1,7 @@
 Hcesar (Portugal) keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

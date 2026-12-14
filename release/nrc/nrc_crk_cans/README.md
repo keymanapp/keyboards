@@ -1,9 +1,7 @@
 Plains Cree Syllabics Keyboard
 ==============================
 
-Copyright (C) 2019, 2020 National Research Council Canada
-
-Version 1.1.0
+Copyright (C) National Research Council Canada
 
 Description
 -----------

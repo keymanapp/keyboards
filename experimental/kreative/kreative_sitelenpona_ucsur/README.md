@@ -1,8 +1,6 @@
 Sitelen Pona (KreativeKorp, UCSUR) keyboard
 ==============
 
-Version 1.1
-
 Description
 -----------
 This is a keyboard for typing sitelen pona, a logographic writing system for
