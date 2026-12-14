@@ -63,6 +63,11 @@ store(hwConsChars) U+1006 U+1010 U+1014 U+1019 U+1021 U+1015 U+1000 U+1004 U+101
                    U+1002 U+1007 U+100C U+1003 U+1020 U+101B \
                    U+1009 U+101F
 
+store(paoDigitKeys)  [U_12D0] [U_10413] [U_04C0] [U_102CD] [U_0427] \
+                     [U_10EB] [U_04BA] [U_10411] [U_1041B] [U_10B4B]
+store(paoDigitChars) U+12D0 U+10413 U+04C0 U+102CD U+0427 \
+                     U+10EB U+04BA U+10411 U+1041B U+10B4B
+
 group(main) using keys
   c ============================================================
   c 1. Pre-base Vowel E (ေ / U+1031) — SIL Myanmar3 ေ-first
@@ -240,6 +245,7 @@ group(main) using keys
   dk(leading_e) U+1031 + [U_AA7B] > U+1031 U+AA7B
   dk(leading_e) U+1031 + [U_22EE] > U+1031 U+22EE
   dk(leading_e) U+1031 + [K_COLON]> U+1031 U+1038
+  dk(leading_e) U+1031 + any(paoDigitKeys) > U+1031 index(paoDigitChars, 3)
   + [U_103A] > U+103A
   + [U_1038] > U+1038
   + [U_1039] > U+1039
@@ -247,6 +253,7 @@ group(main) using keys
   + [U_108F] > U+108F
   + [U_AA7B] > U+AA7B
   + [U_22EE] > U+22EE
+  + any(paoDigitKeys) > index(paoDigitChars, 1)
 
   c ============================================================
   c 4. Physical/Hardware Keyboard Consonants & Digits
