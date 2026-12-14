@@ -17,6 +17,7 @@ const words = [
 ];
 
 assert.equal(fixtures.physical.length, 94);
+assert.equal(fixtures.touch.phone.length, 97);
 assert.equal(new Set(fixtures.physical.map(rule => `${rule.key}/${rule.shift}`)).size, 94);
 
 for (const profile of profiles) {
@@ -44,7 +45,9 @@ for (const profile of profiles) {
     }
 
     if (profile.formFactor !== 'desktop') {
-      for (const [layer, key, expected] of fixtures.touch[profile.formFactor]) {
+      // Tablets use Keyman's fallback to the phone layout. Keep the real device
+      // profile and check every touch target against the same expected output.
+      for (const [layer, key, expected] of fixtures.touch.phone) {
         it(`touch ${layer}/${key}`, () => {
           h.layer = layer;
           assert.equal(h.tap(key), expected);
@@ -59,7 +62,7 @@ for (const profile of profiles) {
       it('123, @, shifted punctuation, and abc round-trip through actual touch keys', () => {
         h.tap('K_NUMLOCK'); assert.equal(h.layer, 'numeric');
         h.tap('K_1');
-        h.tap(profile.formFactor === 'tablet' ? 'U_0040+shift' : 'U_0040');
+        h.tap('U_0040');
         h.tap('K_EQUAL+shift');
         assert.equal(h.value, '\u{1E141}@+'); assert.equal(h.layer, 'numeric');
         h.tap('K_LOWER'); assert.equal(h.layer, 'default');
