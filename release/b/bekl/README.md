@@ -4,7 +4,7 @@ A desktop and touch Keyman version of the BEKL Bulgarian
 Enhanced Keyboard Layout. BEKL is based on BDS, with letters ѣ, ѫ, ѭ,
 ѝ and convenient long-press access to digits, currency, and punctuation.
 
-The `phone` and `tablet` touch layouts include:
+The shared phone and tablet touch layout includes:
 
 - The exact BEKL letters and key order from the WM Keyboard layout.
 - All letter, comma and period long-press characters from the original.
