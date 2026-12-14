@@ -1,6 +1,6 @@
 # BEKL (Bulgarian Enhanced) for Keyman
 
-An iPhone/iPad-compatible Keyman touch version of the BEKL Bulgarian
+A desktop and touch Keyman version of the BEKL Bulgarian
 Enhanced Keyboard Layout. BEKL is based on BDS, with letters ѣ, ѫ, ѭ,
 ѝ and convenient long-press access to digits, currency, and punctuation.
 
@@ -11,8 +11,16 @@ The `phone` and `tablet` touch layouts include:
 - Uppercase letters on Shift (including Ѣ, Ѫ, Ѭ and Ѝ).
 - An explicit numeric/punctuation layer and a second symbol layer.
 
-This is a **touch-oriented Keyman keyboard**; it does not implement a
-complete physical desktop keyboard mapping.
+The physical keyboard follows the BEKL 3.0 desktop arrangement, with
+positional mappings for the default, Shift, AltGr and Shift+AltGr layers.
+It supports ISO and ANSI keyboards and external keyboards on mobile.
+See `source/welcome.htm` for key combinations and `source/help/bekl.php`
+for online help.
+
+## Install on desktop
+
+Install Keyman for Windows, macOS or Linux, then open the built `bekl.kmp`
+package in Keyman and select BEKL.
 
 ## Install on iPhone/iPad
 
@@ -32,6 +40,8 @@ Install Node.js and the Keyman CLI (`npm install -g @keymanapp/kmc`).
 kmc build bekl.kpj
 ```
 
+The `source/bekl.kmn` and `source/bekl.kvks` files define the physical
+keyboard and its desktop on-screen layout.
 The committed `source/bekl.keyman-touch-layout` contains the touch keys
 and all long-press characters; the generated `build/` files are not
 committed to the Keyman keyboard repository.
