@@ -1,0 +1,456 @@
+c nasin Luka Pona: a flick keyboard for toki pona. One tap or flick types one whole word.
+c Generated from data/layout.json by scripts/make_keyman.py in https://github.com/shakessalmon/nasin-Luka-Pona
+store(&NAME) 'nasin Luka Pona'
+store(&COPYRIGHT) '© shakessalmon'
+store(&VERSION) '17.0'
+store(&KEYBOARDVERSION) '0.7'
+store(&TARGETS) 'mobile tablet'
+store(&LAYOUTFILE) 'nasin_luka_pona.keyman-touch-layout'
+store(&KMW_EMBEDCSS) 'nasin_luka_pona.css'
+
+begin Unicode > use(main)
+
+c characters after which a Latin word or a name needs a space first
+store(nonspace) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!:;' '"' "'()-~*%@#/&_"
+store(lower) 'abcdefghijklmnopqrstuvwxyz'
+store(upper) 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+store(letter) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+store(mark) '.,?!:'
+
+group(main) using keys
+
+c words: a space before the word if needed, and one after it
+any(nonspace) + [T_a] > context ' a '
++ [T_a] > 'a '
+any(nonspace) + [T_akesi] > context ' akesi '
++ [T_akesi] > 'akesi '
+any(nonspace) + [T_ala] > context ' ala '
++ [T_ala] > 'ala '
+any(nonspace) + [T_alasa] > context ' alasa '
++ [T_alasa] > 'alasa '
+any(nonspace) + [T_ale] > context ' ale '
++ [T_ale] > 'ale '
+any(nonspace) + [T_anpa] > context ' anpa '
++ [T_anpa] > 'anpa '
+any(nonspace) + [T_ante] > context ' ante '
++ [T_ante] > 'ante '
+any(nonspace) + [T_anu] > context ' anu '
++ [T_anu] > 'anu '
+any(nonspace) + [T_awen] > context ' awen '
++ [T_awen] > 'awen '
+any(nonspace) + [T_e] > context ' e '
++ [T_e] > 'e '
+any(nonspace) + [T_en] > context ' en '
++ [T_en] > 'en '
+any(nonspace) + [T_epiku] > context ' epiku '
++ [T_epiku] > 'epiku '
+any(nonspace) + [T_esun] > context ' esun '
++ [T_esun] > 'esun '
+any(nonspace) + [T_ijo] > context ' ijo '
++ [T_ijo] > 'ijo '
+any(nonspace) + [T_ike] > context ' ike '
++ [T_ike] > 'ike '
+any(nonspace) + [T_ilo] > context ' ilo '
++ [T_ilo] > 'ilo '
+any(nonspace) + [T_insa] > context ' insa '
++ [T_insa] > 'insa '
+any(nonspace) + [T_jaki] > context ' jaki '
++ [T_jaki] > 'jaki '
+any(nonspace) + [T_jan] > context ' jan '
++ [T_jan] > 'jan '
+any(nonspace) + [T_jasima] > context ' jasima '
++ [T_jasima] > 'jasima '
+any(nonspace) + [T_jelo] > context ' jelo '
++ [T_jelo] > 'jelo '
+any(nonspace) + [T_jo] > context ' jo '
++ [T_jo] > 'jo '
+any(nonspace) + [T_kala] > context ' kala '
++ [T_kala] > 'kala '
+any(nonspace) + [T_kalama] > context ' kalama '
++ [T_kalama] > 'kalama '
+any(nonspace) + [T_kama] > context ' kama '
++ [T_kama] > 'kama '
+any(nonspace) + [T_kasi] > context ' kasi '
++ [T_kasi] > 'kasi '
+any(nonspace) + [T_ken] > context ' ken '
++ [T_ken] > 'ken '
+any(nonspace) + [T_kepeken] > context ' kepeken '
++ [T_kepeken] > 'kepeken '
+any(nonspace) + [T_kijetesantakalu] > context ' kijetesantakalu '
++ [T_kijetesantakalu] > 'kijetesantakalu '
+any(nonspace) + [T_kili] > context ' kili '
++ [T_kili] > 'kili '
+any(nonspace) + [T_kin] > context ' kin '
++ [T_kin] > 'kin '
+any(nonspace) + [T_kipisi] > context ' kipisi '
++ [T_kipisi] > 'kipisi '
+any(nonspace) + [T_kiwen] > context ' kiwen '
++ [T_kiwen] > 'kiwen '
+any(nonspace) + [T_ko] > context ' ko '
++ [T_ko] > 'ko '
+any(nonspace) + [T_kokosila] > context ' kokosila '
++ [T_kokosila] > 'kokosila '
+any(nonspace) + [T_kon] > context ' kon '
++ [T_kon] > 'kon '
+any(nonspace) + [T_ku] > context ' ku '
++ [T_ku] > 'ku '
+any(nonspace) + [T_kule] > context ' kule '
++ [T_kule] > 'kule '
+any(nonspace) + [T_kulupu] > context ' kulupu '
++ [T_kulupu] > 'kulupu '
+any(nonspace) + [T_kute] > context ' kute '
++ [T_kute] > 'kute '
+any(nonspace) + [T_la] > context ' la '
++ [T_la] > 'la '
+any(nonspace) + [T_lanpan] > context ' lanpan '
++ [T_lanpan] > 'lanpan '
+any(nonspace) + [T_lape] > context ' lape '
++ [T_lape] > 'lape '
+any(nonspace) + [T_laso] > context ' laso '
++ [T_laso] > 'laso '
+any(nonspace) + [T_lawa] > context ' lawa '
++ [T_lawa] > 'lawa '
+any(nonspace) + [T_leko] > context ' leko '
++ [T_leko] > 'leko '
+any(nonspace) + [T_len] > context ' len '
++ [T_len] > 'len '
+any(nonspace) + [T_lete] > context ' lete '
++ [T_lete] > 'lete '
+any(nonspace) + [T_li] > context ' li '
++ [T_li] > 'li '
+any(nonspace) + [T_lili] > context ' lili '
++ [T_lili] > 'lili '
+any(nonspace) + [T_linja] > context ' linja '
++ [T_linja] > 'linja '
+any(nonspace) + [T_lipu] > context ' lipu '
++ [T_lipu] > 'lipu '
+any(nonspace) + [T_loje] > context ' loje '
++ [T_loje] > 'loje '
+any(nonspace) + [T_lon] > context ' lon '
++ [T_lon] > 'lon '
+any(nonspace) + [T_luka] > context ' luka '
++ [T_luka] > 'luka '
+any(nonspace) + [T_lukin] > context ' lukin '
++ [T_lukin] > 'lukin '
+any(nonspace) + [T_lupa] > context ' lupa '
++ [T_lupa] > 'lupa '
+any(nonspace) + [T_ma] > context ' ma '
++ [T_ma] > 'ma '
+any(nonspace) + [T_mama] > context ' mama '
++ [T_mama] > 'mama '
+any(nonspace) + [T_mani] > context ' mani '
++ [T_mani] > 'mani '
+any(nonspace) + [T_meli] > context ' meli '
++ [T_meli] > 'meli '
+any(nonspace) + [T_meso] > context ' meso '
++ [T_meso] > 'meso '
+any(nonspace) + [T_mi] > context ' mi '
++ [T_mi] > 'mi '
+any(nonspace) + [T_mije] > context ' mije '
++ [T_mije] > 'mije '
+any(nonspace) + [T_misikeke] > context ' misikeke '
++ [T_misikeke] > 'misikeke '
+any(nonspace) + [T_moku] > context ' moku '
++ [T_moku] > 'moku '
+any(nonspace) + [T_moli] > context ' moli '
++ [T_moli] > 'moli '
+any(nonspace) + [T_monsi] > context ' monsi '
++ [T_monsi] > 'monsi '
+any(nonspace) + [T_monsuta] > context ' monsuta '
++ [T_monsuta] > 'monsuta '
+any(nonspace) + [T_mu] > context ' mu '
++ [T_mu] > 'mu '
+any(nonspace) + [T_mun] > context ' mun '
++ [T_mun] > 'mun '
+any(nonspace) + [T_musi] > context ' musi '
++ [T_musi] > 'musi '
+any(nonspace) + [T_mute] > context ' mute '
++ [T_mute] > 'mute '
+any(nonspace) + [T_n] > context ' n '
++ [T_n] > 'n '
+any(nonspace) + [T_namako] > context ' namako '
++ [T_namako] > 'namako '
+any(nonspace) + [T_nanpa] > context ' nanpa '
++ [T_nanpa] > 'nanpa '
+any(nonspace) + [T_nasa] > context ' nasa '
++ [T_nasa] > 'nasa '
+any(nonspace) + [T_nasin] > context ' nasin '
++ [T_nasin] > 'nasin '
+any(nonspace) + [T_nena] > context ' nena '
++ [T_nena] > 'nena '
+any(nonspace) + [T_ni] > context ' ni '
++ [T_ni] > 'ni '
+any(nonspace) + [T_nimi] > context ' nimi '
++ [T_nimi] > 'nimi '
+any(nonspace) + [T_noka] > context ' noka '
++ [T_noka] > 'noka '
+any(nonspace) + [T_o] > context ' o '
++ [T_o] > 'o '
+any(nonspace) + [T_oko] > context ' oko '
++ [T_oko] > 'oko '
+any(nonspace) + [T_olin] > context ' olin '
++ [T_olin] > 'olin '
+any(nonspace) + [T_ona] > context ' ona '
++ [T_ona] > 'ona '
+any(nonspace) + [T_open] > context ' open '
++ [T_open] > 'open '
+any(nonspace) + [T_pakala] > context ' pakala '
++ [T_pakala] > 'pakala '
+any(nonspace) + [T_pali] > context ' pali '
++ [T_pali] > 'pali '
+any(nonspace) + [T_palisa] > context ' palisa '
++ [T_palisa] > 'palisa '
+any(nonspace) + [T_pan] > context ' pan '
++ [T_pan] > 'pan '
+any(nonspace) + [T_pana] > context ' pana '
++ [T_pana] > 'pana '
+any(nonspace) + [T_pi] > context ' pi '
++ [T_pi] > 'pi '
+any(nonspace) + [T_pilin] > context ' pilin '
++ [T_pilin] > 'pilin '
+any(nonspace) + [T_pimeja] > context ' pimeja '
++ [T_pimeja] > 'pimeja '
+any(nonspace) + [T_pini] > context ' pini '
++ [T_pini] > 'pini '
+any(nonspace) + [T_pipi] > context ' pipi '
++ [T_pipi] > 'pipi '
+any(nonspace) + [T_poka] > context ' poka '
++ [T_poka] > 'poka '
+any(nonspace) + [T_poki] > context ' poki '
++ [T_poki] > 'poki '
+any(nonspace) + [T_pona] > context ' pona '
++ [T_pona] > 'pona '
+any(nonspace) + [T_pu] > context ' pu '
++ [T_pu] > 'pu '
+any(nonspace) + [T_sama] > context ' sama '
++ [T_sama] > 'sama '
+any(nonspace) + [T_seli] > context ' seli '
++ [T_seli] > 'seli '
+any(nonspace) + [T_selo] > context ' selo '
++ [T_selo] > 'selo '
+any(nonspace) + [T_seme] > context ' seme '
++ [T_seme] > 'seme '
+any(nonspace) + [T_sewi] > context ' sewi '
++ [T_sewi] > 'sewi '
+any(nonspace) + [T_sijelo] > context ' sijelo '
++ [T_sijelo] > 'sijelo '
+any(nonspace) + [T_sike] > context ' sike '
++ [T_sike] > 'sike '
+any(nonspace) + [T_sin] > context ' sin '
++ [T_sin] > 'sin '
+any(nonspace) + [T_sina] > context ' sina '
++ [T_sina] > 'sina '
+any(nonspace) + [T_sinpin] > context ' sinpin '
++ [T_sinpin] > 'sinpin '
+any(nonspace) + [T_sitelen] > context ' sitelen '
++ [T_sitelen] > 'sitelen '
+any(nonspace) + [T_soko] > context ' soko '
++ [T_soko] > 'soko '
+any(nonspace) + [T_sona] > context ' sona '
++ [T_sona] > 'sona '
+any(nonspace) + [T_soweli] > context ' soweli '
++ [T_soweli] > 'soweli '
+any(nonspace) + [T_suli] > context ' suli '
++ [T_suli] > 'suli '
+any(nonspace) + [T_suno] > context ' suno '
++ [T_suno] > 'suno '
+any(nonspace) + [T_supa] > context ' supa '
++ [T_supa] > 'supa '
+any(nonspace) + [T_suwi] > context ' suwi '
++ [T_suwi] > 'suwi '
+any(nonspace) + [T_tan] > context ' tan '
++ [T_tan] > 'tan '
+any(nonspace) + [T_taso] > context ' taso '
++ [T_taso] > 'taso '
+any(nonspace) + [T_tawa] > context ' tawa '
++ [T_tawa] > 'tawa '
+any(nonspace) + [T_telo] > context ' telo '
++ [T_telo] > 'telo '
+any(nonspace) + [T_tenpo] > context ' tenpo '
++ [T_tenpo] > 'tenpo '
+any(nonspace) + [T_toki] > context ' toki '
++ [T_toki] > 'toki '
+any(nonspace) + [T_tomo] > context ' tomo '
++ [T_tomo] > 'tomo '
+any(nonspace) + [T_tonsi] > context ' tonsi '
++ [T_tonsi] > 'tonsi '
+any(nonspace) + [T_tu] > context ' tu '
++ [T_tu] > 'tu '
+any(nonspace) + [T_unpa] > context ' unpa '
++ [T_unpa] > 'unpa '
+any(nonspace) + [T_uta] > context ' uta '
++ [T_uta] > 'uta '
+any(nonspace) + [T_utala] > context ' utala '
++ [T_utala] > 'utala '
+any(nonspace) + [T_walo] > context ' walo '
++ [T_walo] > 'walo '
+any(nonspace) + [T_wan] > context ' wan '
++ [T_wan] > 'wan '
+any(nonspace) + [T_waso] > context ' waso '
++ [T_waso] > 'waso '
+any(nonspace) + [T_wawa] > context ' wawa '
++ [T_wawa] > 'wawa '
+any(nonspace) + [T_weka] > context ' weka '
++ [T_weka] > 'weka '
+any(nonspace) + [T_wile] > context ' wile '
++ [T_wile] > 'wile '
+
+c ABC: a letter that starts a word is capitalized (names are)
+any(nonspace) + [T_l_a] > context 'a'
++ [T_l_a] > 'A'
+any(nonspace) + [T_l_b] > context 'b'
++ [T_l_b] > 'B'
+any(nonspace) + [T_l_c] > context 'c'
++ [T_l_c] > 'C'
+any(nonspace) + [T_l_d] > context 'd'
++ [T_l_d] > 'D'
+any(nonspace) + [T_l_e] > context 'e'
++ [T_l_e] > 'E'
+any(nonspace) + [T_l_f] > context 'f'
++ [T_l_f] > 'F'
+any(nonspace) + [T_l_g] > context 'g'
++ [T_l_g] > 'G'
+any(nonspace) + [T_l_h] > context 'h'
++ [T_l_h] > 'H'
+any(nonspace) + [T_l_i] > context 'i'
++ [T_l_i] > 'I'
+any(nonspace) + [T_l_j] > context 'j'
++ [T_l_j] > 'J'
+any(nonspace) + [T_l_k] > context 'k'
++ [T_l_k] > 'K'
+any(nonspace) + [T_l_l] > context 'l'
++ [T_l_l] > 'L'
+any(nonspace) + [T_l_m] > context 'm'
++ [T_l_m] > 'M'
+any(nonspace) + [T_l_n] > context 'n'
++ [T_l_n] > 'N'
+any(nonspace) + [T_l_o] > context 'o'
++ [T_l_o] > 'O'
+any(nonspace) + [T_l_p] > context 'p'
++ [T_l_p] > 'P'
+any(nonspace) + [T_l_q] > context 'q'
++ [T_l_q] > 'Q'
+any(nonspace) + [T_l_r] > context 'r'
++ [T_l_r] > 'R'
+any(nonspace) + [T_l_s] > context 's'
++ [T_l_s] > 'S'
+any(nonspace) + [T_l_t] > context 't'
++ [T_l_t] > 'T'
+any(nonspace) + [T_l_u] > context 'u'
++ [T_l_u] > 'U'
+any(nonspace) + [T_l_v] > context 'v'
++ [T_l_v] > 'V'
+any(nonspace) + [T_l_w] > context 'w'
++ [T_l_w] > 'W'
+any(nonspace) + [T_l_x] > context 'x'
++ [T_l_x] > 'X'
+any(nonspace) + [T_l_y] > context 'y'
++ [T_l_y] > 'Y'
+any(nonspace) + [T_l_z] > context 'z'
++ [T_l_z] > 'Z'
++ [T_s_hyphen] > '-'
++ [T_s_tilde] > '~'
++ [T_s_star] > '*'
++ [T_s_percent] > '%'
++ [T_s_apos] > "'"
++ [T_s_quote] > '"'
++ [T_s_lparen] > '('
++ [T_s_rparen] > ')'
++ [T_s_at] > '@'
++ [T_s_hash] > '#'
++ [T_s_slash] > '/'
++ [T_s_amp] > '&'
++ [T_s_under] > '_'
+any(lower) + [T_case] > index(upper, 1)
+any(upper) + [T_case] > index(lower, 1)
++ [T_case] > nul
+
+c punctuation goes right after the word: drop the space that was added
+' ' + [T_period] > '.' ' '
++ [T_period] > '.' ' '
+' ' + [T_comma] > ',' ' '
++ [T_comma] > ',' ' '
+' ' + [T_question] > '?' ' '
++ [T_question] > '?' ' '
+' ' + [T_excl] > '!' ' '
++ [T_excl] > '!' ' '
+' ' + [T_colon] > ':' ' '
++ [T_colon] > ':' ' '
++ [T_space] > ' '
+
+c space ↓: delete the last word and its space
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) any(letter) + [T_delword] > nul
+any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(letter) any(mark) + [T_delword] > nul
+any(letter) any(letter) ' ' + [T_delword] > nul
+any(letter) any(letter) + [T_delword] > nul
+any(letter) any(mark) ' ' + [T_delword] > nul
+any(letter) any(mark) + [T_delword] > nul
+any(letter) ' ' + [T_delword] > nul
+any(letter) + [T_delword] > nul
+any(mark) ' ' + [T_delword] > nul
+any(mark) + [T_delword] > nul
+' ' + [T_delword] > nul
++ [T_delword] > nul
+
+c layer keys only switch layers (nextlayer in the touch layout)
++ [T_abc] > nul
++ [T_back] > nul
++ [T_l2] > nul
++ [T_l3] > nul
++ [T_back2] > nul
++ [T_back3] > nul
++ [T_keep2] > nul
++ [T_keep3] > nul
++ [T_empty] > nul
