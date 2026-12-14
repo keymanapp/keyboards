@@ -25,8 +25,6 @@
 <h2>Desktop Keyboard Layout</h2>
 <div id='osk' data-states='default shift rightalt rightalt-shift'></div>
 
-<h2>Phone Keyboard Layout</h2>
+<h2>Phone and Tablet Keyboard Layout</h2>
 <div id='osk-phone' data-states='default shift numeric symbol'></div>
 
-<h2>Tablet Keyboard Layout</h2>
-<div id='osk-tablet' data-states='default shift numeric symbol'></div>
