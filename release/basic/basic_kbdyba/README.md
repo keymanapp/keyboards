@@ -1,7 +1,7 @@
 Yoruba Basic keyboard
 ==============
 
-(c) 2018-2022 SIL International
+(c) SIL Global
 
 Description
 -----------

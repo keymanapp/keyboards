@@ -1,9 +1,7 @@
 ﻿Bangla Joy Keyboard
 ===============================
 
-Copyright (C) 2007-2020 Arun Sarkar
-
-Version 1.1.1
+Copyright (C) Arun Sarkar
 
 __DESCRIPTION__
 This keyboard is designed for use with the Bengali language of Bangladesh, 

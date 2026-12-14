@@ -1,0 +1,149 @@
+c Complete Standard Sundanese — berdasarkan keyboard "Sunda Baku" karya Ilham Nurwansah (MIT)
+c dengan tambahan semua aksara Sunda yang belum ada:
+c   Shift:  K ᮮ (kha)  S ᮯ (sya)  M ᮬ (ma tumpuk)  W ᮭ (wa tumpuk)
+c   RAlt:   R ᮻ (reu)  L ᮼ (leu)  B ᮽ (bha)  K ᮾ (k akhir)  M ᮿ (m akhir)  A ᮺ (avagraha)
+c           1–8 → ᳀ ᳁ ᳂ ᳃ ᳄ ᳅ ᳆ ᳇ (bindu)
+c Semua tombol Sunda Baku asli tetap sama.
+store(&VERSION) '10.0'
+store(&NAME) 'Complete Standard Sundanese'
+store(&COPYRIGHT) '© Mahesa Muhammad Elba'
+store(&KEYBOARDVERSION) '1.0'
+store(&BITMAP) 'sundanese_complete.ico'
+store(&MESSAGE) 'Complete Sundanese script keyboard based on Sunda Baku'
+store(&VISUALKEYBOARD) 'sundanese_complete.kvks'
+store(&LAYOUTFILE) 'sundanese_complete.keyman-touch-layout'
+store(&TARGETS) 'any'
+begin Unicode > use(main)
+
+group(main) using keys
++ [K_BKSLASH] > '᮫'
++ [SHIFT K_BKSLASH] > '|'
++ [SHIFT K_QUOTE] > '"'
++ [SHIFT K_SLASH] > '?'
++ [SHIFT K_PERIOD] > '>'
++ [SHIFT K_COMMA] > '<'
++ [K_SLASH] > '/'
++ [K_PERIOD] > '.'
++ [K_COMMA] > ','
++ [K_QUOTE] > U+0027
++ [K_EQUAL] > '='
++ [K_HYPHEN] > '-'
++ [SHIFT K_EQUAL] > '+'
++ [SHIFT K_HYPHEN] > '_'
++ [SHIFT K_0] > ')'
++ [SHIFT K_9] > '('
++ [SHIFT K_8] > '*'
++ [SHIFT K_7] > '&'
++ [SHIFT K_6] > '^'
++ [SHIFT K_5] > '%'
++ [SHIFT K_4] > '$'
++ [SHIFT K_3] > '#'
++ [SHIFT K_2] > '@'
++ [SHIFT K_1] > '!'
++ [SHIFT K_BKQUOTE] > '~'
++ [K_RBRKT] > 'ᮩ'
++ [SHIFT K_A] > 'ᮃ'
++ [SHIFT K_H] > 'ᮂ'
++ [SHIFT K_J] > 'ᮑ'
++ [SHIFT K_RBRKT] > 'ᮉ'
++ [SHIFT K_LBRKT] > 'ᮆ'
++ [SHIFT K_O] > 'ᮇ'
++ [SHIFT K_I] > 'ᮄ'
++ [SHIFT K_U] > 'ᮅ'
++ [SHIFT K_G] > 'ᮍ'
++ [SHIFT K_N] > 'ᮀ'
++ [SHIFT K_COLON] > ':'
++ [SHIFT K_L] > 'ᮣ'
++ [SHIFT K_Y] > 'ᮡ'
++ [SHIFT K_R] > 'ᮢ'
++ [SHIFT K_E] > 'ᮈ'
++ [SHIFT K_Q] > 'ᮁ'
++ [K_M] > 'ᮙ'
++ [K_N] > 'ᮔ'
++ [K_B] > 'ᮘ'
++ [K_V] > 'ᮗ'
++ [K_C] > 'ᮎ'
++ [K_X] > 'ᮟ'
++ [K_Z] > 'ᮐ'
++ [K_COLON] > '᮪'
++ [K_L] > 'ᮜ'
++ [K_K] > 'ᮊ'
++ [K_J] > 'ᮏ'
++ [K_H] > 'ᮠ'
++ [K_G] > 'ᮌ'
++ [K_F] > 'ᮖ'
++ [K_D] > 'ᮓ'
++ [K_S] > 'ᮞ'
++ [K_A] > 'ᮃ'
++ [K_LBRKT] > 'ᮦ'
++ [K_P] > 'ᮕ'
++ [K_O] > 'ᮧ'
++ [K_I] > 'ᮤ'
++ [K_U] > 'ᮥ'
++ [K_Y] > 'ᮚ'
++ [K_T] > 'ᮒ'
++ [K_R] > 'ᮛ'
++ [K_E] > 'ᮨ'
++ [K_W] > 'ᮝ'
++ [K_Q] > 'ᮋ'
++ [K_0] > '᮰'
++ [K_9] > '᮹'
++ [K_8] > '᮸'
++ [K_7] > '᮷'
++ [K_6] > '᮶'
++ [K_5] > '᮵'
++ [K_4] > '᮴'
++ [K_3] > '᮳'
++ [K_2] > '᮲'
++ [K_1] > '᮱'
++ [T_new_473] > '{'
++ [T_new_561] > '}'
++ [t_new_778] > '['
++ [t_new_866] > ']'
++ [T_new_996] > ';'
++ [T_new_1420] > 'Rp' 
++ [T_new_1468] > '$' 
++ [T_new_1517] > '~'
++ [T_new_1567] > '€' 
++ [T_new_215] > '᮫'
++ [T_new_317] > '\'
++ [T_new_417] > '—'
+
+c ---- tambahan Complete Standard Sundanese
++ [SHIFT K_K] > U+1BAE
++ [SHIFT K_S] > U+1BAF
++ [SHIFT K_M] > U+1BAC
++ [SHIFT K_W] > U+1BAD
++ [RALT K_R] > U+1BBB
++ [RALT K_L] > U+1BBC
++ [RALT K_B] > U+1BBD
++ [RALT K_K] > U+1BBE
++ [RALT K_M] > U+1BBF
++ [RALT K_A] > U+1BBA
++ [RALT K_1] > U+1CC0
++ [RALT K_2] > U+1CC1
++ [RALT K_3] > U+1CC2
++ [RALT K_4] > U+1CC3
++ [RALT K_5] > U+1CC4
++ [RALT K_6] > U+1CC5
++ [RALT K_7] > U+1CC6
++ [RALT K_8] > U+1CC7
+c tombol tekan-lama di layar sentuh
++ [T_KHA] > U+1BAE
++ [T_SYA] > U+1BAF
++ [T_MA_TUMPUK] > U+1BAC
++ [T_WA_TUMPUK] > U+1BAD
++ [T_REU] > U+1BBB
++ [T_LEU] > U+1BBC
++ [T_BHA] > U+1BBD
++ [T_K_AKHIR] > U+1BBE
++ [T_M_AKHIR] > U+1BBF
++ [T_AVAGRAHA] > U+1BBA
++ [T_BINDU_1] > U+1CC0
++ [T_BINDU_2] > U+1CC1
++ [T_BINDU_3] > U+1CC2
++ [T_BINDU_4] > U+1CC3
++ [T_BINDU_5] > U+1CC4
++ [T_BINDU_6] > U+1CC5
++ [T_BINDU_7] > U+1CC6
++ [T_BINDU_8] > U+1CC7

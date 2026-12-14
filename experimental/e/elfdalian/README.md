@@ -1,9 +1,7 @@
 Elfdalian keyboard
 ==============
 
-©2023
-
-Version 1.05
+© Craig Cornelius
 
 Description
 -----------

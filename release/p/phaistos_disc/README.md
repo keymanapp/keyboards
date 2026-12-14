@@ -1,7 +1,7 @@
 Phaistos Disc keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

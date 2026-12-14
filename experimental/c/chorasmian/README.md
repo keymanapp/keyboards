@@ -1,8 +1,6 @@
 Chorasmian keyboard
 ==============
 
-Version 1.0
-
 Description
 -----------
 The Chorasmian keyboard is designed for typing the East Iranian Chorasmian (Khwarezmian) language in its native script. 

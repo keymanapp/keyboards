@@ -1,9 +1,7 @@
 Coptic (Qwerty) keyboard
 ========================
 
-© 2010-2019 Michael Everson
-
-Version 2.2
+© Michael Everson
 
 Description
 -----------

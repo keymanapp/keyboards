@@ -1,7 +1,7 @@
 Lycian keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

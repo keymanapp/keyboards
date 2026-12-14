@@ -1,6 +1,14 @@
 Shanghai Telex Change History
 ====================
 
+1.3 (2026-11-02)
+----------------
+* updated by cathaylab
+* added ç [ɕi] and ķ [tɕi] ķh [tɕʰi] to replace "hi" "ki" and "khi"
+* changed the spelling rule of pure-Wu words and funtional words.
+* changed the ö letter to [ø] vowel
+* added "ʼ" for glottal stop ending, to replace "h" on the end.
+
 1.2 (2026-07-30)
 ----------------
 * updated by cathaylab

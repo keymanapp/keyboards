@@ -1,7 +1,7 @@
 Tai Dam Lao (SIL) Keyboard
 =====================
 
-Copyright (c) SIL International
+Copyright (c) SIL Global
 
 
 __DESCRIPTION__

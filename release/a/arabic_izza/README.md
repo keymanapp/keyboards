@@ -1,7 +1,7 @@
 Arabic Izza keyboard
 ====================
 
-Copyright (C) 2017-2025 Prof. Abdelmalek Bouhadjera
+Copyright (C) Prof. Abdelmalek Bouhadjera
 
 Arabic Izza: The pleasure of typing Arabic.
 استرجاع لهيبة العربية في عصر المعلوماتية

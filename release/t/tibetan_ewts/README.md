@@ -1,7 +1,7 @@
 Tibetan EWTS Keyboard
 =====================
 
-Copyright (c) 2003-2019 SIL International
+Copyright (c) SIL Global
 
 __DESCRIPTION__
 Tibetan EWTS is based on the Extended Wylie Transliteration Scheme (EWTS), an approach to typing Tibetan which avoids most 

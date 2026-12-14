@@ -1,9 +1,7 @@
 Javanese Basic keyboard
 ==============
 
-© 2019 SIL International
-
-Version 1.0
+© SIL Global
 
 Description
 -----------

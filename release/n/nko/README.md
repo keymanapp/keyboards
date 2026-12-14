@@ -1,7 +1,7 @@
 N'Ko Phonetic keyboard
 ==============
 
-(c) Michael Everson and SIL International
+(c) Michael Everson and SIL Global
 
 Description
 -----------

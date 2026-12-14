@@ -1,7 +1,7 @@
 Tai Dam Latin (SIL) Keyboard
 =====================
 
-Copyright (C) SIL International
+Copyright (C) SIL Global
 
 Description
 -----------

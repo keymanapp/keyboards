@@ -4,7 +4,7 @@ Cipher Music (SIL) keyboard
 Original author: Jonathan Coombs
 Keyboard updates by: Lorna Evans
 
-© SIL International
+© SIL Global
 
 Description
 -----------

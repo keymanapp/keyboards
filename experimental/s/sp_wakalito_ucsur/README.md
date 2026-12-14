@@ -1,8 +1,6 @@
 Sitelen Pona (Wakalito, UCSUR) keyboard
 ==============
 
-Version 1.0
-
 Description
 -----------
 This is a keyboard for typing sitelen pona, a logographic writing system

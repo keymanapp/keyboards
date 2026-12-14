@@ -1,9 +1,7 @@
 Amharic GFF keyboard
 ====================
 
-Copyright (C) 1997-2025 GFF Frontier Foundation, Tavultesoft
-
-Version 1.6
+Copyright (C) GFF Frontier Foundation, Tavultesoft
 
 A phonetic keyboard for Amharic.
 

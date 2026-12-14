@@ -1,8 +1,6 @@
 teochew keyboard
 ==============
 
-Version 1.1
-
 Description
 -----------
 teochew keyboard for Teochewnese Tiê-chiu Pe̍h-ūe-jī

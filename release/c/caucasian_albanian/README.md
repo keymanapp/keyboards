@@ -1,7 +1,7 @@
 Caucasian Albanian keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

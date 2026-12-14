@@ -1,6 +1,11 @@
 Korean KORDA Jamo (SIL) Change History
 ====================
 
+4.0.0 (2026-12-03)
+----------------
+* Remove IMX and combine jamo directly in code
+* Add support for Web, Linux, Mac
+
 3.0.1 (2025-05-12)
 ----------------
 * Update to correct target as Windows-only

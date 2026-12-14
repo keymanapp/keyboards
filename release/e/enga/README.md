@@ -1,9 +1,7 @@
 Enga keyboard
 =============
 
-© Copyright 2019 Stanley Stanis Kaka, Marc Durdin
-
-Version 1.0
+Copyright © Stanley Stanis Kaka, Marc Durdin
 
 Description
 -----------

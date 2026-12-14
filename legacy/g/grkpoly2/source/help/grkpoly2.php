@@ -15,8 +15,8 @@
   Notes:            
   History:          7 Dec 2009 - pbaehr - Wrote KMW help
 */
-  $pagename = 'Greek Polytonic Unicode Keyboard Help';
-  $pagetitle = 'Greek Polytonic Unicode Keyboard Help';
+  $pagename = 'Greek Polytonic Unicode (deprecated) Keyboard Help';
+  $pagetitle = 'Greek Polytonic Unicode (deprecated) Keyboard Help';
   $style = <<<END
 .lang2 {font-family:"Palatino Linotype", Tahoma; font-weight: bold; font-size: 1.2em; color: #0000ff}
 h4 {font-size:11pt;}

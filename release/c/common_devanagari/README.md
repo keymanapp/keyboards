@@ -1,9 +1,7 @@
 
 # WIn Publishing Trust Common Devanagiri Keyboard
 
-Copyright (c) 2021 Win Publishing Trust.
-
-Version 1.2
+©  Win Publishing Trust
 
 __DESCRIPTION__
 

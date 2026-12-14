@@ -1,9 +1,7 @@
 Bengali-Assamese Phonetic (SIL) Keyboard
 ==============
 
-Copyright (C) 2006-2021 SIL International
-
-Version 1.3
+Copyright (C) SIL Global
 
 Description
 -----------

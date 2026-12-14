@@ -1,14 +1,12 @@
-Yupik Cyrillic Keyboard, Russian Layout (SIL International)
+Yupik Cyrillic Keyboard, Russian Layout (SIL Global)
 ==============
 
-© 2019-2022 SIL International
-
-Version 1.0
+© SIL Global
 
 Description
 -----------
 
-The layout of the SIL International's Yupic Cyrillic (Russian) keyboard is based on the Russian Basic keyboard, ver. 1.1. Additional characters required for the Yupik language have been added to the layout.
+The layout of the SIL Global's Yupic Cyrillic (Russian) keyboard is based on the Russian Basic keyboard, ver. 1.1. Additional characters required for the Yupik language have been added to the layout.
 
 Links
 -----

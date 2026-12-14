@@ -1,9 +1,7 @@
 Pukapuka Keyboard
 =================
 
-Copyright (C) 2018 SIL International
-
-Version 1.2
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 This keyboard has been designed for the Pukapuka (pkp) language spoken in the Cook Islands of the south Pacific.

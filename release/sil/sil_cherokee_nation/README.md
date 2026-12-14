@@ -1,9 +1,7 @@
 Cherokee Nation (SIL) Keyboard 
 =====================
 
-Copyright (C) 2012-2020 SIL International
-
-Version 1.2.1
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 
