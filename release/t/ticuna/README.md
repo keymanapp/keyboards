@@ -9,7 +9,7 @@ Keyboard for Ticuna (Tikuna, Magüta; ISO 639-3 `tca`) as written in Brazil. On 
 layout with one extra fixed row above it for the Ticuna letters: ã ẽ ĩ õ ũ ü ü̃ ü̃́ and the glottal stop,
 written with the apostrophe ( ' ). Shift gives one capital letter, double-tap Shift locks capitals
 (Ã Ẽ Ĩ Õ Ũ Ü Ü̃ Ü̃́). Long-press on vowels and c gives the Portuguese accented letters.
-The 😀 key opens a built-in emoji tab.
+The ☺︎ key opens a built-in emoji tab.
 
 Desktop (and hardware keyboards on phones and tablets): Brazilian ABNT2 layout, the standard keyboard in
 Brazil, with dead keys extended for Ticuna: ~ then a vowel: ã ẽ ĩ õ ũ; ¨ (Shift+6) then u: ü; ~ and ¨ (any order) then u: ü̃; ~, ¨ and ´ then u: ü̃́. The glottal stop ( ' ) is the key
