@@ -1,8 +1,9 @@
 ﻿store(&VERSION) '10.0'
 store(&NAME) 'Sanskrit IAST Transliteration (HK)'
 store(&TARGETS) 'windows macosx linux'
-store(&COPYRIGHT) '© 2019-2026 Saarthaka Schoen'
+store(&COPYRIGHT) '© Saarthaka Schoen'
 store(&KEYBOARDVERSION) '1.4'
+store(&VISUALKEYBOARD) 'sanskrit_iast_transliteration_hk.kvks'
 store(&mnemoniclayout) "1"
 store(&hotkey) '[CTRL ALT K_T]'   c Ctrl+Alt+t
 store(&MESSAGE) 'Keyboard for IAST Transliteration of Sanskrit Devanagari with Harvard-Kyoto input scheme. Support of common vedic svaras.'
@@ -29,11 +30,11 @@ c useful characters
 '--' + '^' > U+2013 c long hyphen
  
 c svaras/vedic accents + ḻ
-+ '#' > U+030D        c svarita for QWERTZ keyboard (DE)
-+ '"' > U+030D        c svarita for QWERTY keyboard (UK/US)
++ '#' > U+030D        c svarita
++ '"' > U+030D        c svarita (alternative)
 + '_' > U+0331        c anudAtta
-U+030D + '#' > U+030E c dIrgha svarita for QWERTZ keyboard (DE)
-U+030D + '"' > U+030E c dIrgha svarita for QWERTY keyboard (UK/US)
+U+030D + '#' > U+030E c dIrgha svarita
+U+030D + '"' > U+030E c dIrgha svarita (alternative)
 U+030E + '#' > '#'    c #
 U+030E + '"' > '"'    c "
 U+0331 + '_' > '_'    c _
