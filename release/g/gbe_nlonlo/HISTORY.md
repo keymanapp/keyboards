@@ -1,6 +1,10 @@
 Gbè ŋlɔŋlɔ Change History
 =========================
 
+2.0.1 (2026-12-15)
+------------------
+* Keyboard icon saved as a classic BMP-based .ico (the PNG-based icon caused an "Invalid argument" error in Keyman for Windows)
+
 2.0.0 (2026-12-15)
 ------------------
 * First version for the Keyman keyboards repository (earlier 1.x versions were only shared privately)
