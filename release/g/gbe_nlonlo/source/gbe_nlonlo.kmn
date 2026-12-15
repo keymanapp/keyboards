@@ -1,0 +1,225 @@
+﻿c Clavier Gbè ŋlɔŋlɔ : éwé et mina en orthographe standard, sur une base AZERTY
+c Ordinateur : dh=ɖ fh=ƒ vh=ʋ yh=ɣ nh=ŋ, o*=ɛ… (o* e* ou o6 e6)
+c Ordinateur : après une voyelle ou une nasale, 1=bas 2=haut 3=montant 4=descendant 5=nasale 0=enlever le ton
+c Retaper le même chiffre l'annule et écrit le chiffre (á + 2 = a2). Taper h une fois de plus annule le digraphe (ɖ + h = dh).
+c Téléphone : appui long sur e o d f v g n y ; touche ´ pour les tons (appui long : ` ˇ ˆ ◌̰ ∅)
+c Les contextes couvrent les formes composées (NFC) et décomposées (NFD).
+
+store(&VERSION) '17.0'
+store(&NAME) 'Gbè ŋlɔŋlɔ'
+store(&COPYRIGHT) '© Miss Mina Éwé'
+store(&KEYBOARDVERSION) '1.0.0'
+store(&TARGETS) 'any'
+store(&BITMAP) 'gbe_nlonlo.ico'
+store(&VISUALKEYBOARD) 'gbe_nlonlo.kvks'
+store(&LAYOUTFILE) 'gbe_nlonlo.keyman-touch-layout'
+store(&MNEMONICLAYOUT) '1'
+
+begin Unicode > use(main)
+
+c ===== Listes de caractères =====
+store(B) U+0061 U+0065 U+0069 U+006F U+0075 U+025B U+0254 U+0041 U+0045 U+0049 U+004F U+0055 U+0190 U+0186 U+006D U+006E U+014B U+004D U+004E U+014A
+store(V) U+0061 U+0065 U+0069 U+006F U+0075 U+025B U+0254 U+0041 U+0045 U+0049 U+004F U+0055 U+0190 U+0186
+store(TM) U+0300 U+0301 U+030C U+0302
+store(PC) U+00E0 U+00E1 U+01CE U+00E2 U+00E8 U+00E9 U+011B U+00EA U+00EC U+00ED U+01D0 U+00EE U+00F2 U+00F3 U+01D2 U+00F4 U+00F9 U+00FA U+01D4 U+00FB U+00C0 U+00C1 U+01CD U+00C2 U+00C8 U+00C9 U+011A U+00CA U+00CC U+00CD U+01CF U+00CE U+00D2 U+00D3 U+01D1 U+00D4 U+00D9 U+00DA U+01D3 U+00DB U+1E3F U+01F9 U+0144 U+0148 U+1E3E U+01F8 U+0143 U+0147
+store(PCB) U+0061 U+0061 U+0061 U+0061 U+0065 U+0065 U+0065 U+0065 U+0069 U+0069 U+0069 U+0069 U+006F U+006F U+006F U+006F U+0075 U+0075 U+0075 U+0075 U+0041 U+0041 U+0041 U+0041 U+0045 U+0045 U+0045 U+0045 U+0049 U+0049 U+0049 U+0049 U+004F U+004F U+004F U+004F U+0055 U+0055 U+0055 U+0055 U+006D U+006E U+006E U+006E U+004D U+004E U+004E U+004E
+store(PCT) U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0301 U+0300 U+0301 U+030C U+0301 U+0300 U+0301 U+030C
+store(PT) U+1E1B U+1E2D U+1E75 U+1E1A U+1E2C U+1E74
+store(PTB) U+0065 U+0069 U+0075 U+0045 U+0049 U+0055
+store(PCL) U+00E0 U+00E8 U+00EC U+00F2 U+00F9 U+00C0 U+00C8 U+00CC U+00D2 U+00D9 U+01F9 U+01F8
+store(PCBL) U+0061 U+0065 U+0069 U+006F U+0075 U+0041 U+0045 U+0049 U+004F U+0055 U+006E U+004E
+store(PCH) U+00E1 U+00E9 U+00ED U+00F3 U+00FA U+00C1 U+00C9 U+00CD U+00D3 U+00DA U+1E3F U+0144 U+1E3E U+0143
+store(PCBH) U+0061 U+0065 U+0069 U+006F U+0075 U+0041 U+0045 U+0049 U+004F U+0055 U+006D U+006E U+004D U+004E
+store(PCR) U+01CE U+011B U+01D0 U+01D2 U+01D4 U+01CD U+011A U+01CF U+01D1 U+01D3 U+0148 U+0147
+store(PCBR) U+0061 U+0065 U+0069 U+006F U+0075 U+0041 U+0045 U+0049 U+004F U+0055 U+006E U+004E
+store(PCF) U+00E2 U+00EA U+00EE U+00F4 U+00FB U+00C2 U+00CA U+00CE U+00D4 U+00DB
+store(PCBF) U+0061 U+0065 U+0069 U+006F U+0075 U+0041 U+0045 U+0049 U+004F U+0055
+store(PCV) U+00E0 U+00E1 U+01CE U+00E2 U+00E8 U+00E9 U+011B U+00EA U+00EC U+00ED U+01D0 U+00EE U+00F2 U+00F3 U+01D2 U+00F4 U+00F9 U+00FA U+01D4 U+00FB U+00C0 U+00C1 U+01CD U+00C2 U+00C8 U+00C9 U+011A U+00CA U+00CC U+00CD U+01CF U+00CE U+00D2 U+00D3 U+01D1 U+00D4 U+00D9 U+00DA U+01D3 U+00DB
+store(PCVB) U+0061 U+0061 U+0061 U+0061 U+0065 U+0065 U+0065 U+0065 U+0069 U+0069 U+0069 U+0069 U+006F U+006F U+006F U+006F U+0075 U+0075 U+0075 U+0075 U+0041 U+0041 U+0041 U+0041 U+0045 U+0045 U+0045 U+0045 U+0049 U+0049 U+0049 U+0049 U+004F U+004F U+004F U+004F U+0055 U+0055 U+0055 U+0055
+store(PCVT) U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302
+store(OE) U+006F U+0065 U+004F U+0045
+store(OET) U+0254 U+025B U+0186 U+0190
+store(PCOE) U+00E8 U+00E9 U+011B U+00EA U+00F2 U+00F3 U+01D2 U+00F4 U+00C8 U+00C9 U+011A U+00CA U+00D2 U+00D3 U+01D1 U+00D4
+store(PCOEN) U+025B U+025B U+025B U+025B U+0254 U+0254 U+0254 U+0254 U+0190 U+0190 U+0190 U+0190 U+0186 U+0186 U+0186 U+0186
+store(PCOET) U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302
+store(PTOE) U+1E1B U+1E1A
+store(PTOEN) U+025B U+0190
+store(STAR) '*6'
+store(TRV) U+0061 U+0065 U+0069 U+006F U+0075 U+0079 U+0041 U+0045 U+0049 U+004F U+0055 U+0059
+store(TRO) U+00E4 U+00EB U+00EF U+00F6 U+00FC U+00FF U+00C4 U+00CB U+00CF U+00D6 U+00DC U+0178
+
+group(main) using keys
+
+c ===== Consonnes (digraphes en h) =====
+platform('hardware') 'd' + 'h' > U+0256
+platform('hardware') 'D' + 'h' > U+0189
+platform('hardware') 'D' + 'H' > U+0189
+platform('hardware') U+0256 + 'h' > 'dh'
+platform('hardware') U+0189 + 'h' > 'Dh'
+platform('hardware') U+0189 + 'H' > 'DH'
+platform('hardware') 'f' + 'h' > U+0192
+platform('hardware') 'F' + 'h' > U+0191
+platform('hardware') 'F' + 'H' > U+0191
+platform('hardware') U+0192 + 'h' > 'fh'
+platform('hardware') U+0191 + 'h' > 'Fh'
+platform('hardware') U+0191 + 'H' > 'FH'
+platform('hardware') 'v' + 'h' > U+028B
+platform('hardware') 'V' + 'h' > U+01B2
+platform('hardware') 'V' + 'H' > U+01B2
+platform('hardware') U+028B + 'h' > 'vh'
+platform('hardware') U+01B2 + 'h' > 'Vh'
+platform('hardware') U+01B2 + 'H' > 'VH'
+platform('hardware') 'y' + 'h' > U+0263
+platform('hardware') 'Y' + 'h' > U+0194
+platform('hardware') 'Y' + 'H' > U+0194
+platform('hardware') U+0263 + 'h' > 'yh'
+platform('hardware') U+0194 + 'h' > 'Yh'
+platform('hardware') U+0194 + 'H' > 'YH'
+platform('hardware') 'n' + 'h' > U+014B
+platform('hardware') 'N' + 'h' > U+014A
+platform('hardware') 'N' + 'H' > U+014A
+
+c ===== Touche morte ^ du clavier français (aussi pour ɛ̂ ɔ̂) =====
+platform('hardware') + '^' > dk(circ)
+platform('hardware') dk(circ) + '^' > '^'
+platform('hardware') dk(circ) + ' ' > '^'
+platform('hardware') dk(circ) + 'a' > U+00E2
+platform('hardware') dk(circ) + 'e' > U+00EA
+platform('hardware') dk(circ) + 'i' > U+00EE
+platform('hardware') dk(circ) + 'o' > U+00F4
+platform('hardware') dk(circ) + 'u' > U+00FB
+platform('hardware') dk(circ) + 'A' > U+00C2
+platform('hardware') dk(circ) + 'E' > U+00CA
+platform('hardware') dk(circ) + 'I' > U+00CE
+platform('hardware') dk(circ) + 'O' > U+00D4
+platform('hardware') dk(circ) + 'U' > U+00DB
+c ===== Touche morte ¨ (Maj + ^ sur AZERTY ; le compilateur ne la voit pas sur un clavier américain) =====
+platform('hardware') + '¨' > dk(trema)
+platform('hardware') dk(trema) + ' ' > '¨'
+platform('hardware') dk(trema) + any(TRV) > index(TRO,3)
+
+c ===== Tons : 1 bas, 2 haut, 3 montant, 4 descendant (ordinateur) ; touche ´ (téléphone) =====
+platform('hardware') any(B) U+0330 U+0300 + '1' > index(B,2) U+0330 '1'
+platform('hardware') any(B) U+0330 any(TM) + '1' > index(B,2) U+0330 U+0300
+platform('hardware') any(B) U+0330 + '1' > context U+0300
+platform('hardware') any(PT) U+0300 + '1' > index(PT,2) '1'
+platform('hardware') any(PT) any(TM) + '1' > index(PT,2) U+0300
+platform('hardware') any(PT) + '1' > context U+0300
+platform('hardware') any(B) U+0300 + '1' > index(B,2) '1'
+platform('hardware') any(B) any(TM) + '1' > index(B,2) U+0300
+platform('hardware') any(PCL) + '1' > index(PCBL,2) '1'
+platform('hardware') any(PC) + '1' > index(PCB,2) U+0300
+platform('hardware') any(B) + '1' > context U+0300
+platform('touch') any(B) U+0330 U+0300 + [T_BAS] > index(B,2) U+0330
+platform('touch') any(B) U+0330 any(TM) + [T_BAS] > index(B,2) U+0330 U+0300
+platform('touch') any(B) U+0330 + [T_BAS] > context U+0300
+platform('touch') any(PT) U+0300 + [T_BAS] > index(PT,2)
+platform('touch') any(PT) any(TM) + [T_BAS] > index(PT,2) U+0300
+platform('touch') any(PT) + [T_BAS] > context U+0300
+platform('touch') any(B) U+0300 + [T_BAS] > index(B,2)
+platform('touch') any(B) any(TM) + [T_BAS] > index(B,2) U+0300
+platform('touch') any(PCL) + [T_BAS] > index(PCBL,2)
+platform('touch') any(PC) + [T_BAS] > index(PCB,2) U+0300
+platform('touch') any(B) + [T_BAS] > context U+0300
+platform('hardware') any(B) U+0330 U+0301 + '2' > index(B,2) U+0330 '2'
+platform('hardware') any(B) U+0330 any(TM) + '2' > index(B,2) U+0330 U+0301
+platform('hardware') any(B) U+0330 + '2' > context U+0301
+platform('hardware') any(PT) U+0301 + '2' > index(PT,2) '2'
+platform('hardware') any(PT) any(TM) + '2' > index(PT,2) U+0301
+platform('hardware') any(PT) + '2' > context U+0301
+platform('hardware') any(B) U+0301 + '2' > index(B,2) '2'
+platform('hardware') any(B) any(TM) + '2' > index(B,2) U+0301
+platform('hardware') any(PCH) + '2' > index(PCBH,2) '2'
+platform('hardware') any(PC) + '2' > index(PCB,2) U+0301
+platform('hardware') any(B) + '2' > context U+0301
+platform('touch') any(B) U+0330 U+0301 + [T_HAUT] > index(B,2) U+0330
+platform('touch') any(B) U+0330 any(TM) + [T_HAUT] > index(B,2) U+0330 U+0301
+platform('touch') any(B) U+0330 + [T_HAUT] > context U+0301
+platform('touch') any(PT) U+0301 + [T_HAUT] > index(PT,2)
+platform('touch') any(PT) any(TM) + [T_HAUT] > index(PT,2) U+0301
+platform('touch') any(PT) + [T_HAUT] > context U+0301
+platform('touch') any(B) U+0301 + [T_HAUT] > index(B,2)
+platform('touch') any(B) any(TM) + [T_HAUT] > index(B,2) U+0301
+platform('touch') any(PCH) + [T_HAUT] > index(PCBH,2)
+platform('touch') any(PC) + [T_HAUT] > index(PCB,2) U+0301
+platform('touch') any(B) + [T_HAUT] > context U+0301
+platform('hardware') any(B) U+0330 U+030C + '3' > index(B,2) U+0330 '3'
+platform('hardware') any(B) U+0330 any(TM) + '3' > index(B,2) U+0330 U+030C
+platform('hardware') any(B) U+0330 + '3' > context U+030C
+platform('hardware') any(PT) U+030C + '3' > index(PT,2) '3'
+platform('hardware') any(PT) any(TM) + '3' > index(PT,2) U+030C
+platform('hardware') any(PT) + '3' > context U+030C
+platform('hardware') any(B) U+030C + '3' > index(B,2) '3'
+platform('hardware') any(B) any(TM) + '3' > index(B,2) U+030C
+platform('hardware') any(PCR) + '3' > index(PCBR,2) '3'
+platform('hardware') any(PC) + '3' > index(PCB,2) U+030C
+platform('hardware') any(B) + '3' > context U+030C
+platform('touch') any(B) U+0330 U+030C + [T_MONTANT] > index(B,2) U+0330
+platform('touch') any(B) U+0330 any(TM) + [T_MONTANT] > index(B,2) U+0330 U+030C
+platform('touch') any(B) U+0330 + [T_MONTANT] > context U+030C
+platform('touch') any(PT) U+030C + [T_MONTANT] > index(PT,2)
+platform('touch') any(PT) any(TM) + [T_MONTANT] > index(PT,2) U+030C
+platform('touch') any(PT) + [T_MONTANT] > context U+030C
+platform('touch') any(B) U+030C + [T_MONTANT] > index(B,2)
+platform('touch') any(B) any(TM) + [T_MONTANT] > index(B,2) U+030C
+platform('touch') any(PCR) + [T_MONTANT] > index(PCBR,2)
+platform('touch') any(PC) + [T_MONTANT] > index(PCB,2) U+030C
+platform('touch') any(B) + [T_MONTANT] > context U+030C
+platform('hardware') any(B) U+0330 U+0302 + '4' > index(B,2) U+0330 '4'
+platform('hardware') any(B) U+0330 any(TM) + '4' > index(B,2) U+0330 U+0302
+platform('hardware') any(B) U+0330 + '4' > context U+0302
+platform('hardware') any(PT) U+0302 + '4' > index(PT,2) '4'
+platform('hardware') any(PT) any(TM) + '4' > index(PT,2) U+0302
+platform('hardware') any(PT) + '4' > context U+0302
+platform('hardware') any(B) U+0302 + '4' > index(B,2) '4'
+platform('hardware') any(B) any(TM) + '4' > index(B,2) U+0302
+platform('hardware') any(PCF) + '4' > index(PCBF,2) '4'
+platform('hardware') any(PC) + '4' > index(PCB,2) U+0302
+platform('hardware') any(B) + '4' > context U+0302
+platform('touch') any(B) U+0330 U+0302 + [T_DESCENDANT] > index(B,2) U+0330
+platform('touch') any(B) U+0330 any(TM) + [T_DESCENDANT] > index(B,2) U+0330 U+0302
+platform('touch') any(B) U+0330 + [T_DESCENDANT] > context U+0302
+platform('touch') any(PT) U+0302 + [T_DESCENDANT] > index(PT,2)
+platform('touch') any(PT) any(TM) + [T_DESCENDANT] > index(PT,2) U+0302
+platform('touch') any(PT) + [T_DESCENDANT] > context U+0302
+platform('touch') any(B) U+0302 + [T_DESCENDANT] > index(B,2)
+platform('touch') any(B) any(TM) + [T_DESCENDANT] > index(B,2) U+0302
+platform('touch') any(PCF) + [T_DESCENDANT] > index(PCBF,2)
+platform('touch') any(PC) + [T_DESCENDANT] > index(PCB,2) U+0302
+platform('touch') any(B) + [T_DESCENDANT] > context U+0302
+c ===== Nasale (tilde dessous) : 5 (ordinateur), touche ◌̰ (téléphone) =====
+platform('hardware') any(V) U+0330 any(TM) + '5' > index(V,2) index(TM,4) '5'
+platform('hardware') any(V) U+0330 + '5' > index(V,2) '5'
+platform('hardware') any(PT) any(TM) + '5' > index(PTB,2) index(TM,3) '5'
+platform('hardware') any(PT) + '5' > index(PTB,2) '5'
+platform('hardware') any(V) any(TM) + '5' > index(V,2) U+0330 index(TM,3)
+platform('hardware') any(PCV) + '5' > index(PCVB,2) U+0330 index(PCVT,2)
+platform('hardware') any(V) + '5' > context U+0330
+platform('touch') any(V) U+0330 any(TM) + [T_NASALE] > index(V,2) index(TM,4)
+platform('touch') any(V) U+0330 + [T_NASALE] > index(V,2)
+platform('touch') any(PT) any(TM) + [T_NASALE] > index(PTB,2) index(TM,3)
+platform('touch') any(PT) + [T_NASALE] > index(PTB,2)
+platform('touch') any(V) any(TM) + [T_NASALE] > index(V,2) U+0330 index(TM,3)
+platform('touch') any(PCV) + [T_NASALE] > index(PCVB,2) U+0330 index(PCVT,2)
+platform('touch') any(V) + [T_NASALE] > context U+0330
+c ===== Enlever le ton : 0 (ordinateur), touche ∅ (téléphone) =====
+platform('hardware') any(B) U+0330 any(TM) + '0' > index(B,2) U+0330
+platform('hardware') any(PT) any(TM) + '0' > index(PT,2)
+platform('hardware') any(B) any(TM) + '0' > index(B,2)
+platform('hardware') any(PC) + '0' > index(PCB,2)
+platform('touch') any(B) U+0330 any(TM) + [T_SANS] > index(B,2) U+0330
+platform('touch') any(PT) any(TM) + [T_SANS] > index(PT,2)
+platform('touch') any(B) any(TM) + [T_SANS] > index(B,2)
+platform('touch') any(PC) + [T_SANS] > index(PCB,2)
+c ===== Voyelles ouvertes : o* e* (ou o6 e6) = ɔ ɛ, en gardant tons et nasale ; une 2e fois annule =====
+platform('hardware') any(OE) U+0330 any(TM) + any(STAR) > index(OET,2) U+0330 index(TM,4)
+platform('hardware') any(OE) U+0330 + any(STAR) > index(OET,2) U+0330
+platform('hardware') any(OE) any(TM) + any(STAR) > index(OET,2) index(TM,3)
+platform('hardware') any(PTOE) any(TM) + any(STAR) > index(PTOEN,2) U+0330 index(TM,3)
+platform('hardware') any(PTOE) + any(STAR) > index(PTOEN,2) U+0330
+platform('hardware') any(PCOE) + any(STAR) > index(PCOEN,2) index(PCOET,2)
+platform('hardware') any(OE) + any(STAR) > index(OET,2)
+platform('hardware') any(OET) U+0330 any(TM) + any(STAR) > index(OE,2) U+0330 index(TM,4) index(STAR,5)
+platform('hardware') any(OET) U+0330 + any(STAR) > index(OE,2) U+0330 index(STAR,4)
+platform('hardware') any(OET) any(TM) + any(STAR) > index(OE,2) index(TM,3) index(STAR,4)
+platform('hardware') any(OET) + any(STAR) > index(OE,2) index(STAR,3)
