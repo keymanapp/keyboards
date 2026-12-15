@@ -5,7 +5,8 @@ Description
 -----------
 A flick keyboard for toki pona, modeled on the Japanese 12-key flick pad.
 One tap or one flick types one whole toki pona word, with the space added for you.
-The keys show sitelen pona glyphs, and the text is typed in Latin letters.
+The keys show sitelen pona glyphs. The text is typed in Latin letters, or as sitelen pona
+characters (UCSUR) with cartouches and long glyphs: flick the ABC key to switch.
 Related words share a key, and most words sit in the direction their glyph points.
 The small glyphs around each key show its flicks.
 

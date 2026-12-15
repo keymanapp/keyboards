@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The font nasin nanpa (nasin-nanpa-subset.ttf, a subset of it) is by jan Itan
-and is distributed under the MIT License; see source/LICENSE-nasin-nanpa.txt.
+The font nasin nanpa (nasin-nanpa-subset.ttf, a subset of it, and nasin-nanpa-UCSUR.ttf,
+its UCSUR version 4.0.2) is by jan Itan and is distributed under the MIT License;
+see source/LICENSE-nasin-nanpa.txt.
