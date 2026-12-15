@@ -9,8 +9,6 @@
 - Preserve Rev. Cher Vang / Nyiakeng Puachue Mhong Committee (2023) attribution.
 - Use the shared Noto font for key labels, repair the phone @ key identifier, and add full help.
 - Committee authorized MIT release on 2026-12-10; the final license is applied.
-- Add official-engine typing tests for Mac and mobile device profiles, with independent
-  mapping fixtures, touch-layer transitions, tone sequences, and Unicode editing checks.
 - Actual-device testing and Keyman review remain outstanding; this history does not assert a public release.
 
 The supplied compiled committee package was version 1.01, with an unknown historical release
