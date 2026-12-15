@@ -1,6 +1,10 @@
 Gbè ŋlɔŋlɔ Change History
 =========================
 
+2.0.2 (2026-12-15)
+------------------
+* Restore the ¨ dead key (Shift+^ on the French AZERTY base): without it, ë ï ü could not be typed
+
 2.0.1 (2026-12-15)
 ------------------
 * Keyboard icon saved as a classic BMP-based .ico (the PNG-based icon caused an "Invalid argument" error in Keyman for Windows)

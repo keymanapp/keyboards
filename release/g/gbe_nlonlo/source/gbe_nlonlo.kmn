@@ -8,7 +8,7 @@ c Les contextes couvrent les formes composées (NFC) et décomposées (NFD).
 store(&VERSION) '17.0'
 store(&NAME) 'Gbè ŋlɔŋlɔ'
 store(&COPYRIGHT) '© Miss Mina Éwé'
-store(&KEYBOARDVERSION) '2.0.1'
+store(&KEYBOARDVERSION) '2.0.2'
 store(&TARGETS) 'any'
 store(&BITMAP) 'gbe_nlonlo.ico'
 store(&VISUALKEYBOARD) 'gbe_nlonlo.kvks'
@@ -45,6 +45,8 @@ store(PCOET) U+0300 U+0301 U+030C U+0302 U+0300 U+0301 U+030C U+0302 U+0300 U+03
 store(PTOE) U+1E1B U+1E1A
 store(PTOEN) U+025B U+0190
 store(STAR) '*6'
+store(TRV) U+0061 U+0065 U+0069 U+006F U+0075 U+0079 U+0041 U+0045 U+0049 U+004F U+0055 U+0059
+store(TRO) U+00E4 U+00EB U+00EF U+00F6 U+00FC U+00FF U+00C4 U+00CB U+00CF U+00D6 U+00DC U+0178
 
 group(main) using keys
 
@@ -91,6 +93,10 @@ platform('hardware') dk(circ) + 'E' > U+00CA
 platform('hardware') dk(circ) + 'I' > U+00CE
 platform('hardware') dk(circ) + 'O' > U+00D4
 platform('hardware') dk(circ) + 'U' > U+00DB
+c ===== Touche morte ¨ (Maj + ^ sur AZERTY ; le compilateur ne la voit pas sur un clavier américain) =====
+platform('hardware') + '¨' > dk(trema)
+platform('hardware') dk(trema) + ' ' > '¨'
+platform('hardware') dk(trema) + any(TRV) > index(TRO,3)
 
 c ===== Tons : 1 bas, 2 haut, 3 montant, 4 descendant (ordinateur) ; touche ´ (téléphone) =====
 platform('hardware') any(B) U+0330 U+0300 + '1' > index(B,2) U+0330 '1'
