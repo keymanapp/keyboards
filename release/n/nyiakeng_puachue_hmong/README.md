@@ -8,7 +8,7 @@ Phones and tablets running iOS or Android share one touch layout. Type a tone
 mark after the letter it belongs to. The [welcome page](source/welcome/welcome.htm)
 shows the normal and Shift keys and explains how to type each tone.
 
-## Build and test
+## Build and install
 
 Install Node.js and run the following command from this directory.
 
@@ -19,10 +19,6 @@ npx --yes --package=@keymanapp/kmc kmc build --for-publishing .
 On macOS, drag `build/nyiakeng_puachue_hmong.kmp` into Keyman Configuration.
 
 The editable source was reconstructed from the committee's compiled package.
-The [typing tests](extras/typing-tests/README.md) check the original physical
-key assignments and touch input using KeymanWeb. See the
-[device checklist](extras/typing-tests/MANUAL_TESTS.md) for tests on a Mac,
-iPhone, iPad, or Android device.
 
 ## License
 
