@@ -1,6 +1,10 @@
 Gbè ŋlɔŋlɔ Change History
 =========================
 
+1.15 (2026-12-15)
+-----------------
+* Clearer installation guidance in readme and welcome pages (Done button, enabling the system keyboard)
+
 1.14 (2026-12-14)
 -----------------
 * First version submitted to the Keyman keyboards repository
