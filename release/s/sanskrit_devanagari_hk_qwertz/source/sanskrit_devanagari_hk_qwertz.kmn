@@ -1,6 +1,7 @@
 ﻿store(&VERSION) '14.0'
-store(&COPYRIGHT) '© 2019-2026 Saarthaka Schoen'
+store(&COPYRIGHT) '© Saarthaka Schoen'
 store(&KEYBOARDVERSION) '1.4'
+store(&VISUALKEYBOARD) 'sanskrit_devanagari_hk_qwertz.kvks'
 store(&mnemoniclayout) "1"
 store(&TARGETS) 'any'
 store(&LAYOUTFILE) 'sanskrit_devanagari_hk_qwertz.keyman-touch-layout'
@@ -32,7 +33,7 @@ store(vowelsDoUD)   'ॠॡ'      c "ँ" out c or U+310 ?
 
 store(hal) outs(consonantsLD) outs(consonantsUD) outs(mahAprAnAHD) 
 
-store(all) "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ()%$§!&ßäöüÄÖÜ1234567890.°~#_"  c all latin keyboard letters
+store(all) "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ()%$!&1234567890.~#_"  c all latin keyboard letters
 
 store(number) '1234567890'
 store(numberD) '१२३४५६७८९०'
@@ -49,10 +50,10 @@ c numbers
 any(numberD) + '=' > index(number,1)  c western numerals
 
 c Vedic svaras
-+ '#' > U+0951            c svarita for QWERTZ keyboard (DE)
-+ '"' > U+0951            c svarita for QWERTY keyboard (UK/US)
-U+0951 + '#' > U+1CDA     c dIrgha svarita for QWERTZ keyboard (DE)
-U+0951 + '"' > U+1CDA     c dIrgha svarita for QWERTY keyboard (UK/US)
++ '#' > U+0951            c svarita
++ '"' > U+0951            c svarita (alternative)
+U+0951 + '#' > U+1CDA     c dIrgha svarita
+U+0951 + '"' > U+1CDA     c dIrgha svarita (alternative)
 U+1CDA + '#' > '#'        c #
 U+1CDA + '"' > '"'        c "
 + '_' > U+0952            c anudAtta
@@ -90,9 +91,9 @@ c Punctuation
 
 + '^' > '्'          c virAmaH
 any(hal) '्' + '^' > context U+200C          c explicit virAmaH / (ZWNJ)
-any(hal) '्' + '°' > context U+200D          c (ZWNJ)
+any(hal) '्' + '&' > context U+200D          c ZWJ (half form)
 + "'" > 'ऽ'         c avagrahaH
-+ '°' > '॰'         c abrevation
++ '*' > '॰'         c abbreviation sign
 + 'V' > '√'         c root/dhAtuH
 'ँ' + '^' > U+A8F3  c candrabinduH with virAmaH
 '३' + '^' > U+A8E3  c plutiH  HH
