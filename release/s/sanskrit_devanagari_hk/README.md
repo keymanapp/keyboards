@@ -7,7 +7,7 @@ Description
 -----------
 A phonetic keyboard for writing Sanskrit (saṃskṛtam) in Devanāgarī script
 using the Harvard-Kyoto input scheme. Capital letters are used for characters
-without a Latin counterpart (e.g. `A` → आ, `T` → ट, `z` → श, `S` → ष).
+without a Latin counterpart (e.g. `A` → आ, `T` → ट, `Z` → श, `S` → ष).
 Common Vedic accents (svaras) are supported.
 
 The desktop keyboard is mnemonic, so it works with any Latin base layout
