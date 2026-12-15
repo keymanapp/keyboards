@@ -36,7 +36,7 @@ On touch keyboards, long-press a letter to get its capital (HK) form, e.g. long-
 <tr><th>Input</th><td>a</td><td>A / aa</td><td>i</td><td>I / ii</td><td>u</td><td>U / uu</td><td>R</td><td>RR</td><td>L</td><td>LL</td><td>e</td><td>ai</td><td>o</td><td>au</td></tr>
 </table>
 <p>To get a vowel sign (mātrā) on its own, type <kbd>^</kbd> before the vowel, e.g. <kbd>^</kbd><kbd>u</kbd> → ु.
-To keep two vowels separate (e.g. अअ instead of आ), press <kbd>Esc</kbd> between them
+To keep two vowels separate, press <kbd>Esc</kbd> after the first one, e.g. <kbd>a</kbd><kbd>Esc</kbd><kbd>a</kbd> → अअ instead of आ
 (on touch: the <em>ESC</em> key, long-press on ्).</p>
 
 <h2>Consonants</h2>
@@ -58,8 +58,8 @@ To keep two vowels separate (e.g. अअ instead of आ), press <kbd>Esc</kbd> b
 </table>
 <p>Consonants are typed with virāma; a following vowel replaces it: <kbd>rAma</kbd> → राम, <kbd>kSa</kbd> → क्ष.
 To avoid an aspirate, press <kbd>Esc</kbd> between the letters: <kbd>k</kbd><kbd>Esc</kbd><kbd>h</kbd> → क्ह्.
-To keep a visible virāma (no conjunct), type <kbd>^</kbd> between consonants (zero width non-joiner).
-For a half form, type <kbd>&amp;</kbd> after the virāma (zero width joiner; on touch: the <em>ZWJ</em> key).</p>
+To keep the virāma visible between two consonants and avoid a conjunct, type <kbd>^</kbd> between them (zero width non-joiner, U+200C), e.g. <kbd>j</kbd><kbd>^</kbd><kbd>J</kbd> → ज्‌ञ् instead of ज्ञ्.
+To make the first consonant drop its vertical line (half form, only if it has one), type <kbd>&amp;</kbd> between them (zero width joiner, U+200D; on touch: the <em>ZWJ</em> key), e.g. <kbd>j</kbd><kbd>&amp;</kbd><kbd>J</kbd> → ज्‍ञ्, <kbd>k</kbd><kbd>&amp;</kbd><kbd>k</kbd><kbd>a</kbd> → क्‍क instead of क्क.</p>
 
 <h2>Anusvāra, visarga and related signs</h2>
 <table class="hk">
