@@ -1,9 +1,10 @@
 c pao_khamdom - Gboard 5-row Layout + SIL Myanmar3 (ေ-first) Smart Unicode Rules
 store(&VERSION) '15.0'
 store(&NAME) "Khamdom Pa-O (Experimental)"
-store(&COPYRIGHT) 'Copyright (c) 2026'
+store(&COPYRIGHT) 'Copyright (c) Khamdom Pa-O Keyboard Project'
 store(&KEYBOARDVERSION) '1.0'
-store(&TARGETS) 'mobile tablet web'
+store(&TARGETS) 'any'
+store(&VISUALKEYBOARD) 'pao_khamdom.kvks'
 store(&LAYOUTFILE) 'pao_khamdom.keyman-touch-layout'
 
 begin Unicode > use(main)
@@ -244,10 +245,13 @@ group(main) using keys
   dk(leading_e) U+1031 + [U_108F] > U+1031 U+108F
   dk(leading_e) U+1031 + [U_AA7B] > U+1031 U+AA7B
   dk(leading_e) U+1031 + [U_22EE] > U+1031 U+22EE
+  dk(leading_e) U+1031 + [K_F]    > U+1031 U+103A
   dk(leading_e) U+1031 + [K_COLON]> U+1031 U+1038
   dk(leading_e) U+1031 + any(paoDigitKeys) > U+1031 index(paoDigitChars, 3)
   + [U_103A] > U+103A
+  + [K_F]    > U+103A
   + [U_1038] > U+1038
+  + [K_COLON]> U+1038
   + [U_1039] > U+1039
   + [U_108B] > U+108B
   + [U_108F] > U+108F
