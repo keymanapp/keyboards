@@ -1,5 +1,10 @@
 # Ghana Kiiboard version history
 
+## 1.2.0 (2026-12-16)
+
+- Changed the physical E, O, D, F, G, V, N and Z keys to type ɛ, ɔ, ɖ, ƒ, ɣ, ʋ, ŋ and ʒ directly. Right Alt selects the English letters. Shift capitalizes either set.
+- Updated the desktop on-screen keyboard, semicolon shortcuts, typing guide and catalog examples. The touch layouts are unchanged.
+
 ## 1.1.0 (2026-12-16)
 
 - Made ɔ and Ɔ available directly in Ewe mode on both touch layouts. Hold the key for o or O.
