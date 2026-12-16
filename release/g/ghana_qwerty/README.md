@@ -1,6 +1,6 @@
-# Ghana Kiiboard
+# Ghana QWERTY
 
-Ghana Kiiboard is a Unicode keyboard for Akan, Ga, Dangme, Ewe, Dagbani and English (Ghana). It adapts the tap and hold layout of Ghana Kiiboard for iOS.
+Ghana QWERTY is a Unicode keyboard for Akan, Ga, Dangme, Ewe, Dagbani and English (Ghana). It adapts the tap and hold layout of Ghana Kiiboard for iOS.
 
 ## Physical keyboard
 

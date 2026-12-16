@@ -1,4 +1,4 @@
-# Ghana Kiiboard version history
+# Ghana QWERTY version history
 
 ## 1.2.0 (2026-12-16)
 
@@ -14,6 +14,6 @@
 
 ## 1.0.0 (2026-12-16)
 
-- Ported the Ghana Kiiboard letter pairs and language modes to Keyman.
+- Ported the letter pairs and language modes from the Ghana Kiiboard iOS app to Keyman.
 - Added physical US QWERTY shortcuts using semicolon or Right Alt.
 - Added QWERTY and AZERTY touch layouts, alternate letters, Shift, symbols and the Ghana cedi sign.
