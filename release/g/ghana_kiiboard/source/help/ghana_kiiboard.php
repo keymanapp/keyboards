@@ -1,8 +1,9 @@
 <?php
   $pagename = 'Ghana Kiiboard Help';
-  $pagetitle = 'Ghana Kiiboard Help';
+  $pagetitle = $pagename;
   require_once('header.php');
 ?>
+<p>Use Ghana Kiiboard for Akan, Ga, Dangme, Ewe, Dagbani and English (Ghana).</p>
 <p>Type <kbd>;Ete s;en</kbd> on a physical keyboard to write <strong>Ɛte sɛn</strong>.</p>
 <h2>Phone and tablet</h2>
 <p>Start in English (GH). Hold <b>e</b> for <b>ɛ</b>. Tap the mode key beside <b>123</b>, choose QWERTY or AZERTY, then choose a mode. Tap Shift for a capital.</p>
@@ -38,3 +39,9 @@
 </tbody></table>
 <p>For a literal semicolon before a shortcut letter, type it twice. For example, <kbd>;;e</kbd> produces <b>;e</b>.</p>
 <p>Try <kbd>Dagba;n</kbd> for <b>Dagbaŋ</b>, <kbd>E;vegbe</kbd> for <b>Eʋegbe</b> and <kbd>;nm;ei</kbd> for <b>ŋmɛi</b>.</p>
+<h2>Desktop layouts</h2>
+<p>Use the first two diagrams for US QWERTY. The next two show Right Alt and Right Alt with Shift.</p>
+<div id="osk" data-states="default shift rightalt rightalt-shift"></div>
+<h2>Phone and tablet layouts</h2>
+<p>The first two diagrams show English (GH) and the mode menu. Compare <b>All</b> in QWERTY and AZERTY to find the eight Ghanaian letters. The last diagram shows the numbers and symbols available through <b>123</b>.</p>
+<div id="osk-phone" data-states="default q_menu q_all a_all q_eng_num"></div>

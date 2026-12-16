@@ -29,9 +29,8 @@ The shortcuts also work after m, n and ŋ. All three marks are Unicode combining
 - macOS
 - Linux
 - Web
-- iPhone and iPad
+- Mobile Web
+- iOS (iPhone and iPad)
 - Android
 
-Keyman 16 or later. Build the project with Keyman Developer 18 or later.
-
-Copyright © 2026 Joseph Dwumfour. Distributed under the [MIT license](LICENSE.md).
+© Joseph Dwumfour. The [MIT license](LICENSE.md) applies to this Keyman port.

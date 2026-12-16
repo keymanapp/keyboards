@@ -6,14 +6,15 @@
   </System>
   <Options>
     <ReadMeFile>readme.htm</ReadMeFile>
+    <WelcomeFile>welcome\welcome.htm</WelcomeFile>
     <FollowKeyboardVersion/>
     <LicenseFile>..\LICENSE.md</LicenseFile>
   </Options>
   <Info>
     <Name>Ghana Kiiboard</Name>
     <Author>Joseph Dwumfour</Author>
-    <Copyright>© 2026 Joseph Dwumfour</Copyright>
-    <Description>Type Ghanaian letters, tone marks and nasal vowels. On a physical keyboard, use a semicolon or Right Alt for the special letters. On touchscreens, choose QWERTY or AZERTY and switch among English (GH), Akan, Ga-Dangme, Ewe, Dagbani and All.</Description>
+    <Copyright>© Joseph Dwumfour</Copyright>
+    <Description>Type in Akan, Ga, Dangme, Ewe, Dagbani and English (Ghana) with one keyboard. Use a semicolon or Right Alt for Ghanaian letters on US QWERTY keyboards. On touchscreens, choose QWERTY or AZERTY and switch language modes. Both layouts support tone marks, nasal vowels and the cedi sign (₵).</Description>
   </Info>
   <Files>
     <File><Name>..\build\ghana_kiiboard.kmx</Name><Description>Ghana Kiiboard</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
@@ -28,15 +29,22 @@
     <Keyboard>
       <Name>Ghana Kiiboard</Name>
       <ID>ghana_kiiboard</ID>
-      <Version>1.1.0</Version>
       <Languages>
         <Language ID="ak">Akan</Language>
         <Language ID="gaa">Ga</Language>
-        <Language ID="ada">Adangme</Language>
+        <Language ID="ada">Dangme</Language>
         <Language ID="ee">Ewe</Language>
         <Language ID="dag">Dagbani</Language>
         <Language ID="en-GH">English (Ghana)</Language>
       </Languages>
+      <Examples>
+        <Example ID="ak" Keys="; shift+e t e space s ; e n" Text="Ɛte sɛn" Note="Akan greeting"/>
+        <Example ID="gaa" Keys="; e space ; o space ; n" Text="ɛ ɔ ŋ" Note="Ga letters"/>
+        <Example ID="ada" Keys="; shift+e space ; shift+o" Text="Ɛ Ɔ" Note="Capital vowels in Dangme"/>
+        <Example ID="ee" Keys="shift+e ; v e g b e" Text="Eʋegbe" Note="Ewe language name"/>
+        <Example ID="dag" Keys="shift+d a g b a ; n" Text="Dagbaŋ" Note="Type ŋ with a semicolon followed by n"/>
+        <Example ID="en-GH" Keys="shift+g shift+h ; c 5 0" Text="GH₵50" Note="Fifty Ghana cedis"/>
+      </Examples>
     </Keyboard>
   </Keyboards>
 </Package>
