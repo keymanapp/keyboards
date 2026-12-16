@@ -1,0 +1,37 @@
+c Ghana QWERTY • Joseph Dwumfour
+c Primary physical keys follow US QWERTY. Touch keys use Unicode IDs.
+store(&VERSION) '16.0'
+store(&NAME) 'Ghana QWERTY'
+store(&KEYBOARDVERSION) '1.2.0'
+store(&COPYRIGHT) '© Joseph Dwumfour'
+store(&TARGETS) 'any'
+store(&BITMAP) 'ghana_qwerty.ico'
+store(&VISUALKEYBOARD) 'ghana_qwerty.kvks'
+store(&LAYOUTFILE) 'ghana_qwerty.keyman-touch-layout'
+store(&CASEDKEYS) 'a' .. 'z'
+
+begin Unicode > use(main)
+
+c The eight physical positions produce Ghanaian letters by default.
+c Right Alt or a semicolon prefix selects English. C stays c, with ₵ on Right Alt.
+store(primary) 'eodfgvnzEODFGVNZ'
+store(ghana) 'ɛɔɖƒɣʋŋʒƐƆƉƑƔƲŊƷ'
+store(base) 'eodfgvnzcEODFGVNZC'
+store(alternate) 'eodfgvnz₵EODFGVNZ₵'
+store(altkeys) [RALT K_E] [RALT K_O] [RALT K_D] [RALT K_F] [RALT K_G] [RALT K_V] [RALT K_N] [RALT K_Z] [RALT K_C] \
+               [RALT SHIFT K_E] [RALT SHIFT K_O] [RALT SHIFT K_D] [RALT SHIFT K_F] [RALT SHIFT K_G] [RALT SHIFT K_V] [RALT SHIFT K_N] [RALT SHIFT K_Z] [RALT SHIFT K_C]
+
+c Apply a combining mark after a vowel or syllabic nasal.
+c Allow a tone after a nasalized vowel, including when the host uses NFC.
+store(markBases) 'aeiouɛɔmnŋAEIOUƐƆMNŊãẽĩõũÃẼĨÕŨ' U+0303
+store(markKeys) '123'
+store(marks) U+0301 U+0300 U+0303
+
+group(main) using keys
+  ';;' + any(markKeys) > ';' index(markKeys,3)
+  any(markBases) ';' + any(markKeys) > context(1) index(marks,3)
+  c Display the prefix immediately. Double it to escape a shortcut.
+  ';;' + any(base) > ';' index(base,3)
+  ';' + any(base) > index(alternate,2)
+  + any(altkeys) > index(alternate,1)
+  + any(primary) > index(ghana,1)

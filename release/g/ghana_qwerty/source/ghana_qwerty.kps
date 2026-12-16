@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <WelcomeFile>welcome\welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+  </Options>
+  <Info>
+    <Name>Ghana QWERTY</Name>
+    <Author>Joseph Dwumfour</Author>
+    <Copyright>© Joseph Dwumfour</Copyright>
+    <Description>Type in Akan, Ga, Dangme, Ewe, Dagbani and English (Ghana) with one keyboard. On a physical US QWERTY keyboard, type ɛ ɔ ɖ ƒ ɣ ʋ ŋ ʒ directly. Hold Right Alt for their English counterparts and add Shift for capitals. On touchscreens, choose QWERTY or AZERTY and switch language modes. Both layouts support tone marks, nasal vowels and the cedi sign (₵).</Description>
+  </Info>
+  <Files>
+    <File><Name>..\build\ghana_qwerty.kmx</Name><Description>Ghana QWERTY</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
+    <File><Name>..\build\ghana_qwerty.kvk</Name><Description>On-screen keyboard</Description><CopyLocation>0</CopyLocation><FileType>.kvk</FileType></File>
+    <File><Name>..\build\ghana_qwerty.js</Name><Description>Web and touch keyboard</Description><CopyLocation>0</CopyLocation><FileType>.js</FileType></File>
+    <File><Name>ghana_qwerty.ico</Name><Description>Keyboard icon</Description><CopyLocation>0</CopyLocation><FileType>.ico</FileType></File>
+    <File><Name>readme.htm</Name><Description>Before installation</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+    <File><Name>welcome\welcome.htm</Name><Description>Typing guide</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+    <File><Name>..\LICENSE.md</Name><Description>MIT license</Description><CopyLocation>0</CopyLocation><FileType>.md</FileType></File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <Name>Ghana QWERTY</Name>
+      <ID>ghana_qwerty</ID>
+      <Languages>
+        <Language ID="ak">Akan</Language>
+        <Language ID="gaa">Ga</Language>
+        <Language ID="ada">Dangme</Language>
+        <Language ID="ee">Ewe</Language>
+        <Language ID="dag">Dagbani</Language>
+        <Language ID="en-GH">English (Ghana)</Language>
+      </Languages>
+      <Examples>
+        <Example ID="ak" Keys="shift+e t right-alt+e space s e right-alt+n" Text="Ɛte sɛn" Note="Use Right Alt for e and n"/>
+        <Example ID="gaa" Keys="e space o space n" Text="ɛ ɔ ŋ" Note="Ga letters"/>
+        <Example ID="ada" Keys="shift+e space shift+o" Text="Ɛ Ɔ" Note="Capital vowels in Dangme"/>
+        <Example ID="ee" Keys="right-alt+shift+e v right-alt+e right-alt+g b right-alt+e" Text="Eʋegbe" Note="Ewe language name"/>
+        <Example ID="dag" Keys="right-alt+shift+d a right-alt+g b a n" Text="Dagbaŋ" Note="Press N for ŋ"/>
+        <Example ID="en-GH" Keys="right-alt+shift+g shift+h right-alt+c 5 0" Text="GH₵50" Note="Fifty Ghana cedis"/>
+      </Examples>
+    </Keyboard>
+  </Keyboards>
+</Package>
