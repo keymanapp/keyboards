@@ -514,7 +514,6 @@
 .kmw-key#l2-T_olin::after,
 .kmw-key#l2-T_selo::after,
 .kmw-key#l2-T_period::after,
-.kmw-key#l2-T_seli::after,
 .kmw-key#l2k-T_soweli::after,
 .kmw-key#l2k-T_kasi::after,
 .kmw-key#l2k-T_kule::after,
@@ -524,7 +523,6 @@
 .kmw-key#l2k-T_olin::after,
 .kmw-key#l2k-T_selo::after,
 .kmw-key#l2k-T_period::after,
-.kmw-key#l2k-T_seli::after,
 .kmw-key#l3-T_insa::after,
 .kmw-key#l3-T_poki::after,
 .kmw-key#l3-T_space::after,
@@ -561,7 +559,6 @@
 .kmw-key#s_l2-T_sp_olin::after,
 .kmw-key#s_l2-T_sp_selo::after,
 .kmw-key#s_l2-T_sp_period::after,
-.kmw-key#s_l2-T_sp_seli::after,
 .kmw-key#s_l2k-T_sp_soweli::after,
 .kmw-key#s_l2k-T_sp_kasi::after,
 .kmw-key#s_l2k-T_sp_kule::after,
@@ -571,7 +568,6 @@
 .kmw-key#s_l2k-T_sp_olin::after,
 .kmw-key#s_l2k-T_sp_selo::after,
 .kmw-key#s_l2k-T_sp_period::after,
-.kmw-key#s_l2k-T_sp_seli::after,
 .kmw-key#s_l3-T_sp_insa::after,
 .kmw-key#s_l3-T_sp_poki::after,
 .kmw-key#s_l3-T_space::after,
@@ -616,6 +612,7 @@
 #l2-T_period .kmw-key-text::before,
 #l2-T_kalama .kmw-key-text::before,
 #l2-T_moli .kmw-key-text::before,
+#l2-T_seli .kmw-key-text::before,
 #l2k-T_soweli .kmw-key-text::before,
 #l2k-T_kasi .kmw-key-text::before,
 #l2k-T_suno .kmw-key-text::before,
@@ -628,6 +625,7 @@
 #l2k-T_period .kmw-key-text::before,
 #l2k-T_kalama .kmw-key-text::before,
 #l2k-T_moli .kmw-key-text::before,
+#l2k-T_seli .kmw-key-text::before,
 #l3-T_insa .kmw-key-text::before,
 #l3-T_poki .kmw-key-text::before,
 #l3-T_utala .kmw-key-text::before,
@@ -683,6 +681,7 @@
 #s_l2-T_sp_period .kmw-key-text::before,
 #s_l2-T_sp_kalama .kmw-key-text::before,
 #s_l2-T_sp_moli .kmw-key-text::before,
+#s_l2-T_sp_seli .kmw-key-text::before,
 #s_l2k-T_sp_soweli .kmw-key-text::before,
 #s_l2k-T_sp_kasi .kmw-key-text::before,
 #s_l2k-T_sp_suno .kmw-key-text::before,
@@ -695,6 +694,7 @@
 #s_l2k-T_sp_period .kmw-key-text::before,
 #s_l2k-T_sp_kalama .kmw-key-text::before,
 #s_l2k-T_sp_moli .kmw-key-text::before,
+#s_l2k-T_sp_seli .kmw-key-text::before,
 #s_l3-T_sp_insa .kmw-key-text::before,
 #s_l3-T_sp_poki .kmw-key-text::before,
 #s_l3-T_sp_utala .kmw-key-text::before,
@@ -923,7 +923,7 @@
 #l2-T_kalama .kmw-key-text::after { content: "\F197A "; }
 #l2-T_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#l2-T_moli::before { content: "\F1987 "; }
-.kmw-key#l2-T_seli::after { content: "\F1926 "; }
+#l2-T_seli .kmw-key-text::before { content: "\F1926 "; }
 .kmw-key#l2k-T_abc::before { content: "\F1960 \F1954 "; }
 #l2k-T_soweli .kmw-key-text::before { content: "\F1914 "; }
 .kmw-key#l2k-T_soweli::before { content: "\F1974 "; }
@@ -966,7 +966,7 @@
 #l2k-T_kalama .kmw-key-text::after { content: "\F197A "; }
 #l2k-T_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#l2k-T_moli::before { content: "\F1987 "; }
-.kmw-key#l2k-T_seli::after { content: "\F1926 "; }
+#l2k-T_seli .kmw-key-text::before { content: "\F1926 "; }
 .kmw-key#l3-T_abc::before { content: "\F1960 \F1954 "; }
 #l3-T_insa .kmw-key-text::before { content: "\F1938 "; }
 .kmw-key#l3-T_insa::before { content: "\F1952 "; }
@@ -1151,7 +1151,7 @@
 #s_l2-T_sp_kalama .kmw-key-text::after { content: "\F197A "; }
 #s_l2-T_sp_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#s_l2-T_sp_moli::before { content: "\F1987 "; }
-.kmw-key#s_l2-T_sp_seli::after { content: "\F1926 "; }
+#s_l2-T_sp_seli .kmw-key-text::before { content: "\F1926 "; }
 .kmw-key#s_l2k-T_abc::before { content: "lasina"; }
 #s_l2k-T_sp_soweli .kmw-key-text::before { content: "\F1914 "; }
 .kmw-key#s_l2k-T_sp_soweli::before { content: "\F1974 "; }
@@ -1195,7 +1195,7 @@
 #s_l2k-T_sp_kalama .kmw-key-text::after { content: "\F197A "; }
 #s_l2k-T_sp_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#s_l2k-T_sp_moli::before { content: "\F1987 "; }
-.kmw-key#s_l2k-T_sp_seli::after { content: "\F1926 "; }
+#s_l2k-T_sp_seli .kmw-key-text::before { content: "\F1926 "; }
 .kmw-key#s_l3-T_abc::before { content: "lasina"; }
 #s_l3-T_sp_insa .kmw-key-text::before { content: "\F1938 "; }
 .kmw-key#s_l3-T_sp_insa::before { content: "\F1952 "; }
