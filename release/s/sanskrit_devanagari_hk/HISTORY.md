@@ -1,6 +1,11 @@
 Sanskrit Devanāgarī (HK) Change History
 =======================================
 
+1.4.1 (2026-12-16)
+------------------
+* Fix path of the welcome page in the package
+* Latin text continues only after an explicit `=`; a stray Latin letter no longer switches the keyboard to Latin
+
 1.4 (2026-12-12)
 ----------------
 * First release in the Keyman keyboards repository
