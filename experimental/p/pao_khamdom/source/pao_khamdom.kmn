@@ -123,6 +123,10 @@ group(main) using keys
   any(filler) U+1031 + [U_22EE] > U+1031 U+22EE
   any(filler) U+1031 + any(paoDigitKeys) > U+1031 index(paoDigitChars, 3)
 
+  c --- Mobile Touch vowel ordering for ို (ိ+ု) and ုံ (ု+ံ) ---
+  U+102F + [U_102D] > U+102D U+102F
+  U+1036 + [U_102F] > U+102F U+1036
+
   + [U_102D] > U+102D
   + [U_102E] > U+102E
   + [U_102F] > U+102F
