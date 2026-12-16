@@ -1,5 +1,5 @@
 <?php
-  $pagename = 'Amharic Typewriter (Unicode) Keyboard Help';
+  $pagename = 'Amharic Typewriter Keyboard Help';
   $pagetitle = $pagename;
   require_once('header.php');
 ?>

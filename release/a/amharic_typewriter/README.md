@@ -1,9 +1,7 @@
-Amharic Typewriter (Unicode) keyboard
-=====================================
+Amharic Typewriter keyboard
+===========================
 
-© 2026 FruitNinja156
-
-Version 1.0
+© FruitNinja156
 
 Description
 -----------

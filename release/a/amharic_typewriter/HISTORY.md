@@ -1,5 +1,5 @@
-Amharic Typewriter (Unicode) Change History
-===========================================
+Amharic Typewriter Change History
+=================================
 
 1.0 (2026-12-14)
 ----------------
