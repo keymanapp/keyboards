@@ -1,0 +1,25 @@
+c Ghana Kiiboard • Joseph Dwumfour
+c Primary physical keys follow US QWERTY. Touch keys use Unicode IDs.
+store(&VERSION) '16.0'
+store(&NAME) 'Ghana Kiiboard'
+store(&KEYBOARDVERSION) '1.0.0'
+store(&COPYRIGHT) '© 2026 Joseph Dwumfour'
+store(&TARGETS) 'any'
+store(&BITMAP) 'ghana_kiiboard.ico'
+store(&VISUALKEYBOARD) 'ghana_kiiboard.kvks'
+store(&LAYOUTFILE) 'ghana_kiiboard.keyman-touch-layout'
+store(&CASEDKEYS) 'a' .. 'z'
+
+begin Unicode > use(main)
+
+c These stores correspond position for position, including both cases of C.
+store(base) 'eodfgvnzcEODFGVNZC'
+store(ghana) 'ɛɔɖƒɣʋŋʒ₵ƐƆƉƑƔƲŊƷ₵'
+store(altkeys) [RALT K_E] [RALT K_O] [RALT K_D] [RALT K_F] [RALT K_G] [RALT K_V] [RALT K_N] [RALT K_Z] [RALT K_C] \
+               [RALT SHIFT K_E] [RALT SHIFT K_O] [RALT SHIFT K_D] [RALT SHIFT K_F] [RALT SHIFT K_G] [RALT SHIFT K_V] [RALT SHIFT K_N] [RALT SHIFT K_Z] [RALT SHIFT K_C]
+
+group(main) using keys
+  c Display the prefix immediately. Double it to escape a shortcut.
+  ';;' + any(base) > ';' index(base,3)
+  ';' + any(base) > index(ghana,2)
+  + any(altkeys) > index(ghana,1)

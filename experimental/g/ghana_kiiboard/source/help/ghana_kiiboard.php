@@ -1,0 +1,32 @@
+<?php
+  $pagename = 'Ghana Kiiboard Help';
+  $pagetitle = 'Ghana Kiiboard Help';
+  require_once('header.php');
+?>
+<p>Type <kbd>;Ete s;en</kbd> on a physical keyboard to write <strong>Ɛte sɛn</strong>.</p>
+<h2>Phone and tablet</h2>
+<p>Start in English (GH). Hold <b>e</b> for <b>ɛ</b>. Tap the mode key beside <b>123</b>, choose QWERTY or AZERTY, then choose a mode. Tap Shift for a capital.</p>
+<table><thead><tr><th>Mode</th><th>Tap</th><th>Hold</th></tr></thead><tbody>
+<tr><td>English (GH)</td><td>e o d f g v n z</td><td>ɛ ɔ ɖ ƒ ɣ ʋ ŋ ʒ</td></tr>
+<tr><td>Akan</td><td>ɛ ɔ</td><td>e o</td></tr>
+<tr><td>Ga-Dangme</td><td>ɛ ɔ ŋ</td><td>e o n</td></tr>
+<tr><td>Ewe</td><td>ɛ ɖ ƒ ɣ ʋ ŋ</td><td>e d f g v n</td></tr>
+<tr><td>Dagbani</td><td>ɛ ɔ ɣ ŋ ʒ</td><td>e o g n z</td></tr>
+<tr><td>All</td><td>ɛ ɔ ɖ ƒ ɣ ʋ ŋ ʒ</td><td>e o d f g v n z</td></tr>
+</tbody></table>
+<p>Hold the full stop for punctuation. Tap <b>123</b> for ₵ and numbers, then <b>abc</b> to return. Choose <b>All</b> for the complete set of eight special letters.</p>
+<h2>Physical keyboard</h2>
+<p>Use US QWERTY key positions. Type a semicolon followed by the letter, or hold Right Alt while pressing it. Hold Shift with the letter for a capital. Use the semicolon method if your system intercepts Right Alt.</p>
+<table><thead><tr><th>Type</th><th>Result</th><th>Type</th><th>Result</th></tr></thead><tbody>
+<tr><td>;e</td><td>ɛ</td><td>;E</td><td>Ɛ</td></tr>
+<tr><td>;o</td><td>ɔ</td><td>;O</td><td>Ɔ</td></tr>
+<tr><td>;d</td><td>ɖ</td><td>;D</td><td>Ɖ</td></tr>
+<tr><td>;f</td><td>ƒ</td><td>;F</td><td>Ƒ</td></tr>
+<tr><td>;g</td><td>ɣ</td><td>;G</td><td>Ɣ</td></tr>
+<tr><td>;v</td><td>ʋ</td><td>;V</td><td>Ʋ</td></tr>
+<tr><td>;n</td><td>ŋ</td><td>;N</td><td>Ŋ</td></tr>
+<tr><td>;z</td><td>ʒ</td><td>;Z</td><td>Ʒ</td></tr>
+<tr><td>;c</td><td>₵</td><td>;C</td><td>₵</td></tr>
+</tbody></table>
+<p>For a literal semicolon before a shortcut letter, type it twice. For example, <kbd>;;e</kbd> produces <b>;e</b>.</p>
+<p>Try <kbd>Dagba;n</kbd> for <b>Dagbaŋ</b>, <kbd>E;vegbe</kbd> for <b>Eʋegbe</b> and <kbd>;nm;ei</kbd> for <b>ŋmɛi</b>.</p>
