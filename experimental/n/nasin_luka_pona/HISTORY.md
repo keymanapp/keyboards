@@ -1,6 +1,11 @@
 nasin Luka Pona Change History
 ==============================
 
+0.10 (2026-12-16)
+-----------------
+* Changes from the review: one font file (nasin nanpa, UCSUR version) for the keys and the text;
+  one touch layout (phone, also used on tablets); target "mobile"; language tok-Zzzz
+
 0.9 (2026-12-15)
 ----------------
 * The package has nasin nanpa (UCSUR version 4.0.2) as its display font, for sitelen pona text
