@@ -100,8 +100,8 @@ any(hal) '्' + '&' > context U+200D          c ZWJ (half form)
 
 c english insertion
 + '=' > '=' dk(noD)
-'=' dk(noD) + any(all) > ' ' index(all,3)
-any(all) + any(all) > context index(all,2)
+'=' dk(noD) + any(all) > ' ' index(all,3) dk(lat)
+any(all) dk(lat) + any(all) > context(1) index(all,3) dk(lat)   c Latin continues only after an explicit =
   
 c Consonants
 + any(consonantsL) > index(consonantsLD,1) U+094D

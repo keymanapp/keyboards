@@ -68,7 +68,7 @@ To make the first consonant drop its vertical line (half form, only if it has on
 <tr><th>Input</th><td>1 2 3 … 0</td><td>.</td><td>..</td><td>.Q</td><td>'</td><td>*</td><td>V</td><td>O</td><td>--^</td></tr>
 </table>
 <p>Western digits: type the digit, then <kbd>=</kbd>. Latin words: type <kbd>=</kbd>, then the word;
-the keyboard returns to Devanāgarī after <kbd>Space</kbd>.</p>
+the keyboard returns to Devanāgarī after <kbd>Space</kbd>. Other Latin letters typed by mistake (e.g. <kbd>w</kbd>, <kbd>q</kbd>) do not switch the keyboard to Latin.</p>
 
 <h2>Vedic accents</h2>
 <table class="hk">
