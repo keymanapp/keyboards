@@ -25,7 +25,7 @@ store(t_dot)   U+1037
 store(t_asat)  U+103A
 store(t_vis)   U+1038
 
-store(medials) outs(t_ya) outs(t_ra) outs(t_wa) outs(t_ha)
+store(medials) outs(t_ya) outs(t_ra) outs(t_wa) outs(t_ha) U+105E
 
 c --- Cumulative "strictly higher tier" sets ---
 store(gt_dot)  outs(t_asat) outs(t_vis)
@@ -53,16 +53,37 @@ store(touchConsChars) U+1000 U+1001 U+1002 U+1003 U+1004 U+1005 U+1006 U+1007 \
                       U+1020 U+1021 U+103F
 
 store(hwConsKeys) [K_Q] [K_W] [K_E] [K_R] [K_T] [K_Y] [K_U] [K_I] [K_O] [K_P] \
-                  [K_Z] [K_X] [K_C] [K_V] [K_B] [K_N] [K_COMMA] [K_LBRKT] \
-                  [SHIFT K_Q] [SHIFT K_W] [SHIFT K_P] [SHIFT K_A] [SHIFT K_K] [SHIFT K_L] \
-                  [SHIFT K_COLON] [SHIFT K_Z] [SHIFT K_X] [SHIFT K_C] [SHIFT K_V] [SHIFT K_B] \
-                  [SHIFT K_N] [SHIFT K_COMMA]
+                  [K_Z] [K_X] [K_C] [K_V] [K_B] [K_N] [K_LBRKT] [K_BKQUOTE] \
+                  [SHIFT K_1] [SHIFT K_2] [SHIFT K_3] [SHIFT K_7] [SHIFT K_BKQUOTE] \
+                  [SHIFT K_Q] [SHIFT K_W] [SHIFT K_O] [SHIFT K_P] \
+                  [SHIFT K_A] [SHIFT K_K] [SHIFT K_L] [SHIFT K_COLON] \
+                  [SHIFT K_Z] [SHIFT K_X] [SHIFT K_C] [SHIFT K_B] [SHIFT K_N]
 
 store(hwConsChars) U+1006 U+1010 U+1014 U+1019 U+1021 U+1015 U+1000 U+1004 U+101E U+1005 \
-                   U+1016 U+1011 U+1001 U+101C U+1018 U+100A U+101A U+101F \
-                   U+1008 U+101D U+100F U+1017 U+1012 U+1013 \
-                   U+1002 U+1007 U+100C U+1003 U+1020 U+101B \
-                   U+1009 U+101F
+                   U+1016 U+1011 U+1001 U+101C U+1018 U+100A U+101F U+1050 \
+                   U+100D U+1020 U+100B U+101B U+100E \
+                   U+1008 U+101D U+103F U+100F \
+                   U+1017 U+1012 U+1013 U+1002 \
+                   U+1007 U+100C U+1003 U+101A U+1009
+
+store(raltKeys) [RALT K_1] [RALT K_2] [RALT K_3] [RALT K_4] [RALT K_5] \
+                [RALT K_6] [RALT K_7] [RALT K_8] [RALT K_9] [RALT K_0] \
+                [SHIFT RALT K_1] [SHIFT RALT K_2] [SHIFT RALT K_3] [SHIFT RALT K_4] \
+                [SHIFT RALT K_5] [SHIFT RALT K_6] [SHIFT RALT K_7] \
+                [RALT K_Q] [RALT K_W] [RALT K_E] [RALT K_R] [RALT K_T] \
+                [RALT K_Y] [RALT K_U] [RALT K_I] [RALT K_O] [RALT K_P] \
+                [RALT K_A] [RALT K_S] [RALT K_D] [RALT K_F] [RALT K_G] \
+                [RALT K_H] [RALT K_J] [RALT K_K] [RALT K_L] \
+                [RALT K_Z] [RALT K_X] [RALT K_C] [RALT K_V] [RALT K_B] \
+                [RALT K_N] [RALT K_M] \
+                [SHIFT RALT K_Q] [SHIFT RALT K_W] [SHIFT RALT K_E] [SHIFT RALT K_R] [SHIFT RALT K_T] \
+                [SHIFT RALT K_Y] [SHIFT RALT K_U] [SHIFT RALT K_I] [SHIFT RALT K_O] [SHIFT RALT K_P] \
+                [SHIFT RALT K_A] [SHIFT RALT K_S] [SHIFT RALT K_D] [SHIFT RALT K_F] [SHIFT RALT K_G] \
+                [SHIFT RALT K_H] [SHIFT RALT K_J] [SHIFT RALT K_K] [SHIFT RALT K_L] \
+                [SHIFT RALT K_Z] [SHIFT RALT K_X] [SHIFT RALT K_C] [SHIFT RALT K_V] [SHIFT RALT K_B] \
+                [SHIFT RALT K_N] [SHIFT RALT K_M]
+
+store(raltChars) '1234567890!@#$%^&qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM'
 
 store(paoDigitKeys)  [U_12D0] [U_10413] [U_2C92] [U_102CD] [U_0427] \
                      [U_10EB] [U_04BA] [U_10411] [U_1041B] [U_10B4B]
@@ -245,8 +266,11 @@ group(main) using keys
   dk(leading_e) U+1031 + [U_108F] > U+1031 U+108F
   dk(leading_e) U+1031 + [U_AA7B] > U+1031 U+AA7B
   dk(leading_e) U+1031 + [U_22EE] > U+1031 U+22EE
-  dk(leading_e) U+1031 + [K_F]    > U+1031 U+103A
-  dk(leading_e) U+1031 + [K_COLON]> U+1031 U+1038
+  dk(leading_e) U+1031 + [K_F]     > U+1031 U+103A
+  dk(leading_e) U+1031 + [K_COLON] > U+1031 U+1038
+  dk(leading_e) U+1031 + [K_COMMA] > U+1031 U+108F
+  dk(leading_e) U+1031 + [K_PERIOD]> U+1031 U+108B
+  dk(leading_e) U+1031 + [SHIFT K_V] > dk(leading_e) U+105E U+1031
   dk(leading_e) U+1031 + any(paoDigitKeys) > U+1031 index(paoDigitChars, 3)
   + [U_103A] > U+103A
   + [K_F]    > U+103A
@@ -254,34 +278,57 @@ group(main) using keys
   + [K_COLON]> U+1038
   + [U_1039] > U+1039
   + [U_108B] > U+108B
+  + [K_PERIOD] > U+108B
   + [U_108F] > U+108F
+  + [K_COMMA]  > U+108F
   + [U_AA7B] > U+AA7B
   + [U_22EE] > U+22EE
+  any(gt_ha) any(gt_ha) + [SHIFT K_V] > U+105E context(1) context(2)
+  any(gt_ha) + [SHIFT K_V]            > U+105E context(1)
+  + [SHIFT K_V] > U+105E
   + any(paoDigitKeys) > index(paoDigitChars, 1)
 
   c ============================================================
-  c 4. Physical/Hardware Keyboard Consonants & Digits
+  c 4. Physical/Hardware Keyboard Consonants, Digits & AltGr
   c ============================================================
   + any(hwConsKeys) > index(hwConsChars, 1)
-  + [K_PERIOD]       > U+104B
+  + [K_BKSLASH]      > U+104F
   + [K_RBRKT]        > U+1029
+  + [SHIFT K_4]      > U+1053
+  + [SHIFT K_5]      > U+1054
+  + [SHIFT K_6]      > U+1055
+  + [SHIFT K_8]      > '*'
+  + [SHIFT K_9]      > '('
+  + [SHIFT K_0]      > ')'
   + [SHIFT K_E]      > U+1023
   + [SHIFT K_R]      > U+104E
   + [SHIFT K_T]      > U+1024
   + [SHIFT K_Y]      > U+104C
   + [SHIFT K_U]      > U+1025
   + [SHIFT K_I]      > U+104D
-  + [SHIFT K_O]      > U+103F
   + [SHIFT K_F]      > U+1039
   + [SHIFT K_M]      > U+1026
-  + [SHIFT K_PERIOD] > U+104A
-  + [K_1] > U+1041
-  + [K_2] > U+1042
-  + [K_3] > U+1043
-  + [K_4] > U+1044
-  + [K_5] > U+1045
-  + [K_6] > U+1046
-  + [K_7] > U+1047
-  + [K_8] > U+1048
-  + [K_9] > U+1049
-  + [K_0] > U+1040
+  + [SHIFT K_LBRKT]  > U+1027
+  + [SHIFT K_RBRKT]  > U+102A
+  + [SHIFT K_BKSLASH]> U+1051
+  + [SHIFT K_COMMA]  > U+104A
+  + [SHIFT K_PERIOD] > U+104B
+  + [K_HYPHEN]       > '-'
+  + [SHIFT K_HYPHEN] > '_'
+  + [K_EQUAL]        > '='
+  + [SHIFT K_EQUAL]  > '+'
+  + [K_QUOTE]        > "'"
+  + [SHIFT K_QUOTE]  > '"'
+  + [K_SLASH]        > '/'
+  + [SHIFT K_SLASH]  > '?'
+  + [K_1] > U+116D1
+  + [K_2] > U+116D2
+  + [K_3] > U+116D3
+  + [K_4] > U+116D4
+  + [K_5] > U+116D5
+  + [K_6] > U+116D6
+  + [K_7] > U+116D7
+  + [K_8] > U+116D8
+  + [K_9] > U+116D9
+  + [K_0] > U+116D0
+  + any(raltKeys) > index(raltChars, 1)
