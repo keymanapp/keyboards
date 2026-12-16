@@ -12,11 +12,12 @@ index (4CI).
 Notes
 -----
 
-The source/build.bat for this keyboard builds the Windows executables and DLLs
-required to make this keyboard work, and places the binaries in the source
-folder. The binaries must be checked in.
-
-build.bat requires VC++2019.
+The Windows executables and DLLs required to make this keyboard work now reside
+in the main Keyman repo at
+https://github.com/keymanapp/keyman/tree/master/developer/src/imx/cs_pinyin. If
+any of these need to be modified and rebuilt, update them in the Keyman repo and
+then check the exported files into this repo. Details on doing this are found in
+the README.md file alongside the source code.
 
 Links
 -----
