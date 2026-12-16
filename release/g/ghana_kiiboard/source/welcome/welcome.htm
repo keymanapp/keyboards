@@ -1,8 +1,14 @@
-<?php
-  $pagename = 'Ghana Kiiboard Help';
-  $pagetitle = 'Ghana Kiiboard Help';
-  require_once('header.php');
-?>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing with Ghana Kiiboard</title>
+<style>
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#181f22;background:white;max-width:41em;padding:1.15em;margin:auto}
+h1{font-size:1.6em;border-top:5px solid #ffca16;padding-top:.5em;margin:0}h2{font-size:1.22em;margin:1.3em 0 .25em}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.28em .4em;border-bottom:1px solid #e0e1e1}
+th{font-size:.89em}td:last-child{font-size:1.15em}p{margin:.45em 0 .8em}footer{border-top:1px solid #ccc;margin-top:2em;padding-top:1em;font-size:.86em}
+kbd{background:#f1f2ef;padding:.12em .3em;border-radius:3px;font-family:inherit}
+</style></head><body>
+<h1>Ghana Kiiboard</h1>
 <p>Type <kbd>;Ete s;en</kbd> on a physical keyboard to write <strong>Ɛte sɛn</strong>.</p>
 <h2>Phone and tablet</h2>
 <p>Start in English (GH). Hold <b>e</b> for <b>ɛ</b>. Tap the mode key beside <b>123</b>, choose QWERTY or AZERTY, then choose a mode. Tap Shift for a capital.</p>
@@ -10,11 +16,19 @@
 <tr><td>English (GH)</td><td>e o d f g v n z</td><td>ɛ ɔ ɖ ƒ ɣ ʋ ŋ ʒ</td></tr>
 <tr><td>Akan</td><td>ɛ ɔ</td><td>e o</td></tr>
 <tr><td>Ga-Dangme</td><td>ɛ ɔ ŋ</td><td>e o n</td></tr>
-<tr><td>Ewe</td><td>ɛ ɖ ƒ ɣ ʋ ŋ</td><td>e d f g v n</td></tr>
+<tr><td>Ewe</td><td>ɛ ɔ ɖ ƒ ɣ ʋ ŋ</td><td>e o d f g v n</td></tr>
 <tr><td>Dagbani</td><td>ɛ ɔ ɣ ŋ ʒ</td><td>e o g n z</td></tr>
 <tr><td>All</td><td>ɛ ɔ ɖ ƒ ɣ ʋ ŋ ʒ</td><td>e o d f g v n z</td></tr>
 </tbody></table>
 <p>Hold the full stop for punctuation. Tap <b>123</b> for ₵ and numbers, then <b>abc</b> to return. Choose <b>All</b> for the complete set of eight special letters.</p>
+<h2>Tone marks and nasal vowels</h2>
+<p>Type the vowel first. On a touchscreen, hold the full stop and slide to a mark. The dotted circle shows where the letter goes. On a physical keyboard, use one of these shortcuts after the letter.</p>
+<table><thead><tr><th>Mark</th><th>Type</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td>Acute ◌́</td><td>;1</td><td>mi;1</td><td>mí</td></tr>
+<tr><td>Grave ◌̀</td><td>;2</td><td>wo;2</td><td>wò</td></tr>
+<tr><td>Tilde ◌̃</td><td>;3</td><td>hia;3</td><td>hiã</td></tr>
+</tbody></table>
+<p>These shortcuts also work after ɛ, ɔ, m, n and ŋ and their capitals. Try <kbd>;O;3</kbd> for <b>Ɔ̃</b>. To type <b>a;1</b> literally, type <kbd>a;;1</kbd>.</p>
 <h2>Physical keyboard</h2>
 <p>Use US QWERTY key positions. Type a semicolon followed by the letter, or hold Right Alt while pressing it. Hold Shift with the letter for a capital. Use the semicolon method if your system intercepts Right Alt.</p>
 <table><thead><tr><th>Type</th><th>Result</th><th>Type</th><th>Result</th></tr></thead><tbody>
@@ -30,3 +44,4 @@
 </tbody></table>
 <p>For a literal semicolon before a shortcut letter, type it twice. For example, <kbd>;;e</kbd> produces <b>;e</b>.</p>
 <p>Try <kbd>Dagba;n</kbd> for <b>Dagbaŋ</b>, <kbd>E;vegbe</kbd> for <b>Eʋegbe</b> and <kbd>;nm;ei</kbd> for <b>ŋmɛi</b>.</p>
+<footer>Ghana Kiiboard 1.1.0 · © 2026 Joseph Dwumfour · MIT</footer></body></html>

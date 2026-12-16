@@ -1,5 +1,11 @@
 # Ghana Kiiboard version history
 
+## 1.1.0 (2026-12-16)
+
+- Made ɔ and Ɔ available directly in Ewe mode on both touch layouts. Hold the key for o or O.
+- Added acute, grave and tilde marks on the full stop menu and with physical shortcuts `;1`, `;2` and `;3`.
+- Updated the installation and typing guides with examples.
+
 ## 1.0.0 (2026-12-16)
 
 - Ported the Ghana Kiiboard letter pairs and language modes to Keyman.
