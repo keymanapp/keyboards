@@ -13,7 +13,7 @@ The small glyphs around each key show its flicks.
 The layout comes from [nasin Luka Pona](https://github.com/shakessalmon/nasin-Luka-Pona),
 which also has a web version and iOS and Android apps.
 
-The key labels use nasin nanpa by jan Itan (MIT License), embedded in the keyboard.
+The keys and the text use nasin nanpa by jan Itan (MIT License), included in the package.
 
 Links
 -----

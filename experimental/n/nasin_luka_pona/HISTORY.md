@@ -4,7 +4,8 @@ nasin Luka Pona Change History
 0.10 (2026-12-16)
 -----------------
 * Changes from the review: one font file (nasin nanpa, UCSUR version) for the keys and the text;
-  one touch layout (phone, also used on tablets); target "mobile"; language tok-Zzzz
+  one touch layout (phone, also used on tablets); target "mobile"; language tok-Zzzz;
+  the font is no longer embedded in the CSS or the help page
 * lete moves from ↓ to ← on the seli key (layer 2): the bottom row is hard to flick down
 
 0.9 (2026-12-15)
