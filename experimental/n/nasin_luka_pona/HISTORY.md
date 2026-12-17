@@ -7,6 +7,10 @@ nasin Luka Pona Change History
   one touch layout (phone, also used on tablets); target "mobile"; language tok-Zzzz;
   the font is no longer embedded in the CSS or the help page
 * lete moves from ↓ to ← on the seli key (layer 2): the bottom row is hard to flick down
+* sitelen pona punctuation from user feedback: the punctuation key types the sitelen pona
+  middle dot (tap), 「 (←), 」 (↑) and the sitelen pona colon (↓); the space key types the
+  ideographic space (tap), [ (←) and ] (↑). ? and ! move to layer 3 (↑ on ( and {).
+  。 and 、 are gone: they break a cartouche
 
 0.9 (2026-12-15)
 ----------------

@@ -15,12 +15,10 @@ store(spmode) '0'
 begin Unicode > use(main)
 begin NewContext > use(newcontext)
 
-c sitelen pona characters, and the control characters (cartouche, long glyph)
-store(spchar) U+F1900 U+F1901 U+F1902 U+F1903 U+F1904 U+F1905 U+F1906 U+F1907 U+F1908 U+F1909 U+F190A U+F1983 U+F190B U+F190C U+F190D U+F190E U+F190F U+F1910 U+F1911 U+F197F U+F1912 U+F1913 U+F1914 U+F1915 U+F1916 U+F1917 U+F1918 U+F1919 U+F1980 U+F191A U+F1979 U+F197B U+F191B U+F191C U+F1984 U+F191D U+F1988 U+F191E U+F191F U+F1920 U+F1921 U+F1985 U+F1922 U+F1923 U+F1924 U+F197C U+F1925 U+F1926 U+F1927 U+F1928 U+F1929 U+F192A U+F192B U+F192C U+F192D U+F192E U+F192F U+F1930 U+F1931 U+F1932 U+F1933 U+F1982 U+F1934 U+F1935 U+F1987 U+F1936 U+F1937 U+F1938 U+F197D U+F1939 U+F193A U+F193B U+F193C U+F1986 U+F1978 U+F193D U+F193E U+F193F U+F1940 U+F1941 U+F1942 U+F1943 U+F1944 U+F197A U+F1945 U+F1946 U+F1947 U+F1948 U+F1949 U+F194A U+F194B U+F194C U+F194D U+F194E U+F194F U+F1950 U+F1951 U+F1952 U+F1953 U+F1954 U+F1955 U+F1956 U+F1957 U+F1958 U+F1959 U+F195A U+F195B U+F195C U+F195D U+F195E U+F195F U+F1960 U+F1981 U+F1961 U+F1962 U+F1963 U+F1964 U+F1965 U+F1966 U+F1967 U+F1968 U+F1969 U+F196A U+F196B U+F196C U+F196D U+F197E U+F196E U+F196F U+F1970 U+F1971 U+F1972 U+F1973 U+F1974 U+F1975 U+F1976 U+F1977 U+F1990 U+F1991 U+F1997 U+F1998 U+F199A U+F199B
-store(full_stop) U+3002 U+FE01
-store(comma) U+3001 U+FE01
+c sitelen pona characters, the control characters (cartouche, long glyph) and punctuation but the space
+store(spchar) U+F1900 U+F1901 U+F1902 U+F1903 U+F1904 U+F1905 U+F1906 U+F1907 U+F1908 U+F1909 U+F190A U+F1983 U+F190B U+F190C U+F190D U+F190E U+F190F U+F1910 U+F1911 U+F197F U+F1912 U+F1913 U+F1914 U+F1915 U+F1916 U+F1917 U+F1918 U+F1919 U+F1980 U+F191A U+F1979 U+F197B U+F191B U+F191C U+F1984 U+F191D U+F1988 U+F191E U+F191F U+F1920 U+F1921 U+F1985 U+F1922 U+F1923 U+F1924 U+F197C U+F1925 U+F1926 U+F1927 U+F1928 U+F1929 U+F192A U+F192B U+F192C U+F192D U+F192E U+F192F U+F1930 U+F1931 U+F1932 U+F1933 U+F1982 U+F1934 U+F1935 U+F1987 U+F1936 U+F1937 U+F1938 U+F197D U+F1939 U+F193A U+F193B U+F193C U+F1986 U+F1978 U+F193D U+F193E U+F193F U+F1940 U+F1941 U+F1942 U+F1943 U+F1944 U+F197A U+F1945 U+F1946 U+F1947 U+F1948 U+F1949 U+F194A U+F194B U+F194C U+F194D U+F194E U+F194F U+F1950 U+F1951 U+F1952 U+F1953 U+F1954 U+F1955 U+F1956 U+F1957 U+F1958 U+F1959 U+F195A U+F195B U+F195C U+F195D U+F195E U+F195F U+F1960 U+F1981 U+F1961 U+F1962 U+F1963 U+F1964 U+F1965 U+F1966 U+F1967 U+F1968 U+F1969 U+F196A U+F196B U+F196C U+F196D U+F197E U+F196E U+F196F U+F1970 U+F1971 U+F1972 U+F1973 U+F1974 U+F1975 U+F1976 U+F1977 U+F1990 U+F1991 U+F1997 U+F1998 U+F199A U+F199B U+F199C U+F199D U+300C U+300D
 c characters after which a Latin word or a name needs a space first
-store(nonspace) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!:;' '"' "'()-~*%@#/&_" U+3002 U+3001 U+FE01 outs(spchar)
+store(nonspace) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!:;' '"' "'()-~*%@#/&_" outs(spchar)
 store(lower) 'abcdefghijklmnopqrstuvwxyz'
 store(upper) 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 store(letter) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -538,20 +536,19 @@ c Latin punctuation goes right after the word: drop the space that was added
 + [T_excl] > '!' ' '
 ' ' + [T_colon] > ':' ' '
 + [T_colon] > ':' ' '
-c sitelen pona punctuation; backspacing over the full stop or the comma deletes both of its characters
-+ [T_sp_period] > U+3002 U+FE01
-+ [T_sp_comma] > U+3001 U+FE01
++ [T_space] > ' '
+c sitelen pona punctuation and space
++ [T_sp_dot] > U+F199C
++ [T_sp_colon] > U+F199D
++ [T_quote_open] > U+300C
++ [T_quote_close] > U+300D
 + [T_sp_question] > '?'
 + [T_sp_excl] > '!'
-+ [T_sp_colon] > ':'
-outs(full_stop) + [K_BKSP] > nul
-outs(comma) + [K_BKSP] > nul
-+ [T_space] > ' '
++ [T_sp_space] > U+3000
 
 c space ↓: delete the last word and its space, punctuation mark, name or sitelen pona character
 any(spchar) + [T_delword] > nul
-outs(full_stop) + [T_delword] > nul
-outs(comma) + [T_delword] > nul
+U+3000 + [T_delword] > nul
 any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) ' ' + [T_delword] > nul
 any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(mark) + [T_delword] > nul
 any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) any(letter) ' ' + [T_delword] > nul
