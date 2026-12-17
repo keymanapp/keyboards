@@ -2,7 +2,7 @@ c pao_khamdom - Desktop/Web (Pa-O Kham Dom layout, no reordering) + Mobile Touch
 store(&VERSION) '15.0'
 store(&NAME) "Khamdom Pa-O (Experimental)"
 store(&COPYRIGHT) 'Copyright (c) Khamdom Pa-O Keyboard Project'
-store(&KEYBOARDVERSION) '1.0'
+store(&KEYBOARDVERSION) '1.0.1'
 store(&TARGETS) 'any'
 store(&VISUALKEYBOARD) 'pao_khamdom.kvks'
 store(&LAYOUTFILE) 'pao_khamdom.keyman-touch-layout'
@@ -64,15 +64,18 @@ group(main) using keys
   + [U_1031] > outs(filler) U+1031
 
   c --- Clean backspace/space when uncommitted leading ေ is at cursor ---
-  any(filler) any(medials) any(medials) U+1031 + [K_BKSP] > outs(filler) context(2) U+1031
-  any(filler) any(medials) U+1031 + [K_BKSP]              > outs(filler) U+1031
-  any(filler) U+1031 + [K_BKSP]                           > nul
-  any(filler) U+1031 + [K_SPACE]                          > U+1031 ' '
+  any(filler) any(medials) any(medials) any(medials) U+1031 + [K_BKSP] > outs(filler) context(2) context(3) U+1031
+  any(filler) any(medials) any(medials) U+1031 + [K_BKSP]              > outs(filler) context(2) U+1031
+  any(filler) any(medials) U+1031 + [K_BKSP]                           > outs(filler) U+1031
+  any(filler) U+1031 + [K_BKSP]                                        > nul
+  any(filler) U+1031 + [K_SPACE]                                       > U+1031 ' '
 
-  c --- Mobile Touch consonants following leading ေ ---
-  any(filler) any(medials) any(medials) U+1031 + any(touchConsKeys) > index(touchConsChars, 5) context(2) context(3) U+1031
-  any(filler) any(medials) U+1031 + any(touchConsKeys)              > index(touchConsChars, 4) context(2) U+1031
-  any(filler) U+1031 + any(touchConsKeys)                           > index(touchConsChars, 3) U+1031
+  c --- Mobile Touch consonants following leading ေ (including ေ + C1 + ္ + C2) ---
+  any(filler) any(medials) any(medials) any(medials) U+1031 + any(touchConsKeys) > index(touchConsChars, 6) context(2) context(3) context(4) U+1031
+  any(filler) any(medials) any(medials) U+1031 + any(touchConsKeys)              > index(touchConsChars, 5) context(2) context(3) U+1031
+  any(filler) any(medials) U+1031 + any(touchConsKeys)                           > index(touchConsChars, 4) context(2) U+1031
+  any(filler) U+1031 + any(touchConsKeys)                                        > index(touchConsChars, 3) U+1031
+  U+1031 U+1039 + any(touchConsKeys)                                             > U+1039 index(touchConsChars, 3) U+1031
 
   any(filler) U+1031 + [U_100B_1039_100C] > U+100B U+1039 U+100C U+1031
   any(filler) U+1031 + [U_100D_1039_100E] > U+100D U+1039 U+100E U+1031
@@ -81,28 +84,44 @@ group(main) using keys
   any(filler) U+1031 + [U_1009_1039_100A] > U+1009 U+1039 U+100A U+1031
 
   c --- Mobile Touch medials interacting ONLY with ေ (ျ, ြ, ွ, ှ) ---
-  any(filler) U+1031 + [U_103B] > outs(filler) U+103B U+1031
-  U+1031 + [U_103B]             > U+103B U+1031
-  + [U_103B]                    > U+103B
+  any(filler) any(t_wa) any(t_ha) U+1031 + [U_103B] > outs(filler) U+103B context(2) context(3) U+1031
+  any(filler) any(t_wa) U+1031 + [U_103B]           > outs(filler) U+103B context(2) U+1031
+  any(filler) any(t_ha) U+1031 + [U_103B]           > outs(filler) U+103B context(2) U+1031
+  any(filler) U+1031 + [U_103B]                     > outs(filler) U+103B U+1031
+  any(t_wa) any(t_ha) U+1031 + [U_103B]             > U+103B context(1) context(2) U+1031
+  any(t_wa) U+1031 + [U_103B]                       > U+103B context(1) U+1031
+  any(t_ha) U+1031 + [U_103B]                       > U+103B context(1) U+1031
+  U+1031 + [U_103B]                                 > U+103B U+1031
+  + [U_103B]                                        > U+103B
 
-  any(filler) U+1031 + [U_103C] > outs(filler) U+103C U+1031
-  U+1031 + [U_103C]             > U+103C U+1031
-  + [U_103C]                    > U+103C
+  any(filler) any(t_wa) any(t_ha) U+1031 + [U_103C] > outs(filler) U+103C context(2) context(3) U+1031
+  any(filler) any(t_wa) U+1031 + [U_103C]           > outs(filler) U+103C context(2) U+1031
+  any(filler) any(t_ha) U+1031 + [U_103C]           > outs(filler) U+103C context(2) U+1031
+  any(filler) U+1031 + [U_103C]                     > outs(filler) U+103C U+1031
+  any(t_wa) any(t_ha) U+1031 + [U_103C]             > U+103C context(1) context(2) U+1031
+  any(t_wa) U+1031 + [U_103C]                       > U+103C context(1) U+1031
+  any(t_ha) U+1031 + [U_103C]                       > U+103C context(1) U+1031
+  U+1031 + [U_103C]                                 > U+103C U+1031
+  + [U_103C]                                        > U+103C
 
-  any(filler) any(t_ha) U+1031 + [U_103D] > outs(filler) U+103D context(2) U+1031
-  any(filler) any(t_ra) U+1031 + [U_103D] > outs(filler) context(2) U+103D U+1031
-  any(filler) any(t_ya) U+1031 + [U_103D] > outs(filler) context(2) U+103D U+1031
-  any(filler) U+1031 + [U_103D]           > outs(filler) U+103D U+1031
-  U+103E U+1031 + [U_103D]                > U+103D U+103E U+1031
-  U+1031 + [U_103D]                       > U+103D U+1031
-  + [U_103D]                              > U+103D
+  any(filler) any(t_ra) any(t_ha) U+1031 + [U_103D] > outs(filler) context(2) U+103D context(3) U+1031
+  any(filler) any(t_ya) any(t_ha) U+1031 + [U_103D] > outs(filler) context(2) U+103D context(3) U+1031
+  any(filler) any(t_ha) U+1031 + [U_103D]           > outs(filler) U+103D context(2) U+1031
+  any(filler) any(t_ra) U+1031 + [U_103D]           > outs(filler) context(2) U+103D U+1031
+  any(filler) any(t_ya) U+1031 + [U_103D]           > outs(filler) context(2) U+103D U+1031
+  any(filler) U+1031 + [U_103D]                     > outs(filler) U+103D U+1031
+  any(t_ha) U+1031 + [U_103D]                       > U+103D context(1) U+1031
+  U+1031 + [U_103D]                                 > U+103D U+1031
+  + [U_103D]                                        > U+103D
 
-  any(filler) any(t_wa) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
-  any(filler) any(t_ra) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
-  any(filler) any(t_ya) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
-  any(filler) U+1031 + [U_103E]           > outs(filler) U+103E U+1031
-  U+1031 + [U_103E]                       > U+103E U+1031
-  + [U_103E]                              > U+103E
+  any(filler) any(t_ra) any(t_wa) U+1031 + [U_103E] > outs(filler) context(2) context(3) U+103E U+1031
+  any(filler) any(t_ya) any(t_wa) U+1031 + [U_103E] > outs(filler) context(2) context(3) U+103E U+1031
+  any(filler) any(t_wa) U+1031 + [U_103E]           > outs(filler) context(2) U+103E U+1031
+  any(filler) any(t_ra) U+1031 + [U_103E]           > outs(filler) context(2) U+103E U+1031
+  any(filler) any(t_ya) U+1031 + [U_103E]           > outs(filler) context(2) U+103E U+1031
+  any(filler) U+1031 + [U_103E]                     > outs(filler) U+103E U+1031
+  U+1031 + [U_103E]                                 > U+103E U+1031
+  + [U_103E]                                        > U+103E
 
   c --- Mobile Touch other signs/digits (strip filler if after uncommitted ေ) ---
   any(filler) U+1031 + [U_102D] > U+1031 U+102D
