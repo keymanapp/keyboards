@@ -6,12 +6,12 @@
 <p>This Cyrillic keyboard supports all 37 letters of the Altai alphabet, including Ј ј, Ҥ ҥ, Ӧ ӧ and Ӱ ӱ.</p>
 
 <h2>Desktop layout</h2>
-<p>Hold either Alt key and press the physical key shown below. The key names refer to the US QWERTY layout.</p>
+<p>Hold Right Alt (AltGr) and press the physical key shown below. The key names refer to the US QWERTY layout.</p>
 <ul>
-  <li><kbd>Alt</kbd> + <kbd>L</kbd> types ј (Ј)</li>
-  <li><kbd>Alt</kbd> + <kbd>Y</kbd> types ҥ (Ҥ)</li>
-  <li><kbd>Alt</kbd> + <kbd>J</kbd> types ӧ (Ӧ)</li>
-  <li><kbd>Alt</kbd> + <kbd>E</kbd> types ӱ (Ӱ)</li>
+  <li><kbd>Right Alt</kbd> + <kbd>L</kbd> types ј (Ј)</li>
+  <li><kbd>Right Alt</kbd> + <kbd>Y</kbd> types ҥ (Ҥ)</li>
+  <li><kbd>Right Alt</kbd> + <kbd>J</kbd> types ӧ (Ӧ)</li>
+  <li><kbd>Right Alt</kbd> + <kbd>E</kbd> types ӱ (Ӱ)</li>
 </ul>
 <p>Hold Shift for uppercase. With Caps Lock on, letters are uppercase and Shift switches them to lowercase.</p>
 <div id='osk' data-states='default shift rightalt rightalt-shift'></div>
