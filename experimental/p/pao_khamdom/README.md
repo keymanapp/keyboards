@@ -1,4 +1,4 @@
-# Khamdom Pa-O (Experimental) — Keyman Keyboard
+# Pa-O — Keyman Keyboard
 
 Experimental Gboard-style keyboard (`pao_khamdom`) for Khamdom Pa-O script on desktop, web, iOS, and Android, built with Keyman 18 (`kmc`).
 

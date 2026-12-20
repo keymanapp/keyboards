@@ -1,6 +1,7 @@
-# Khamdom Pa-O (Experimental) Change History
+# Pa-O Change History
 
-## 1.0.1 (2026-12-17)
+## 1.0.1 (2026-12-21)
+* Updated display name to `Pa-O`.
 * Fixed leading `ေ` (`U+1031`) reordering across stacked consonants (`ေ + C1 + ္ + C2`, e.g. `ပ္လေ`) on mobile touch.
 * Fixed reverse-order medial combinations after leading `ေ` (`ကြွေ`, `လျှေ`, `မျွေ`, `ကြွှေ`) on mobile touch.
 * Updated interim Pa-O digit placeholders for 1, 2, 5, 7, 8, and 9 (`U+11014`, `U+1102D`, `U+146F`, `U+14A3`, `U+14AA`, `U+154A`).
