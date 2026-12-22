@@ -1,0 +1,89 @@
+﻿c ============================================================================
+c Keyboard:    Gonja ƐBI Traditional Numerals
+c File:        gonja_ebi_numerals.kmn
+c Description: Compositional keyboard for Gonja Ɛbi traditional numerals (1-120)
+c              and higher place values (100 - 100,000) using Unicode PUA.
+c ============================================================================
+
+store(&VERSION) '15.0'
+store(&NAME) 'Gonja Ɛbi Numerals'
+store(&COPYRIGHT) '© Gonja Heritage & Education'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'any'
+c store(&VISUALKEYBOARD) 'gonja_ebi_numerals.kvks'
+store(&LAYOUTFILE) 'gonja_ebi_numerals.keyman-touch-layout'
+
+begin Unicode > use(main)
+
+store(UnitKeys) '1' '2' '3' '4' '5' '6' '7' '8' '9'
+store(Tens10_19) U+E011 U+E012 U+E013 U+E014 U+E015 U+E016 U+E017 U+E018 U+E019
+store(Tens20_29) U+E021 U+E022 U+E023 U+E024 U+E025 U+E026 U+E027 U+E028 U+E029
+store(Tens30_39) U+E031 U+E032 U+E033 U+E034 U+E035 U+E036 U+E037 U+E038 U+E039
+store(Tens40_49) U+E041 U+E042 U+E043 U+E044 U+E045 U+E046 U+E047 U+E048 U+E049
+store(Tens50_59) U+E051 U+E052 U+E053 U+E054 U+E055 U+E056 U+E057 U+E058 U+E059
+store(Tens60_69) U+E061 U+E062 U+E063 U+E064 U+E065 U+E066 U+E067 U+E068 U+E069
+store(Tens70_79) U+E071 U+E072 U+E073 U+E074 U+E075 U+E076 U+E077 U+E078 U+E079
+store(Tens80_89) U+E081 U+E082 U+E083 U+E084 U+E085 U+E086 U+E087 U+E088 U+E089
+store(Tens90_99) U+E091 U+E092 U+E093 U+E094 U+E095 U+E096 U+E097 U+E098 U+E099
+store(Comp110_119)U+E0B1 U+E0B2 U+E0B3 U+E0B4 U+E0B5 U+E0B6 U+E0B7 U+E0B8 U+E0B9
+store(TenThousands) U+EB01 U+EB02 U+EB03 U+EB04 U+EB05 U+EB06 U+EB07 U+EB08 U+EB09 U+EB10
+store(TenThouKeys) [RALT K_Q] [RALT K_W] [RALT K_E] [RALT K_R] [RALT K_T] [RALT K_Y] [RALT K_U] [RALT K_I] [RALT K_O] [RALT K_P]
+
+group(main) using keys
+
+U+E100 + '0' > U+E0B0
+U+E0B0 + any(UnitKeys) > index(Comp110_119, 2)
+
+U+E010 + any(UnitKeys) > index(Tens10_19, 2)
+U+E020 + any(UnitKeys) > index(Tens20_29, 2)
+U+E030 + any(UnitKeys) > index(Tens30_39, 2)
+U+E040 + any(UnitKeys) > index(Tens40_49, 2)
+U+E050 + any(UnitKeys) > index(Tens50_59, 2)
+U+E060 + any(UnitKeys) > index(Tens60_69, 2)
+U+E070 + any(UnitKeys) > index(Tens70_79, 2)
+U+E080 + any(UnitKeys) > index(Tens80_89, 2)
+U+E090 + any(UnitKeys) > index(Tens90_99, 2)
+
++ '1' > U+E001
++ '2' > U+E002
++ '3' > U+E003
++ '4' > U+E004
++ '5' > U+E005
++ '6' > U+E006
++ '7' > U+E007
++ '8' > U+E008
++ '9' > U+E009
++ '0' > U+E010
+
++ [SHIFT K_1] > U+E100
++ [SHIFT K_2] > U+E020
++ [SHIFT K_3] > U+E030
++ [SHIFT K_4] > U+E040
++ [SHIFT K_5] > U+E050
++ [SHIFT K_6] > U+E060
++ [SHIFT K_7] > U+E070
++ [SHIFT K_8] > U+E080
++ [SHIFT K_9] > U+E090
++ [SHIFT K_0] > U+E0C0
+
++ [RALT K_1] > U+E100
++ [RALT K_2] > U+E200
++ [RALT K_3] > U+E300
++ [RALT K_4] > U+E400
++ [RALT K_5] > U+E500
++ [RALT K_6] > U+E600
++ [RALT K_7] > U+E700
++ [RALT K_8] > U+E800
++ [RALT K_9] > U+E900
+
++ [SHIFT RALT K_1] > U+EA01
++ [SHIFT RALT K_2] > U+EA02
++ [SHIFT RALT K_3] > U+EA03
++ [SHIFT RALT K_4] > U+EA04
++ [SHIFT RALT K_5] > U+EA05
++ [SHIFT RALT K_6] > U+EA06
++ [SHIFT RALT K_7] > U+EA07
++ [SHIFT RALT K_8] > U+EA08
++ [SHIFT RALT K_9] > U+EA09
+
++ any(TenThouKeys) > index(TenThousands, 1)
