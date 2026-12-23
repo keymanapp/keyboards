@@ -1,0 +1,301 @@
+﻿c Mantra Svara: Latin (IAST) transliteration with Vedic svaras.
+c
+c The transliteration rules follow the typing logic of the "Transliteration [US]"
+c keyboard of The Heidelberg Input Solution. The svara rules are additions.
+c Svara definitions: Vaisnava Sukta Manjari, "Vedic Pronunciation & Intonation".
+
+store(&VERSION) '14.0'
+store(&NAME) 'Mantra Svara (Latin)'
+store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
+store(&KEYBOARDVERSION) '1.5.0'
+store(&TARGETS) 'desktop web'
+store(&BITMAP) 'mantra_svara.ico'
+store(&VISUALKEYBOARD) 'mantra_svara.kvks'
+
+begin Unicode > use(main)
+
+c ---------------------------------------------------------------- key stores --
+
+c Letters, written so that Caps Lock behaves normally.
+store(kLow)  [NCAPS K_A] [NCAPS K_B] [NCAPS K_C] [NCAPS K_D] [NCAPS K_E] [NCAPS K_F] [NCAPS K_G] [NCAPS K_H] [NCAPS K_I] \
+             [NCAPS K_J] [NCAPS K_K] [NCAPS K_L] [NCAPS K_M] [NCAPS K_N] [NCAPS K_O] [NCAPS K_P] [NCAPS K_Q] [NCAPS K_R] \
+             [NCAPS K_S] [NCAPS K_T] [NCAPS K_U] [NCAPS K_V] [NCAPS K_W] [NCAPS K_X] [NCAPS K_Y] [NCAPS K_Z] \
+             [CAPS SHIFT K_A] [CAPS SHIFT K_B] [CAPS SHIFT K_C] [CAPS SHIFT K_D] [CAPS SHIFT K_E] [CAPS SHIFT K_F] [CAPS SHIFT K_G] [CAPS SHIFT K_H] [CAPS SHIFT K_I] \
+             [CAPS SHIFT K_J] [CAPS SHIFT K_K] [CAPS SHIFT K_L] [CAPS SHIFT K_M] [CAPS SHIFT K_N] [CAPS SHIFT K_O] [CAPS SHIFT K_P] [CAPS SHIFT K_Q] [CAPS SHIFT K_R] \
+             [CAPS SHIFT K_S] [CAPS SHIFT K_T] [CAPS SHIFT K_U] [CAPS SHIFT K_V] [CAPS SHIFT K_W] [CAPS SHIFT K_X] [CAPS SHIFT K_Y] [CAPS SHIFT K_Z]
+store(cLow)  'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz'
+store(kUp)   [NCAPS SHIFT K_A] [NCAPS SHIFT K_B] [NCAPS SHIFT K_C] [NCAPS SHIFT K_D] [NCAPS SHIFT K_E] [NCAPS SHIFT K_F] [NCAPS SHIFT K_G] [NCAPS SHIFT K_H] [NCAPS SHIFT K_I] \
+             [NCAPS SHIFT K_J] [NCAPS SHIFT K_K] [NCAPS SHIFT K_L] [NCAPS SHIFT K_M] [NCAPS SHIFT K_N] [NCAPS SHIFT K_O] [NCAPS SHIFT K_P] [NCAPS SHIFT K_Q] [NCAPS SHIFT K_R] \
+             [NCAPS SHIFT K_S] [NCAPS SHIFT K_T] [NCAPS SHIFT K_U] [NCAPS SHIFT K_V] [NCAPS SHIFT K_W] [NCAPS SHIFT K_X] [NCAPS SHIFT K_Y] [NCAPS SHIFT K_Z] \
+             [CAPS K_A] [CAPS K_B] [CAPS K_C] [CAPS K_D] [CAPS K_E] [CAPS K_F] [CAPS K_G] [CAPS K_H] [CAPS K_I] \
+             [CAPS K_J] [CAPS K_K] [CAPS K_L] [CAPS K_M] [CAPS K_N] [CAPS K_O] [CAPS K_P] [CAPS K_Q] [CAPS K_R] \
+             [CAPS K_S] [CAPS K_T] [CAPS K_U] [CAPS K_V] [CAPS K_W] [CAPS K_X] [CAPS K_Y] [CAPS K_Z]
+store(cUp)   'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+store(kSym)  [K_BKQUOTE] [K_1] [K_2] [K_3] [K_4] [K_5] [K_6] [K_7] [K_8] [K_9] [K_0] [K_HYPHEN] [K_EQUAL] \
+             [K_LBRKT] [K_RBRKT] [K_BKSLASH] [K_COLON] [K_QUOTE] [K_COMMA] [K_PERIOD] [K_SLASH] \
+             [SHIFT K_BKQUOTE] [SHIFT K_1] [SHIFT K_2] [SHIFT K_3] [SHIFT K_4] [SHIFT K_5] [SHIFT K_6] \
+             [SHIFT K_7] [SHIFT K_8] [SHIFT K_9] [SHIFT K_0] [SHIFT K_HYPHEN] [SHIFT K_EQUAL] \
+             [SHIFT K_LBRKT] [SHIFT K_RBRKT] [SHIFT K_BKSLASH] [SHIFT K_COLON] [SHIFT K_QUOTE] \
+             [SHIFT K_COMMA] [SHIFT K_PERIOD] [SHIFT K_SLASH]
+store(cSym)  '`1234567890-=[]\;' "'" ',./~!@#$%^&*()_+{}|:"<>?'
+
+c The numeric keypad types the same characters as the main keys, so that a svara,
+c a kampa or a note number can be typed there too.
+store(kNum)  [K_NPSLASH] [K_NPSTAR] [K_NPMINUS] [K_NPPLUS] \
+             [SHIFT K_NPSLASH] [SHIFT K_NPSTAR] [SHIFT K_NPMINUS] [SHIFT K_NPPLUS] \
+             [K_NP0] [K_NP1] [K_NP2] [K_NP3] [K_NP4] [K_NP5] [K_NP6] [K_NP7] [K_NP8] [K_NP9]
+store(cNum)  '/*-+/*-+0123456789'
+
+c -------------------------------------------------------------- svara stores --
+
+c Vowels that have precomposed forms with circumflex and caron.
+c The short vowels come first, so sV, sVu and sVa are prefixes of V, Vu and Va.
+store(V)     'aiuAIUeoEO'
+store(Vu)    'âîûÂÎÛêôÊÔ'
+store(Va)    'ǎǐǔǍǏǓěǒĚǑ'
+store(sV)    'aiuAIU'
+store(sVu)   'âîûÂÎÛ'
+store(sVa)   'ǎǐǔǍǏǓ'
+
+c Everything else that carries a svara: the mark stays a combining character.
+c U+0310 is the candrabindu of m̐, U+0303 the tilde of a nasal vowel.
+store(X)     'ṛḷṚḶāīūṝḹĕŏĀĪŪṜḸĔŎḥṁṃmnḤṀṂMN' U+0310 U+0303
+store(sX)    'ṛḷṚḶ'
+
+c ------------------------------------------------------------ Alt key stores --
+
+store(kAltC) [NCAPS RALT SHIFT K_C] [CAPS RALT SHIFT K_C]
+store(kAltM) [NCAPS RALT K_M] [CAPS RALT K_M] [NCAPS RALT K_N] [CAPS RALT K_N]
+store(kAltO) [NCAPS RALT K_O] [CAPS RALT K_O] [NCAPS RALT SHIFT K_O] [CAPS RALT SHIFT K_O]
+store(kAltU) [NCAPS RALT K_U] [CAPS RALT K_U] [NCAPS RALT SHIFT K_U] [CAPS RALT SHIFT K_U]
+store(kAltV) [NCAPS RALT K_V] [CAPS RALT K_V] [NCAPS RALT SHIFT K_V] [CAPS RALT SHIFT K_V]
+store(kAlt1) [RALT K_1] [RALT SHIFT K_1]
+store(kAlt6) [RALT K_6] [RALT SHIFT K_6]
+store(kAltHyphen) [RALT K_HYPHEN] [RALT SHIFT K_HYPHEN]
+store(kAltColon)  [RALT K_COLON] [RALT SHIFT K_COLON]
+store(kAltSlash)  [RALT K_SLASH] [RALT SHIFT K_SLASH]
+
+c ----------------------------------------------------------- transliteration --
+
+store(dotK)   'rRlLmMhHtTdDnNsSeEoO'
+store(dotC)   'ṛṚḷḶṃṂḥḤṭṬḍḌṇṆṣṢĕĔŏŎ'
+store(accent) '`´'
+store(accK)   'mMnNsS'
+store(accC)   'ṁṀṅṄśŚ'
+store(lineK)  'lLgGrRdDjJ'
+store(lineC)  'ḻḺġĠṟṞṟṞzZ'
+
+c Characters that show that a following "OM" is part of a longer word.
+store(inWord) 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ' \
+              'āīūṛṝḷḹṃṁḥṅñṭḍṇśṣĀĪŪṚṜḶḸṂṀḤṄÑṬḌṆŚṢâîûêôǎǐǔěǒÂÎÛÊÔǍǏǓĚǑ' \
+              U+0302 U+030C U+030D U+0303 U+0310
+
+c Gāna note numbers, and what they may follow
+store(digit)  '0123456789'
+store(raised) '⁰¹²³⁴⁵⁶⁷⁸⁹'
+store(noted)  outs(inWord) 'ĕŏĔŎḻḺṟṞġĠŋŊª' U+0331 U+0332
+
+c ========================================================================== --
+
+group(main) using keys
+
++ any(kLow) > index(cLow,1) use(compose)
++ any(kUp)  > index(cUp,1)  use(compose)
++ any(kSym) > index(cSym,1) use(compose)
++ any(kNum) > index(cNum,1) use(compose)
+
+c Backspace takes off the svara first and leaves the letter in place.
+any(Vu) U+0302        + [K_BKSP] > index(V,1)
+any(Vu)               + [K_BKSP] > index(V,1)
+any(Va) U+030C        + [K_BKSP] > index(V,1)
+any(Va)               + [K_BKSP] > index(V,1)
+any(sV) U+030D        + [K_BKSP] > index(sV,1)
+any(X) U+0302 U+0302  + [K_BKSP] > index(X,1)
+any(X) U+0302         + [K_BKSP] > index(X,1)
+any(X) U+030C U+030C  + [K_BKSP] > index(X,1)
+any(X) U+030C         + [K_BKSP] > index(X,1)
+any(sX) U+030D        + [K_BKSP] > index(sX,1)
+'1' U+0331 U+030D     + [K_BKSP] > '1'
+'3' U+0331 U+030D     + [K_BKSP] > '3'
+
+c Right Alt + key: a combining accent on whatever character comes before.
+         + [RALT K_BKQUOTE]       > U+0300
+         + [RALT SHIFT K_BKQUOTE] > U+0303
+         + any(kAltSlash)         > U+0301
+U+0301   + any(kAltSlash)         > U+030B
+         + any(kAlt6)             > U+0302
+         + any(kAltHyphen)        > U+0304
+U+0304   + any(kAltHyphen)        > U+0331
+         + any(kAltU)             > U+0306
+U+0306   + any(kAltU)             > U+032E
+         + any(kAltM)             > U+0307
+         + any(kAltColon)         > U+0308
+U+0308   + any(kAltColon)         > U+0324
+         + any(kAltO)             > U+030A
+U+030A   + any(kAltO)             > U+0325
+         + any(kAltV)             > U+030C
+         + any(kAltC)             > U+0310
+         + any(kAlt1)             > U+030D
+         + [RALT K_PERIOD]        > U+0323
+         + [RALT K_COMMA]         > U+0327
+         + [RALT SHIFT K_9]       > U+0328
+         + [RALT K_9]             > U+02BF
+         + [RALT K_0]             > U+02BE
+
+c Right Alt + \: danda after any character, the same as on the Cyrillic keyboards.
+         + [RALT K_BKSLASH]       > '।'
+'।'      + [RALT K_BKSLASH]       > '॥'
+
+c ========================================================================== --
+
+group(compose)
+
+c --- Svaras: type the letter, then the svara key. One press more than the
+c     marks on offer gives the plain letter and the plain character.
+
+c /  udātta (â);  //  dīrgha-udātta (â̂);  ///  a/
+any(V) '/'                > index(Vu,1)
+any(Vu) '/'               > index(Vu,1) U+0302
+any(Vu) U+0302 '/'        > index(V,1) '/'
+any(Va) '/'               > index(Vu,1)
+any(Va) U+030C '/'        > index(Vu,1)
+any(sV) U+030D '/'        > index(sVu,1)
+any(X) '/'                > index(X,1) U+0302
+any(X) U+0302 '/'         > index(X,1) U+0302 U+0302
+any(X) U+0302 U+0302 '/'  > index(X,1) '/'
+any(X) U+030C '/'         > index(X,1) U+0302
+any(X) U+030C U+030C '/'  > index(X,1) U+0302
+any(sX) U+030D '/'        > index(sX,1) U+0302
+
+c \  anudātta (ǎ);  \\  atinīca (ǎ̌);  \\\  a\
+any(V) '\'                > index(Va,1)
+any(Va) '\'               > index(Va,1) U+030C
+any(Va) U+030C '\'        > index(V,1) '\'
+any(Vu) '\'               > index(Va,1)
+any(Vu) U+0302 '\'        > index(Va,1)
+any(sV) U+030D '\'        > index(sVa,1)
+any(X) '\'                > index(X,1) U+030C
+any(X) U+030C '\'         > index(X,1) U+030C U+030C
+any(X) U+030C U+030C '\'  > index(X,1) '\'
+any(X) U+0302 '\'         > index(X,1) U+030C
+any(X) U+0302 U+0302 '\'  > index(X,1) U+030C
+any(sX) U+030D '\'        > index(sX,1) U+030C
+
+c !  pracaya (a̍), on short vowels only;  !!  a!
+any(sV) '!'               > index(sV,1) U+030D
+any(sV) U+030D '!'        > index(sV,1) '!'
+any(sVu) '!'              > index(sV,1) U+030D
+any(sVu) U+0302 '!'       > index(sV,1) U+030D
+any(sVa) '!'              > index(sV,1) U+030D
+any(sVa) U+030C '!'       > index(sV,1) U+030D
+any(sX) '!'               > index(sX,1) U+030D
+any(sX) U+030D '!'        > index(sX,1) '!'
+any(sX) U+0302 '!'        > index(sX,1) U+030D
+any(sX) U+0302 U+0302 '!' > index(sX,1) U+030D
+any(sX) U+030C '!'        > index(sX,1) U+030D
+any(sX) U+030C U+030C '!' > index(sX,1) U+030D
+
+c Kampa: the digit 1 or 3, then the anudātta key.
+'1\'                      > '1' U+0331 U+030D
+'3\'                      > '3' U+0331 U+030D
+'1' U+0331 U+030D '\'     > '1\'
+'3' U+0331 U+030D '\'     > '3\'
+
+c --- Dandas and om
+'|'  > '।'
+'।|' > '॥'
+'॥|' > '|'
+c The \ key gives the danda too, where there is no letter for a svara (after a space)
+'\'  > '।'
+'।\' > '॥'
+'॥\' > '\'
+nul 'OM'            > 'ॐ'
+notany(inWord) 'OM' > context(1) 'ॐ'
+'ॐM'                > 'OM'
+
+c --- Long vowels. A third press, or "+" between them, gives two short vowels.
+'aa' > 'ā'
+'Aa' > 'Ā'
+'AA' > 'Ā'
+'ii' > 'ī'
+'Ii' > 'Ī'
+'II' > 'Ī'
+'uu' > 'ū'
+'Uu' > 'Ū'
+'UU' > 'Ū'
+'ṛr' > 'ṝ'
+'Ṛr' > 'Ṝ'
+'ṚR' > 'Ṝ'
+'ḷl' > 'ḹ'
+'Ḷl' > 'Ḹ'
+'ḶL' > 'Ḹ'
+'āa' > 'aa'
+'Āa' > 'Aa'
+'ĀA' > 'AA'
+'īi' > 'ii'
+'Īi' > 'Ii'
+'ĪI' > 'II'
+'ūu' > 'uu'
+'Ūu' > 'Uu'
+'ŪU' > 'UU'
+'a+a' > 'aa'
+'i+i' > 'ii'
+'u+u' > 'uu'
+
+c --- Diacritics: type the sign, then the letter (".+e" for a full stop and e)
+'.' any(dotK)           > index(dotC,2)
+'.+' any(dotK)          > '.' index(dotK,3)
+any(accent) any(accK)   > index(accC,2)
+'~n' > 'ñ'
+'~N' > 'Ñ'
+'~m' > 'm' U+0310
+'~M' > 'M' U+0310
+'``' > "'"
+'_' any(lineK)          > index(lineC,2)
+'_k' > 'k' U+0332
+'_K' > 'K' U+0332
+'k' U+0332 'h' > 'k' U+0332 'h' U+0332
+'K' U+0332 'h' > 'K' U+0332 'h' U+0332
+'n+g' > 'ŋ'
+'N+g' > 'Ŋ'
+'N+G' > 'Ŋ'
+'*a'  > 'ª'
+
+c --- Gāna: the note number printed above a letter is typed after it and comes out
+c     raised: o*4, aa*20. With "+" the star or the next digit stays plain.
+any(noted) '*' any(digit)  > context(1) index(raised,3)
+any(raised) any(digit)     > context(1) index(raised,2)
+any(noted) '*+' any(digit) > context(1) '*' index(digit,4)
+any(raised) '+' any(digit) > context(1) index(digit,3)
+
+c --- Gāna: the line printed above several letters. "*(" before the first letter
+c     under it and "*)" after the last give ˹ and ˺, and the Mantra Svara font
+c     draws the line between them. "*(" works after a letter, a note number or a
+c     space and at the start of the text, so that 5*(2+3) stays as typed.
+c     With "+" the star stays plain.
+any(noted) '*('  > context(1) U+02F9
+any(raised) '*(' > context(1) U+02F9
+' *('    > ' ' U+02F9
+nul '*(' > U+02F9
+'*)'     > U+02FA
+'*+('    > '*('
+'*+)'    > '*)'
+
+c --- Candrabindu and tilde on the letter before
+'^^' > U+0310
+'~~' > U+0303
+
+c --- Typographic quotes and dashes: press the key again to move on
+"''"  > '‘'
+"‘'"  > '’'
+"’'"  > '‚'
+'""'  > '“'
+'“"'  > '”'
+'”"'  > '„'
+'--'  > '–'
+'–-'  > '—'
+'<<'  > '‹'
+'‹<'  > '«'
+'>>'  > '›'
+'›>'  > '»'
