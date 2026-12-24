@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <title>Mantra Svara (Latin)</title>
 <style>
-  body { font: 16px/1.5 "Gentium Plus", "Charis SIL", "Noto Serif", "Palatino Linotype", serif; max-width: 46em; margin: 2em auto; padding: 0 1em; color: #222; background: #fff; }
+  @font-face { font-family: "Mantra Svara Devanagari"; src: local("Mantra Svara Devanagari"), url("MantraSvaraDevanagari-Regular.ttf"), url("../fonts/MantraSvaraDevanagari-Regular.ttf"); }
+  @font-face { font-family: "Mantra Svara Devanagari"; font-weight: bold; src: local("Mantra Svara Devanagari Bold"), url("MantraSvaraDevanagari-Bold.ttf"), url("../fonts/MantraSvaraDevanagari-Bold.ttf"); }
+  @font-face { font-family: "Mantra Svara Bengali"; src: local("Mantra Svara Bengali"), url("MantraSvaraBengali-Regular.ttf"), url("../fonts/MantraSvaraBengali-Regular.ttf"); }
+  @font-face { font-family: "Mantra Svara Bengali"; font-weight: bold; src: local("Mantra Svara Bengali Bold"), url("MantraSvaraBengali-Bold.ttf"), url("../fonts/MantraSvaraBengali-Bold.ttf"); }
+  body { font: 16px/1.5 "Gentium Plus", "Charis SIL", "Noto Serif", "Palatino Linotype", "Mantra Svara Devanagari", "Mantra Svara Bengali", serif; max-width: 46em; margin: 2em auto; padding: 0 1em; color: #222; background: #fff; }
   h1, h2, h3 { color: #7a4a3c; line-height: 1.2; }
   h2 { margin-top: 1.8em; }
   table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; }
