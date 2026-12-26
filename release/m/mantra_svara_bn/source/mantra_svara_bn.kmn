@@ -1,0 +1,378 @@
+﻿c Mantra Svara (Bengali): Sanskrit in Bengali letters with the svara marks of the transliteration.
+c
+c The keys are those of the Latin keyboard mantra_svara: what is typed there as
+c transliteration comes out here in Bengali script. A consonant is typed without
+c its vowel, as in transliteration: k gives ক্, ka gives ক, kaa gives কা.
+c The svara keys are the same characters: / \ !
+
+store(&VERSION) '14.0'
+store(&NAME) 'Mantra Svara (Bengali)'
+store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
+store(&KEYBOARDVERSION) '1.8.0'
+store(&TARGETS) 'any'
+store(&BITMAP) 'mantra_svara_bn.ico'
+store(&VISUALKEYBOARD) 'mantra_svara_bn.kvks'
+store(&LAYOUTFILE) 'mantra_svara_bn.keyman-touch-layout'
+
+begin Unicode > use(main)
+
+c ---------------------------------------------------------------- key stores --
+
+c Letters. Bengali has no capitals, so both stores give the small letters;
+c the capitals O and M are needed only for om.
+store(kLow)  [NCAPS K_A] [NCAPS K_B] [NCAPS K_C] [NCAPS K_D] [NCAPS K_E] [NCAPS K_F] [NCAPS K_G] [NCAPS K_H] [NCAPS K_I] \
+             [NCAPS K_J] [NCAPS K_K] [NCAPS K_L] [NCAPS K_M] [NCAPS K_N] [NCAPS K_O] [NCAPS K_P] [NCAPS K_Q] [NCAPS K_R] \
+             [NCAPS K_S] [NCAPS K_T] [NCAPS K_U] [NCAPS K_V] [NCAPS K_W] [NCAPS K_X] [NCAPS K_Y] [NCAPS K_Z] \
+             [CAPS SHIFT K_A] [CAPS SHIFT K_B] [CAPS SHIFT K_C] [CAPS SHIFT K_D] [CAPS SHIFT K_E] [CAPS SHIFT K_F] [CAPS SHIFT K_G] [CAPS SHIFT K_H] [CAPS SHIFT K_I] \
+             [CAPS SHIFT K_J] [CAPS SHIFT K_K] [CAPS SHIFT K_L] [CAPS SHIFT K_M] [CAPS SHIFT K_N] [CAPS SHIFT K_O] [CAPS SHIFT K_P] [CAPS SHIFT K_Q] [CAPS SHIFT K_R] \
+             [CAPS SHIFT K_S] [CAPS SHIFT K_T] [CAPS SHIFT K_U] [CAPS SHIFT K_V] [CAPS SHIFT K_W] [CAPS SHIFT K_X] [CAPS SHIFT K_Y] [CAPS SHIFT K_Z]
+store(cLow)  'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz'
+store(kUp)   [NCAPS SHIFT K_A] [NCAPS SHIFT K_B] [NCAPS SHIFT K_C] [NCAPS SHIFT K_D] [NCAPS SHIFT K_E] [NCAPS SHIFT K_F] [NCAPS SHIFT K_G] [NCAPS SHIFT K_H] [NCAPS SHIFT K_I] \
+             [NCAPS SHIFT K_J] [NCAPS SHIFT K_K] [NCAPS SHIFT K_L] [NCAPS SHIFT K_M] [NCAPS SHIFT K_N] [NCAPS SHIFT K_O] [NCAPS SHIFT K_P] [NCAPS SHIFT K_Q] [NCAPS SHIFT K_R] \
+             [NCAPS SHIFT K_S] [NCAPS SHIFT K_T] [NCAPS SHIFT K_U] [NCAPS SHIFT K_V] [NCAPS SHIFT K_W] [NCAPS SHIFT K_X] [NCAPS SHIFT K_Y] [NCAPS SHIFT K_Z] \
+             [CAPS K_A] [CAPS K_B] [CAPS K_C] [CAPS K_D] [CAPS K_E] [CAPS K_F] [CAPS K_G] [CAPS K_H] [CAPS K_I] \
+             [CAPS K_J] [CAPS K_K] [CAPS K_L] [CAPS K_M] [CAPS K_N] [CAPS K_O] [CAPS K_P] [CAPS K_Q] [CAPS K_R] \
+             [CAPS K_S] [CAPS K_T] [CAPS K_U] [CAPS K_V] [CAPS K_W] [CAPS K_X] [CAPS K_Y] [CAPS K_Z]
+
+store(kSym)  [K_BKQUOTE] [K_1] [K_2] [K_3] [K_4] [K_5] [K_6] [K_7] [K_8] [K_9] [K_0] [K_HYPHEN] [K_EQUAL] \
+             [K_LBRKT] [K_RBRKT] [K_BKSLASH] [K_COLON] [K_QUOTE] [K_COMMA] [K_PERIOD] [K_SLASH] \
+             [SHIFT K_BKQUOTE] [SHIFT K_1] [SHIFT K_2] [SHIFT K_3] [SHIFT K_4] [SHIFT K_5] [SHIFT K_6] \
+             [SHIFT K_7] [SHIFT K_8] [SHIFT K_9] [SHIFT K_0] [SHIFT K_HYPHEN] [SHIFT K_EQUAL] \
+             [SHIFT K_LBRKT] [SHIFT K_RBRKT] [SHIFT K_BKSLASH] [SHIFT K_COLON] [SHIFT K_QUOTE] \
+             [SHIFT K_COMMA] [SHIFT K_PERIOD] [SHIFT K_SLASH]
+store(cSym)  '`1234567890-=[]\;' "'" ',./~!@#$%^&*()_+{}|:"<>?'
+
+c The numeric keypad types the same characters as the main keys, so that a svara,
+c a kampa or a note number can be typed there too.
+store(kNum)  [K_NPSLASH] [K_NPSTAR] [K_NPMINUS] [K_NPPLUS] \
+             [SHIFT K_NPSLASH] [SHIFT K_NPSTAR] [SHIFT K_NPMINUS] [SHIFT K_NPPLUS] \
+             [K_NP0] [K_NP1] [K_NP2] [K_NP3] [K_NP4] [K_NP5] [K_NP6] [K_NP7] [K_NP8] [K_NP9]
+store(cNum)  '/*-+/*-+0123456789'
+
+store(kCapM) [NCAPS SHIFT K_M] [CAPS K_M]
+store(kAltDigit) [RALT K_0] [RALT K_1] [RALT K_2] [RALT K_3] [RALT K_4] [RALT K_5] [RALT K_6] [RALT K_7] [RALT K_8] [RALT K_9]
+
+c ------------------------------------------------------------- letter stores --
+
+c The signs are written as numbers: U+09CD virama, U+09BC nukta, U+0982 anusvāra,
+c U+0983 visarga, U+0981 candrabindu.
+c The svaras are the marks of the transliteration: U+0302 udātta, U+030C anudātta,
+c U+030D pracaya; U+0331 and U+030D make a kampa digit.
+c Vowel signs: U+09BE ā, U+09BF i, U+09C0 ī, U+09C1 u, U+09C2 ū, U+09C3 ṛ, U+09C4 ṝ, U+09E2 ḷ, U+09E3 ḹ,
+c U+09C7 e, U+09C8 ai, U+09CB o, U+09CC au.
+
+store(vowel) 'অআইঈউঊঋৠঌৡএঐওঔ'
+store(cons)  'কখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ'
+c The end of a consonant: the letter itself or its nukta
+store(consE) outs(cons) U+09BC
+store(matra) U+09BE U+09BF U+09C0 U+09C1 U+09C2 U+09C3 U+09C4 U+09E2 U+09E3 U+09C7 U+09C8 U+09CB U+09CC
+store(mod)   U+0982 U+0983 U+0981
+
+c Plain consonants and their keys
+store(cK)    'kgcjdnpbmyrlvshw'
+store(cC)    'কগচজদনপবমযরলবসহব'
+c Aspirates: the consonant, then h
+store(aspK)  'কগচজটডদপব'
+store(aspC)  'খঘছঝঠঢধফভ'
+c Retroflex consonants: a full stop, then the letter
+store(dotK)  'tdns'
+store(dotC)  'টডণষ'
+c The same keys after ".+": a full stop, then the plain letter
+store(pK)    'rlmhdns'
+store(pC)    'রলমহদনস'
+
+c -------------------------------------------------------------- svara stores --
+
+c What carries a svara: a vowel, a consonant with its a, a vowel sign, and
+c anusvāra, visarga and candrabindu. ম্ and ন্ carry one too, as m and n do on the
+c Latin keyboard (see the rules).
+store(X)     outs(vowel) outs(consE) outs(matra) outs(mod)
+c Short vowels, which may carry pracaya: a consonant alone has a short a
+store(sV)    'অইউঋঌ' outs(consE) U+09BF U+09C1 U+09C3 U+09E2
+store(mn)    'মন'
+store(svara) U+0302 U+030C U+030D
+c Kampa digits
+store(kd)    '১৩'
+
+c Characters that show that a following "OM" is part of a longer word.
+store(inWord) outs(vowel) outs(cons) outs(matra) outs(mod) outs(svara) U+09CD U+09BC 'ৎ'
+
+c Digits, and gāna note numbers with what they may follow
+store(digit)  '0123456789'
+store(nDigit) '০১২৩৪৫৬৭৮৯'
+store(raised) '⁰¹²³⁴⁵⁶⁷⁸⁹'
+store(noted)  outs(inWord)
+
+c ========================================================================== --
+
+group(main) using keys
+
+c Om: capital O and capital M at the start of a word. A third M gives the letters.
+nul 'ও' + any(kCapM)            > 'ও' U+0981
+notany(inWord) 'ও' + any(kCapM) > context(1) 'ও' U+0981
+'ও' U+0981 + any(kCapM)         > 'ওম' U+09CD
+
++ any(kLow) > index(cLow,1) use(compose)
++ any(kUp)  > index(cLow,1) use(compose)
++ any(kSym) > index(cSym,1) use(compose)
++ any(kNum) > index(cNum,1) use(compose)
+
+c Backspace takes off the svara first and leaves the letter in place.
+any(kd) U+0331 U+030D  + [K_BKSP] > context(1)
+U+0302 U+0302          + [K_BKSP] > nul
+U+030C U+030C          + [K_BKSP] > nul
+any(svara)             + [K_BKSP] > nul
+
+c The next press deletes a consonant together with its virama and nukta.
+any(cons) U+09BC U+09CD + [K_BKSP] > nul
+any(cons) U+09CD        + [K_BKSP] > nul
+any(cons) U+09BC        + [K_BKSP] > nul
+
+c Backspace on the second letter of a conjunct with ত gives ৎ back
+'ত' U+09CD any(cons) U+09BC U+09CD + [K_BKSP] > 'ৎ'
+'ত' U+09CD any(cons) U+09CD        + [K_BKSP] > 'ৎ'
+'ত' U+09CD 'ৎ'                     + [K_BKSP] > 'ৎ'
+'ত' U+09CD any(cons) U+09BC        + [K_BKSP] > 'ৎ'
+'ত' U+09CD any(cons)               + [K_BKSP] > 'ৎ'
+
+c Right Alt + digit: the Latin digit. The digit keys alone give Bengali digits.
++ any(kAltDigit) > index(digit,1)
+
+c Right Alt + \: danda after any character, the same as on the other keyboards.
+         + [RALT K_BKSLASH]       > '।'
+'।'      + [RALT K_BKSLASH]       > '॥'
+
+c ========================================================================== --
+
+group(compose)
+
+c --- Svaras: type the syllable, then the svara key. The marks are those of the
+c     transliteration. One press more than the marks on offer gives the plain character.
+
+c /  udātta (U+0302);  //  dīrgha-udātta (two of them);  ///  plain /
+any(X) '/'                 > context(1) U+0302
+any(mn) U+09CD '/'         > context(1) U+09CD U+0302
+U+0302 '/'                 > U+0302 U+0302
+U+0302 U+0302 '/'          > '/'
+U+030C '/'                 > U+0302
+U+030C U+030C '/'          > U+0302
+U+030D '/'                 > U+0302
+any(kd) U+0331 U+030D '/'  > context(1) U+0331 U+030D '/'
+
+c \  anudātta (U+030C);  \\  atinīca (two of them);  \\\  plain \
+any(X) '\'                 > context(1) U+030C
+any(mn) U+09CD '\'         > context(1) U+09CD U+030C
+U+030C '\'                 > U+030C U+030C
+U+030C U+030C '\'          > '\'
+U+0302 '\'                 > U+030C
+U+0302 U+0302 '\'          > U+030C
+U+030D '\'                 > U+030C
+
+c !  pracaya (U+030D), on short vowels only;  !!  plain !
+any(sV) '!'                > context(1) U+030D
+any(sV) U+030D '!'         > context(1) '!'
+any(sV) U+0302 '!'         > context(1) U+030D
+any(sV) U+0302 U+0302 '!'  > context(1) U+030D
+any(sV) U+030C '!'         > context(1) U+030D
+any(sV) U+030C U+030C '!'  > context(1) U+030D
+
+c Kampa: the digit 1 or 3, then the anudātta key.
+any(kd) '\'               > context(1) U+0331 U+030D
+any(kd) U+0331 U+030D '\' > context(1) '\'
+
+c --- Dandas
+'|'  > '।'
+'।|' > '॥'
+'॥|' > '|'
+c The \ key gives the danda too, where there is nothing to carry a svara
+'\'  > '।'
+'।\' > '॥'
+'॥\' > '\'
+
+c --- Vowels. After a consonant they take its virama away or become its vowel sign.
+any(consE) U+09CD 'a' > context(1)
+any(consE) U+09CD 'i' > context(1) U+09BF
+any(consE) U+09CD 'u' > context(1) U+09C1
+any(consE) U+09CD 'e' > context(1) U+09C7
+any(consE) U+09CD 'o' > context(1) U+09CB
+c aa, ii, uu; ai and au
+any(consE) 'a' > context(1) U+09BE
+any(consE) 'i' > context(1) U+09C8
+any(consE) 'u' > context(1) U+09CC
+U+09BF 'i'  > U+09C0
+U+09C1 'u'  > U+09C2
+'অ' 'a'     > 'আ'
+'ই' 'i'     > 'ঈ'
+'উ' 'u'     > 'ঊ'
+'অ' 'i'     > 'ঐ'
+'অ' 'u'     > 'ঔ'
+c A third press gives two vowels: aaa is a and a, aii is a and ī
+U+09BE 'a'  > 'অ'
+U+09C0 'i'  > U+09BF 'ই'
+U+09C2 'u'  > U+09C1 'উ'
+U+09C8 'i'  > 'ঈ'
+U+09CC 'u'  > 'ঊ'
+'আ' 'a'     > 'অঅ'
+'ঈ' 'i'     > 'ইই'
+'ঊ' 'u'     > 'উউ'
+'ঐ' 'i'     > 'অঈ'
+'ঔ' 'u'     > 'অঊ'
+c "+" between them keeps two vowels apart: a+a, a+i, a+u, i+i, u+u
+any(consE) '+' 'a' > context(1) 'অ'
+any(consE) '+' 'i' > context(1) 'ই'
+any(consE) '+' 'u' > context(1) 'উ'
+'অ+' 'a'    > 'অঅ'
+'অ+' 'i'    > 'অই'
+'অ+' 'u'    > 'অউ'
+U+09BF '+' 'i' > U+09BF 'ই'
+U+09C1 '+' 'u' > U+09C1 'উ'
+'ই+' 'i'    > 'ইই'
+'উ+' 'u'    > 'উউ'
+c ai and au with the svara on the a: na/u
+any(consE) any(svara) 'i'   > context(1) U+09C8 context(2)
+any(consE) any(svara) 'u'   > context(1) U+09CC context(2)
+any(consE) any(svara) any(svara) 'i' > context(1) U+09C8 context(2) context(3)
+any(consE) any(svara) any(svara) 'u' > context(1) U+09CC context(2) context(3)
+'অ' any(svara) 'i'        > 'ঐ' context(2)
+'অ' any(svara) 'u'        > 'ঔ' context(2)
+'অ' any(svara) any(svara) 'i'      > 'ঐ' context(2) context(3)
+'অ' any(svara) any(svara) 'u'      > 'ঔ' context(2) context(3)
+c Anywhere else a vowel is a letter of its own
+'a' > 'অ'
+'i' > 'ই'
+'u' > 'উ'
+'e' > 'এ'
+'o' > 'ও'
+
+c --- A full stop, then the letter: .r .l are vowels, .t .d .n .s consonants,
+c     .m anusvāra, .h visarga. ".+" and the letter give a full stop and the letter.
+any(consE) U+09CD '.' 'r' > context(1) U+09C3
+any(consE) U+09CD '.' 'l' > context(1) U+09E2
+any(consE) U+09CD '.' 'e' > context(1) U+09C7
+any(consE) U+09CD '.' 'o' > context(1) U+09CB
+'.' 'r'      > 'ঋ'
+'.' 'l'      > 'ঌ'
+'.' 'e'      > 'এ'
+'.' 'o'      > 'ও'
+U+09C3 'r' > U+09C4
+U+09E2 'l' > U+09E3
+'ঋ' 'r'      > 'ৠ'
+'ঌ' 'l'      > 'ৡ'
+'.' any(dotK) > index(dotC,2) U+09CD
+'.' 'm'      > U+0982
+'.' 'h'      > U+0983
+'.+' any(pK) > '.' index(pC,3) U+09CD
+'.+' 't'     > '.ৎ'
+'.+' 'e'     > '.এ'
+'.+' 'o'     > '.ও'
+
+c --- Other signs before the letter, as on the Latin keyboard:
+c     `m anusvāra, `n ṅ, `s ś, `y ẏ;  ~n ñ, ~m candrabindu;
+c     _l ḻ, _r and _d ṟ, _g ġ, _j z, _k and _kh k̲ and k̲h̲
+'`' 'm' > U+0982
+'`' 'n' > 'ঙ' U+09CD
+'`' 's' > 'শ' U+09CD
+'`' 'y' > 'য' U+09BC U+09CD
+'~' 'n' > 'ঞ' U+09CD
+'~' 'm' > U+0981
+'_' 'l' > 'ল' U+09BC U+09CD
+'_' 'r' > 'ড' U+09BC U+09CD
+'_' 'd' > 'ড' U+09BC U+09CD
+'_' 'g' > 'গ' U+09BC U+09CD
+'_' 'j' > 'জ' U+09BC U+09CD
+'_' 'k' > 'ক' U+09BC U+09CD
+
+c --- Candrabindu on the syllable before: ^^ or ~~
+'^^' > U+0981
+'~~' > U+0981
+
+c --- Anusvāra, visarga and candrabindu go before the svara of their syllable,
+c     so that na/.h and na.h/ give the same নঃ̂
+any(svara) '.' 'm' > U+0982 context(1)
+any(svara) any(svara) '.' 'm' > U+0982 context(1) context(2)
+any(svara) '`' 'm' > U+0982 context(1)
+any(svara) any(svara) '`' 'm' > U+0982 context(1) context(2)
+any(svara) '.' 'h' > U+0983 context(1)
+any(svara) any(svara) '.' 'h' > U+0983 context(1) context(2)
+any(svara) '~' 'm' > U+0981 context(1)
+any(svara) any(svara) '~' 'm' > U+0981 context(1) context(2)
+any(svara) '^' '^' > U+0981 context(1)
+any(svara) any(svara) '^' '^' > U+0981 context(1) context(2)
+any(svara) '~' '~' > U+0981 context(1)
+any(svara) any(svara) '~' '~' > U+0981 context(1) context(2)
+
+c --- Consonants. Each comes with a virama, which the vowel after it takes away.
+any(aspK) U+09CD 'h'          > index(aspC,1) U+09CD
+'ড' U+09BC U+09CD 'h'      > 'ঢ' U+09BC U+09CD
+'ক' U+09BC U+09CD 'h'      > 'খ' U+09BC U+09CD
+c "+" keeps the two apart: k+h
+any(aspK) U+09CD '+' 'h'      > context(1) U+09CD 'হ' U+09CD
+c ª, the a that is written and not said: kar*anaa
+any(consE) U+09CD '*' 'a'     > context(1)
+any(cK) > index(cC,1) U+09CD
+'f' > 'ফ' U+09BC U+09CD
+'z' > 'জ' U+09BC U+09CD
+'q' > 'ক' U+09BC U+09CD
+'x' > 'ক' U+09CD 'ষ' U+09CD
+
+c --- ৎ: t without a vowel. It becomes ত before a vowel and in the conjuncts
+c     ত্ত ত্থ ত্ন ত্ম ত্য ত্র ত্ব.
+store(tK) 'nmyrvbw'
+store(tC) 'নমযরববব'
+'t' > 'ৎ'
+'ৎ' 'a' > 'ত'
+'ৎ' 'i' > 'ত' U+09BF
+'ৎ' 'u' > 'ত' U+09C1
+'ৎ' 'e' > 'ত' U+09C7
+'ৎ' 'o' > 'ত' U+09CB
+'ৎ' '.' 'r' > 'ত' U+09C3
+'ৎ' '.' 'l' > 'ত' U+09E2
+'ৎ' '.' 'e' > 'ত' U+09C7
+'ৎ' '.' 'o' > 'ত' U+09CB
+'ৎ' '*' 'a' > 'ত'
+'ৎ' 'h' > 'থ' U+09CD
+'ৎ' '+' 'h' > 'ৎহ' U+09CD
+'ৎ' 't' > 'ত' U+09CD 'ৎ'
+'ৎ' any(tK) > 'ত' U+09CD index(tC,2) U+09CD
+c ত্ভ is not a conjunct: tbh
+'ত' U+09CD 'ব' U+09CD 'h' > 'ৎভ' U+09CD
+'ৎ' '`' 'y' > 'ত' U+09CD 'য' U+09BC U+09CD
+
+c --- Avagraha: the ' key, or ` twice
+"'"   > 'ঽ'
+'``'  > 'ঽ'
+
+c --- Gāna: the note number printed above a syllable is typed after it and comes out
+c     raised: o*4, aa*20. With "+" the star or the next digit stays plain.
+any(noted) '*' any(digit)  > context(1) index(raised,3)
+any(raised) any(digit)     > context(1) index(raised,2)
+any(noted) '*+' any(digit) > context(1) '*' index(nDigit,4)
+any(raised) '+' any(digit) > context(1) index(nDigit,3)
+
+c --- Any other digit is a Bengali digit
+any(digit) > index(nDigit,1)
+
+c --- Gāna: the line printed above several syllables. "*(" before the first and
+c     "*)" after the last give ˹ and ˺, as on the Latin keyboard.
+c     With "+" the star stays plain.
+any(noted) '*('  > context(1) U+02F9
+any(raised) '*(' > context(1) U+02F9
+' *('    > ' ' U+02F9
+nul '*(' > U+02F9
+'*)'     > U+02FA
+'*+('    > '*('
+'*+)'    > '*)'
+
+c --- Typographic quotes and dashes: press the key again to move on
+"ঽ'"  > '‘'
+"‘'"  > '’'
+"’'"  > '‚'
+'""'  > '“'
+'“"'  > '”'
+'”"'  > '„'
+'--'  > '–'
+'–-'  > '—'
+'<<'  > '‹'
+'‹<'  > '«'
+'>>'  > '›'
+'›>'  > '»'
