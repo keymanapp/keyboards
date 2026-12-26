@@ -9,6 +9,8 @@
 <p><b>Windows.</b> Install Keyman from keyman.com/windows. Double-click <b>mantra_svara.kmp</b> and click Install. To switch keyboards press left <kbd>Alt</kbd> + <kbd>Shift</kbd>, or click the Keyman icon near the clock. The same icon opens the On Screen Keyboard.</p>
 <p><b>macOS.</b> Install Keyman from keyman.com/mac and allow it in System Settings → Privacy &amp; Security → Accessibility. Double-click <b>mantra_svara.kmp</b> and click Yes. Choose the keyboard in the Input menu, under Keyman. Where this manual says right Alt, use the right <kbd>Option</kbd> key.</p>
 <p><b>Linux.</b> Install Keyman from keyman.com/linux. Run <kbd>km-config</kbd>, click Install and choose <b>mantra_svara.kmp</b>. To switch keyboards press <kbd>Super</kbd> + <kbd>Space</kbd>.</p>
+<p><b>Android, iPhone, iPad.</b> Install Keyman from Google Play or the App Store. Download <b>mantra_svara.kmp</b> to the device and open it with Keyman; or, in the settings of Keyman, choose Install Keyboard or Dictionary (Android) or Install From File (iPhone, iPad). To type in other apps, make Keyman a keyboard of the system. Android: in the Keyman menu choose Get Started → Enable Keyman as system-wide keyboard. iPhone, iPad: Settings → General → Keyboard → Keyboards → Add New Keyboard → Keyman, then switch on Allow Full Access. The globe key switches keyboards; hold it for the list.</p>
+<p><b>On a phone</b> the typing rules are the same; only the keys are placed differently. The letters are where a phone has them. Above them is a row of signs: <kbd>`</kbd> <kbd>~</kbd> <kbd>_</kbd> <kbd>'</kbd> <kbd>-</kbd> <kbd>+</kbd>, the daṇḍa and the three svara keys, marked ◌̂ ◌̌ ◌̍. The <kbd>123</kbd> key opens the digits and the other signs. Shift is for one letter; tap it twice for capitals only.</p>
 
 <h2>Svaras</h2>
 <p>Type the letter first, then the svara key.</p>
@@ -64,7 +66,7 @@
 <p>Capital letters work the same way: <kbd>.S</kbd> → Ṣ, <kbd>`S</kbd> → Ś, <kbd>Aa</kbd> → Ā, <kbd>AA</kbd> → Ā.</p>
 
 <h2>Right Alt: an accent on any letter</h2>
-<p>Type the letter, then hold right Alt and press a key. The keys are named as on a Latin keyboard.</p>
+<p>Type the letter, then hold right Alt and press a key. The keys are named as on a Latin keyboard. On a phone these accents have keys of their own: tap <kbd>123</kbd>, then the key above <kbd>abc</kbd>.</p>
 <table>
 <tr><th>Accent</th><th>Right Alt +</th><th>Accent</th><th>Right Alt +</th></tr>
 <tr><td>circumflex (udātta)</td><td><kbd>6</kbd></td><td>caron (anudātta)</td><td><kbd>V</kbd></td></tr>
