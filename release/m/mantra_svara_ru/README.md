@@ -16,6 +16,8 @@ The optional [Mantra Svara font](https://github.com/popovoleksandr/keyman-mantra
 * Windows
 * macOS
 * Linux
-* Desktop web
+* Web
+* Android
+* iPhone and iPad
 
 Created by Oleksandr Popov (Ananta Rāma dāsa). See [LICENSE.md](LICENSE.md) for the MIT license.
