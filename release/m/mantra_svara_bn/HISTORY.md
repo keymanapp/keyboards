@@ -1,5 +1,11 @@
 # Mantra Svara (Bengali) change history
 
+## 1.8.0 (2026-12-24)
+
+* New: touch layouts for phones and tablets on all five keyboards, for Keyman on Android, iPhone and iPad. The typing rules are the same as on a desktop keyboard. The letters are where a phone has them; above them is a row of signs with `` ` ``, `~`, the daṇḍa and the three svara keys. The `123` key opens the digits, the other signs and the accents of right Alt.
+* The package now includes the web keyboards, which the mobile apps use.
+* Manuals: installing on a phone and where the keys are there.
+
 ## 1.7.0 (2026-12-24)
 
 * New keyboards: Hindi (`mantra_svara_hi`) types Devanagari and Bengali (`mantra_svara_bn`) types Bengali script. The keys are those of the Latin keyboard and the svara marks are those of the transliteration: `sva\sti` puts the caron of svǎsti on स्व and স্ব.
