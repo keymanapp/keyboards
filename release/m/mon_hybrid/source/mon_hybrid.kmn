@@ -2,7 +2,8 @@
 c Mon Hybrid Unicode Keyboard with MOTML Visual Typing Order
 c - Exact Mon Hybrid key layout
 c - Pre-posed 'ေ' (e) & 'ြ' (R) reordering (MOTML typing order)
-c - Automatic round 'ာ' vs tall 'ါ' (and 'ော' vs 'ေါ') on '.'
+c - Standalone '.' outputs tall 'ါ' (U+102B)
+c - Auto-adjusts between tall 'ါ' (ခ ဂ င ဒ ပ ဝ) and round 'ာ' (including ၚာ)
 c ====================================================================
 
 store(&VERSION) '10.0'
@@ -20,9 +21,12 @@ c --- Character Stores ---
 c Base Consonants & Independent Vowels (trigger 'ေ' and 'ြ' reordering)
 store(cons) 'ကခဂဃငစဆဇဈဉညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠအဣဤဥဦဨဩဪၚၛၜၝဿ'
 
-c Consonants that take tall 'ါ' (U+102B) instead of round 'ာ' (U+102C)
-c Note: 'ၚ' uses round 'ာ' (ၚာ) in Mon, so it is excluded here
-store(tall_aa_cons) 'ခဂငဒပဝ'
+c Consonants that take round 'ာ' (U+102C) when unstacked and without medials
+c (All consonants EXCEPT ခ ဂ င ဒ ပ ဝ; 'ၚ' stays here so it outputs 'ၚာ')
+store(round_aa_cons) 'ကဃစဆဇဈဉညဋဌဍဎဏတထဓနဖဗဘမယရလသဟဠအဣဤဥဦဨဩဪၚၛၜၝဿ'
+
+c Medials & Virama that force round 'ာ' after any consonant (including ခ ဂ င ဒ ပ ဝ)
+store(medials_virama) 'ျြွှၞၟၠ္'
 
 c ====================================================================
 c GROUP 1: MON HYBRID KEY MAPPING
@@ -126,7 +130,7 @@ c --- Bottom Row (ZXCV) ---
 + 'M' > 'ၟ'      c Mon Medial Ma (U+105E)
 + ',' > 'း'
 + '<' > 'ံ'
-+ '.' > 'ာ'      c Round 'ာ' by default; auto-switches to tall 'ါ' in Group 2
++ '.' > 'ါ'      c Tall 'ါ' by default (including standalone); auto-adjusts in Group 2
 + '>' > 'ၝ'      c Mon Mba (U+105D)
 + '/' > 'ၜ'      c Mon Bba (U+105C)
 + '?' > '?'
@@ -144,6 +148,14 @@ c 1. Reorder pre-posed 'ေ' (e) and 'ြ' (R) behind any consonant
 'ေ' any(cons) > context(2) 'ေ'
 'ြ' any(cons) > context(2) 'ြ'
 
-c 2. Auto-convert round 'ာ' to tall 'ါ' after ခ ဂ င ဒ ပ ဝ
-any(tall_aa_cons) 'ာ' > context(1) 'ါ'
-any(tall_aa_cons) 'ေ' 'ာ' > context(1) 'ေါ'
+c 2. Convert 'ါ' to round 'ာ' after any subscript stack (္ + consonant)
+'္' any(cons) 'ါ' > '္' context(2) 'ာ'
+'္' any(cons) 'ေ' 'ါ' > '္' context(2) 'ော'
+
+c 3. Convert 'ါ' to round 'ာ' after any medial or virama (e.g., ချာ, ခြာ, ခွာ)
+any(medials_virama) 'ါ' > context(1) 'ာ'
+any(medials_virama) 'ေ' 'ါ' > context(1) 'ော'
+
+c 4. Convert 'ါ' to round 'ာ' after standard round-aa consonants (including ၚ -> ၚာ)
+any(round_aa_cons) 'ါ' > context(1) 'ာ'
+any(round_aa_cons) 'ေ' 'ါ' > context(1) 'ော'
