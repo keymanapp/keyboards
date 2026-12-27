@@ -1,0 +1,149 @@
+﻿c ====================================================================
+c Mon Hybrid Unicode Keyboard with MOTML Visual Typing Order
+c - Exact Mon Hybrid key layout
+c - Pre-posed 'ေ' (e) & 'ြ' (R) reordering (MOTML typing order)
+c - Automatic round 'ာ' vs tall 'ါ' (and 'ော' vs 'ေါ') on '.'
+c ====================================================================
+
+store(&VERSION) '10.0'
+store(&NAME) 'Mon Hybrid MOTML Order'
+store(&TARGETS) 'any'
+store(&LAYOUTFILE) 'mon_hybrid.keyman-touch-layout'
+store(&VISUALKEYBOARD) 'mon_hybrid.kvks'
+store(&KEYBOARDVERSION) '1.0'
+store(&COPYRIGHT) 'Copyright © 2026 Nyan Htaw'
+store(&MESSAGE) 'Mon Hybrid Unicode keyboard supporting MOTML visual typing order.'
+
+begin Unicode > use(main)
+
+c --- Character Stores ---
+c Base Consonants & Independent Vowels (trigger 'ေ' and 'ြ' reordering)
+store(cons) 'ကခဂဃငစဆဇဈဉညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠအဣဤဥဦဨဩဪၚၛၜၝဿ'
+
+c Consonants that take tall 'ါ' (U+102B) instead of round 'ာ' (U+102C)
+c Note: 'ၚ' uses round 'ာ' (ၚာ) in Mon, so it is excluded here
+store(tall_aa_cons) 'ခဂငဒပဝ'
+
+c ====================================================================
+c GROUP 1: MON HYBRID KEY MAPPING
+c ====================================================================
+group(main) using keys
+
+c --- Number Row ---
++ '`' > '`'
++ '~' > '~'
++ '1' > '၁'
++ '!' > '!'
++ '2' > '၂'
++ '@' > '@'
++ '3' > '၃'
++ '#' > '#'
++ '4' > '၄'
++ '$' > '$'
++ '5' > '၅'
++ '%' > '%'
++ '6' > '၆'
++ '^' > '^'
++ '7' > '၇'
++ '&' > '&'
++ '8' > '၈'
++ '*' > '*'
++ '9' > '၉'
++ '(' > '('
++ '0' > '၀'
++ ')' > ')'
++ '-' > '-'
++ '_' > '_'
++ '=' > '='
++ '+' > '+'
+
+c --- Top Letter Row (QWERTY) ---
++ 'q' > 'သ'
++ 'Q' > 'ဿ'
++ 'w' > 'ဝ'
++ 'W' > 'ဏ'
++ 'e' > 'ေ'      c Pre-posed E-vowel (reorders behind consonant)
++ 'E' > 'ဵ'      c Mon E-above (U+1035)
++ 'r' > 'ရ'
++ 'R' > 'ြ'      c Pre-posed Medial Ra (reorders behind consonant)
++ 't' > 'တ'
++ 'T' > 'ထ'
++ 'y' > 'ယ'
++ 'Y' > 'ျ'
++ 'u' > 'ု'
++ 'U' > 'ူ'
++ 'i' > 'ိ'
++ 'I' > 'ဳ'      c Mon II-vowel (U+1033)
++ 'o' > 'ဲ'
++ 'O' > 'ဴ'      c Mon AU-vowel (U+1034)
++ 'p' > 'ပ'
++ 'P' > 'ဎ'
++ '[' > 'ဠ'
++ '{' > '{'
++ ']' > 'ဋ္ဌ'
++ '}' > '}'
++ '\' > '၊'
++ '|' > '။'
+
+c --- Home Row (ASDF) ---
++ 'a' > 'အ'
++ 'A' > 'ဨ'      c Mon Independent E (U+1028)
++ 's' > 'စ'
++ 'S' > 'ဆ'
++ 'd' > 'ဒ'
++ 'D' > 'ဓ'
++ 'f' > 'ဖ'
++ 'F' > '္'      c Virama stacker (U+1039)
++ 'g' > 'ဂ'
++ 'G' > 'ဃ'
++ 'h' > 'ဟ'
++ 'H' > 'ှ'
++ 'j' > '်'      c Asat (U+103A)
++ 'J' > 'ီ'      c II-vowel (U+102E)
++ 'k' > 'က'
++ 'K' > 'ခ'
++ 'l' > 'လ'
++ 'L' > 'ၠ'      c Mon Medial La (U+1060)
++ ';' > 'ဍ'
++ ':' > 'ဋ'
++ "'" > 'ဌ'
++ '"' > '"'
+
+c --- Bottom Row (ZXCV) ---
++ 'z' > 'ဇ'
++ 'Z' > 'ၛ'
++ 'x' > 'ဥ'
++ 'X' > 'ဣ'
++ 'c' > 'င'
++ 'C' > 'ၚ'
++ 'v' > 'ည'
++ 'V' > 'ဉ'
++ 'b' > 'ဗ'
++ 'B' > 'ဘ'
++ 'n' > 'န'
++ 'N' > 'ၞ'      c Mon Medial Na (U+105F)
++ 'm' > 'မ'
++ 'M' > 'ၟ'      c Mon Medial Ma (U+105E)
++ ',' > 'း'
++ '<' > 'ံ'
++ '.' > 'ာ'      c Round 'ာ' by default; auto-switches to tall 'ါ' in Group 2
++ '>' > 'ၝ'      c Mon Mba (U+105D)
++ '/' > 'ၜ'      c Mon Bba (U+105C)
++ '?' > '?'
+
+c --- Pass every keystroke to Group 2 for reordering & auto-adjustment ---
+match > use(reorder)
+
+c ====================================================================
+c GROUP 2: MOTML REORDERING & AUTO TALL/ROUND AA ADJUSTMENT
+c ====================================================================
+group(reorder)
+
+c 1. Reorder pre-posed 'ေ' (e) and 'ြ' (R) behind any consonant
+'ေ' 'ြ' any(cons) > context(3) 'ြေ'
+'ေ' any(cons) > context(2) 'ေ'
+'ြ' any(cons) > context(2) 'ြ'
+
+c 2. Auto-convert round 'ာ' to tall 'ါ' after ခ ဂ င ဒ ပ ဝ
+any(tall_aa_cons) 'ာ' > context(1) 'ါ'
+any(tall_aa_cons) 'ေ' 'ာ' > context(1) 'ေါ'
