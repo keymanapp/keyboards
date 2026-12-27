@@ -1,0 +1,231 @@
+c Arabizi (Franco Arabic): type Arabic with Latin letters and the digits 2 3 5 6 7 8 9.
+c Rule of the keyboard: every key writes one Arabic letter, and short vowels are not typed.
+store(&VERSION) '15.0'
+store(&NAME) 'Arabizi (Franco Arabic)'
+store(&COPYRIGHT) 'Copyright (c) ArabyBot'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'any'
+store(&KMW_RTL) '1'
+store(&BITMAP) 'arabizi.ico'
+store(&VISUALKEYBOARD) 'arabizi.kvks'
+store(&LAYOUTFILE) 'arabizi.keyman-touch-layout'
+
+begin Unicode > use(main)
+
+c Arabic letters and marks: inside a word e and i write yeh, o and u write waw
+store(arab) 'ا' 'ب' 'ت' 'ث' 'ج' 'ح' 'خ' 'د' 'ذ' 'ر' 'ز' 'س' 'ش' 'ص' 'ض' 'ط' 'ظ' 'ع' 'غ' 'ف' 'ق' 'ك' 'ل' 'م' 'ن' 'ه' 'و' 'ي' 'ى' 'ة' 'ء' 'أ' 'إ' 'ؤ' 'ئ' 'آ' 'پ' 'ڤ' 'چ' U+064E U+0650 U+064F U+0652 U+0651 U+064B U+064D U+064C
+c Hidden marks: a jeem typed with g, a kaf typed with c, and two letters kept apart
+store(hidden) dk(g) dk(c) dk(apart)
+
+c What can stand before a word
+store(gap) ' ' U+000A U+0009 '(' '[' '"' '-' '/' ':' '.' '،' '؛'
+
+c Digits that write letters, and what they write
+store(dkey) '2' '3' '5' '6' '7' '8' '9'
+store(dout) '2' '3' '5' '6' '7' '8' '9'
+store(digit) '0' '1' '2' '3' '4' '5' '6' '7' '8' '9'
+store(numsep) '.' ',' ':' '/' '-' '%'
+
+c Consonant keys and their letters, used after a hamza
+store(ckey) 'b' 't' 'j' 'g' '7' '5' 'd' 'r' 'z' 's' '6' '3' 'f' 'q' 'k' 'l' 'm' 'n' 'v' 'p' '8' '9' 'c' 'x' 'S' 'D' 'T' 'Z' 'H' 'K' 'G' 'P' 'V' 'J' 'C' 'h' 'y' 'w'
+store(cout) 'ب' 'ت' 'ج' 'ج' 'ح' 'خ' 'د' 'ر' 'ز' 'س' 'ط' 'ع' 'ف' 'ق' 'ك' 'ل' 'م' 'ن' 'ف' 'ب' 'غ' 'ص' 'ك' 'خ' 'ص' 'ض' 'ط' 'ظ' 'ح' 'خ' 'غ' 'پ' 'ڤ' 'چ' 'ش' 'ه' 'ي' 'و'
+store(ckey1) 'b' 't' 'j' 'g' '7' '5' 'd' 'r' 'z' 's' '6' '3' 'f' 'q' 'k' 'l' 'm' 'n' 'v' 'p' '8' '9' 'c' 'x' 'S' 'D' 'T' 'Z' 'H' 'K' 'G' 'P' 'V' 'J' 'C' 'y' 'w'
+store(cout1) 'ب' 'ت' 'ج' 'ج' 'ح' 'خ' 'د' 'ر' 'ز' 'س' 'ط' 'ع' 'ف' 'ق' 'ك' 'ل' 'م' 'ن' 'ف' 'ب' 'غ' 'ص' 'ك' 'خ' 'ص' 'ض' 'ط' 'ظ' 'ح' 'خ' 'غ' 'پ' 'ڤ' 'چ' 'ش' 'ي' 'و'
+
+c The apostrophe adds the dots, and takes them away again
+store(plain) 'ع' 'ح' 'ط' 'ص' 'د' 'ر' 'س' 'ت' 'ه' 'ي' 'ب' 'ف' 'ج' 'غ' 'خ' 'ظ' 'ض' 'ذ' 'ز' 'ش' 'ث' 'ة' 'ى' 'پ' 'ڤ' 'چ'
+store(dotted) 'غ' 'خ' 'ظ' 'ض' 'ذ' 'ز' 'ش' 'ث' 'ة' 'ى' 'پ' 'ڤ' 'چ' 'ع' 'ح' 'ط' 'ص' 'د' 'ر' 'س' 'ت' 'ه' 'ي' 'ب' 'ف' 'ج'
+
+c The hamza key again and again: the next seat
+store(seat) 'ء' 'أ' 'ئ' 'ؤ' 'إ' 'آ'
+store(nextseat) 'أ' 'ئ' 'ؤ' 'إ' 'آ' 'ء'
+
+group(main) using keys
+
+c ---- Numbers: after a digit the keys are digits
+any(digit) + any(dkey) > context index(dout, 2)
+any(digit) any(numsep) + any(dkey) > context index(dout, 3)
+any(digit) + ',' > context ','
+
+c ---- One key, one letter
++ 'q' > 'ق'
++ 'w' > 'و'
++ 'r' > 'ر'
++ 't' > 'ت'
++ 'y' > 'ي'
++ 'a' > 'ا'
++ 's' > 'س'
++ 'd' > 'د'
++ 'f' > 'ف'
++ 'g' > 'ج' dk(g)
++ 'h' > 'ه'
++ 'j' > 'ج'
++ 'k' > 'ك'
++ 'l' > 'ل'
++ 'z' > 'ز'
++ 'x' > 'خ'
++ 'c' > 'ك' dk(c)
++ 'v' > 'ف'
++ 'b' > 'ب'
++ 'n' > 'ن'
++ 'm' > 'م'
++ 'p' > 'ب'
++ '2' > 'ء'
++ '3' > 'ع'
++ '5' > 'خ'
++ '6' > 'ط'
++ '7' > 'ح'
++ '8' > 'غ'
++ '9' > 'ص'
++ 'A' > 'أ'
++ 'B' > 'ب'
++ 'C' > 'ش'
++ 'D' > 'ض'
++ 'E' > 'إ'
++ 'F' > 'ف'
++ 'G' > 'غ'
++ 'H' > 'ح'
++ 'I' > 'ئ'
++ 'J' > 'چ'
++ 'K' > 'خ'
++ 'L' > 'ل'
++ 'M' > 'م'
++ 'N' > 'ن'
++ 'O' > 'و'
++ 'P' > 'پ'
++ 'Q' > 'ق'
++ 'R' > 'ر'
++ 'S' > 'ص'
++ 'T' > 'ط'
++ 'U' > 'و'
++ 'V' > 'ڤ'
++ 'W' > 'ؤ'
++ 'X' > 'خ'
++ 'Y' > 'ى'
++ 'Z' > 'ظ'
+
+c ---- Two alefs: a long one inside a word, a madda at its start
+'ا' + 'a' > 'ا'
+nul 'ا' + 'a' > 'آ'
+any(gap) 'ا' + 'a' > index(gap, 1) 'آ'
+
+c ---- Two keys, one letter
+'س' + 'h' > 'ش'
+'ك' + 'h' > 'خ'
+'ك' dk(c) + 'h' > 'ش'
+'ج' dk(g) + 'h' > 'غ'
+c The backquote keeps them apart: s`hl
+'س' + '`' > 'س' dk(apart)
+'ك' + '`' > 'ك' dk(apart)
+'ك' dk(c) + '`' > 'ك' dk(apart)
+'ج' dk(g) + '`' > 'ج' dk(apart)
+
+c ---- Dots, and a' for the teh marbuta at the end of a word: mdrsa'
+'ا' + "'" > 'ة'
+'أ' + "'" > 'أة'
+any(plain) + "'" > index(dotted, 1)
+any(plain) any(hidden) + "'" > index(dotted, 1)
+
+c ---- Hamza: it takes its seat from the letters around it
+'ل' + '2' > 'لأ'
+'اء' + '2' > 'أ'
+'وء' + '2' > 'ؤ'
+'يء' + '2' > 'ئ'
+any(seat) + '2' > index(nextseat, 1)
+c between two letters
+'اء' + any(ckey1) > 'أ' index(cout1, 3)
+'اء' + 'a' > 'اءا'
+'اء' + 'e' > 'ائ'
+'اء' + 'i' > 'ائ'
+'اء' + 'o' > 'اؤ'
+'اء' + 'u' > 'اؤ'
+'اء' + 'h' > 'اءه'
+'وء' + any(ckey) > 'ؤ' index(cout, 3)
+'وء' + 'a' > 'ؤا'
+'وء' + 'e' > 'ؤي'
+'وء' + 'i' > 'ؤي'
+'وء' + 'o' > 'ؤو'
+'وء' + 'u' > 'ؤو'
+'يء' + any(ckey) > 'يئ' index(cout, 3)
+'يء' + 'a' > 'يئا'
+'يء' + 'e' > 'يئ'
+'يء' + 'i' > 'يئ'
+'يء' + 'o' > 'يئو'
+'يء' + 'u' > 'يئو'
+any(arab) 'ء' + 'y' > index(arab, 1) 'ئي'
+any(arab) 'ء' + 'w' > index(arab, 1) 'ؤو'
+any(arab) 'ء' + 'e' > index(arab, 1) 'ئ'
+any(arab) 'ء' + 'i' > index(arab, 1) 'ئي'
+any(arab) 'ء' + 'o' > index(arab, 1) 'ؤ'
+any(arab) 'ء' + 'u' > index(arab, 1) 'ؤ'
+'ء' + any(ckey) > 'أ' index(cout, 2)
+'ء' + 'a' > 'أ'
+'ء' + 'e' > 'إ'
+'ء' + 'i' > 'إ'
+'ء' + 'o' > 'أ'
+'ء' + 'u' > 'أ'
+'أ' + 'a' > 'آ'
+'لأ' + 'e' > 'لإ'
+'لأ' + 'i' > 'لإ'
+
+
+c ---- Vowels: alef at the start of a word, the long letter inside it
+'ي' + 'e' > 'ي'
+any(arab) + 'e' > context 'ي'
+any(arab) any(hidden) + 'e' > context 'ي'
++ 'e' > 'ا'
+'ي' + 'i' > 'ي'
+any(arab) + 'i' > context 'ي'
+any(arab) any(hidden) + 'i' > context 'ي'
++ 'i' > 'ا'
+'و' + 'o' > 'و'
+any(arab) + 'o' > context 'و'
+any(arab) any(hidden) + 'o' > context 'و'
++ 'o' > 'ا'
+'و' + 'u' > 'و'
+any(arab) + 'u' > context 'و'
+any(arab) any(hidden) + 'u' > context 'و'
++ 'u' > 'ا'
+
+c ---- Punctuation
++ ',' > '،'
++ ';' > '؛'
++ '?' > '؟'
++ "'" > "'"
++ '`' > '`'
+
+c ---- Right Alt: digits, vowel marks and the plain signs
++ [RALT K_0] > '0'
++ [RALT K_1] > '1'
++ [RALT K_2] > '2'
++ [RALT K_3] > '3'
++ [RALT K_4] > '4'
++ [RALT K_5] > '5'
++ [RALT K_6] > '6'
++ [RALT K_7] > '7'
++ [RALT K_8] > '8'
++ [RALT K_9] > '9'
++ [SHIFT RALT K_0] > '٠'
++ [SHIFT RALT K_1] > '١'
++ [SHIFT RALT K_2] > '٢'
++ [SHIFT RALT K_3] > '٣'
++ [SHIFT RALT K_4] > '٤'
++ [SHIFT RALT K_5] > '٥'
++ [SHIFT RALT K_6] > '٦'
++ [SHIFT RALT K_7] > '٧'
++ [SHIFT RALT K_8] > '٨'
++ [SHIFT RALT K_9] > '٩'
++ [RALT K_A] > U+064E
++ [RALT K_I] > U+0650
++ [RALT K_U] > U+064F
++ [RALT K_O] > U+0652
++ [RALT K_W] > U+0651
++ [RALT K_T] > U+0640
++ [SHIFT RALT K_A] > U+064B
++ [SHIFT RALT K_I] > U+064D
++ [SHIFT RALT K_U] > U+064C
++ [RALT K_QUOTE] > "'"
++ [RALT K_BKQUOTE] > '`'
++ [RALT K_COMMA] > ','
++ [RALT K_COLON] > ';'
++ [RALT K_SLASH] > '?'
