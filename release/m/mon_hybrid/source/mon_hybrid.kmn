@@ -1,129 +1,179 @@
-﻿c mon_hybrid generated from template at 2026-11-14 17:23:39
-c with name "Mon Hybrid"
+﻿c ====================================================================
+c Mon SIL Unicode Keyboard with MOTML / A1 Visual Typing Order
+c - Exact Mon (SIL) key layout
+c - Pre-posed 'ေ' (e) & 'ြ' (R) reordering (both orders)
+c - Handles medials & stacked consonants typed after 'ေ' / 'ြ'
+c - Single '.' ('ာ') key auto-adjusts to tall 'ါ' for ခ ဂ င ဒ ပ ဝ
+c   (unstacked and without medials)
+c ====================================================================
+
 store(&VERSION) '10.0'
-store(&NAME) 'Mon Hybrid'
-store(&COPYRIGHT) 'Copyright © Nyan Htaw'
-store(&KEYBOARDVERSION) '1.0'
+store(&NAME) 'Mon SIL MOTML Order'
 store(&TARGETS) 'any'
-store(&BITMAP) 'mon_hybrid.ico'
-store(&VISUALKEYBOARD) 'mon_hybrid.kvks'
 store(&LAYOUTFILE) 'mon_hybrid.keyman-touch-layout'
+store(&VISUALKEYBOARD) 'mon_hybrid.kvks'
+store(&KEYBOARDVERSION) '1.4'
+store(&COPYRIGHT) 'Copyright © 2026 Nyan Htaw'
+store(&MESSAGE) 'Mon (SIL) Unicode keyboard supporting MOTML / A1 visual typing order.'
 
 begin Unicode > use(main)
 
+c --- Character Stores ---
+c Base Consonants & Independent Vowels
+store(cons) 'ကခဂဃငစဆဇဈဉညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠအဣဤဥဦဨဩဪၚၛၜၝဿ'
+
+c Consonants that take tall 'ါ' (U+102B) when unstacked and without medials
+store(tall_aa_cons) 'ခဂငဒပဝ'
+
+c All Medials (Ya, Ra, Wa, Ha, Mon Na, Mon Ma, Mon La)
+store(medials) 'ျြွှၞၟၠ'
+
+c Upper/lower vowels that should precede 'ေ' when typed right after 'ေ'
+store(pre_e_vowels) 'ိီဳုူဵ'
+
+c ====================================================================
+c GROUP 1: EXACT MON (SIL) KEY MAPPING
+c ====================================================================
 group(main) using keys
 
-c --- Advanced Cluster Reordering & Auto-Correction Rules ---
-c 1. Reorder Consonant + Sub-consonant/Virama/Vowel mix (e.g. ကြုိဝ် -> ကြိုဝ်, ယုဵ -> ယဵု)
-c If user types Consonant + U+103C (Ro) + U+103E (U) + U+102D (I) + U+103A (Asat)
-c Normalizes to standard visual/logical sort order:
-U+103E + U+102D > U+102D U+103E c Reorders U and I if typed backwards (e.g. ယုဵ -> ယဵု style/u-i swaps)
+c --- Number Row ---
++ '`' > 'ၑ'
++ '~' > 'ၐ'
++ '1' > '၁'
++ '!' > '"'
++ '2' > '၂'
++ '@' > '{'
++ '3' > '၃'
++ '#' > '}'
++ '4' > '၄'
++ '$' > '['
++ '5' > '၅'
++ '%' > ']'
++ '6' > '၆'
++ '^' > '%'
++ '7' > '၇'
++ '&' > '/'
++ '8' > '၈'
++ '*' > '?'
++ '9' > '၉'
++ '(' > '('
++ '0' > '၀'
++ ')' > ')'
++ '-' > '_'
++ '_' > '-'
++ '=' > 'x'
++ '+' > '+'
 
-c 2. Smart Vowel Auto-Correction for ါ and ာ based on preceding consonant
-store(special_consonants) 'ဂဒပဝ'
-store(other_chars) 'ကခဃငစဆဇဈဉညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠအသဝရတယုိခပအစဒဖဂဟံကလဍ၌ဇဌဃဗနမ၊။?'
+c --- Top Letter Row (QWERTY) ---
++ 'q' > 'သ'
++ 'Q' > 'ဿ'
++ 'w' > 'ဝ'
++ 'W' > 'ွ'
++ 'e' > 'ေ'      c Pre-posed E-vowel (reorders behind consonant)
++ 'E' > 'ဵ'      c Mon E-above (U+1035)
++ 'r' > 'ရ'
++ 'R' > 'ြ'      c Pre-posed Medial Ra (reorders behind consonant)
++ 't' > 'တ'
++ 'T' > 'ထ'
++ 'y' > 'ယ'
++ 'Y' > 'ျ'
++ 'u' > 'ု'
++ 'U' > 'ူ'
++ 'i' > 'ိ'
++ 'I' > 'ဳ'      c Mon II-vowel (U+1033)
++ 'o' > 'ဲ'
++ 'O' > 'ဴ'      c Mon AU-vowel (U+1034)
++ 'p' > 'ပ'
++ 'P' > 'ဠ'
++ '[' > '၏'
++ '{' > 'ဤ'
++ ']' > '၍'
++ '}' > '၌'
++ '\' > '။'
++ '|' > '၊'
 
-any(special_consonants) + [K_PERIOD] > context(1) U+102B
-any(other_chars) + [K_PERIOD] > context(1) U+102C
+c --- Home Row (ASDF) ---
++ 'a' > 'အ'
++ 'A' > 'ဨ'      c Mon Independent E (U+1028)
++ 's' > 'စ'
++ 'S' > 'ဆ'
++ 'd' > 'ဒ'
++ 'D' > 'ဓ'
++ 'f' > 'ဖ'
++ 'F' > '္'      c Virama stacker (U+1039)
++ 'g' > 'ဂ'
++ 'G' > 'ဃ'
++ 'h' > 'ဟ'
++ 'H' > 'ှ'
++ 'j' > '်'      c Asat (U+103A)
++ 'J' > 'ီ'      c II-vowel (U+102E)
++ 'k' > 'က'
++ 'K' > 'ခ'
++ 'l' > 'လ'
++ 'L' > 'ၠ'      c Mon Medial La (U+1060)
++ ';' > 'ဍ'
++ ':' > 'ဋ'
++ "'" > 'ဏ'
++ '"' > 'ဌ'
 
-c --- Smart E-Vowel (ေ) Auto-Flipping ---
-store(consonants_list) U+1000 U+1001 U+1002 U+1003 U+1004 U+1005 U+1006 U+1007 U+1008 U+1009 U+100A U+100B U+100C U+100D U+100E U+100F U+1010 U+1011 U+1012 U+1013 U+1014 U+1015 U+1016 U+1017 U+1018 U+1019 U+101A U+101B U+101C U+101D U+101E U+101F U+1020 U+1021 U+105A
-U+1031 + any(consonants_list) > context(1) U+1031
+c --- Bottom Row (ZXCV) ---
++ 'z' > 'ဇ'
++ 'Z' > 'ၛ'
++ 'x' > 'ဥ'
++ 'X' > 'ဣ'
++ 'c' > 'င'
++ 'C' > 'ၚ'
++ 'v' > 'ည'
++ 'V' > 'ဉ'
++ 'b' > 'ဗ'
++ 'B' > 'ဘ'
++ 'n' > 'န'
++ 'N' > 'ၞ'      c Mon Medial Na (U+105F)
++ 'm' > 'မ'
++ 'M' > 'ၟ'      c Mon Medial Ma (U+105E)
++ ',' > 'း'
++ '<' > 'ံ'
++ '.' > 'ာ'      c Single AA key (auto-adjusts to tall 'ါ' for ခ ဂ င ဒ ပ ဝ)
++ '>' > '့'      c Freed up (can be reassigned to any character)
++ '/' > 'ၜ'      c Mon Bba (U+105C)
++ '?' > 'ၝ'      c Mon Mba (U+105D)
 
-c --- Subscript Stacking & Asat ---
-+ [K_BKQUOTE] > U+1039
-+ [SHIFT K_BKQUOTE] > U+103A
+c --- Pass every keystroke to Group 2 for reordering & auto-adjustment ---
+match > use(reorder)
 
-c --- Keyboard Mappings ---
-+ [SHIFT K_QUOTE] > '"'
-+ [SHIFT K_RBRKT] > '}'
-+ [SHIFT K_LBRKT] > '{'
-+ [SHIFT K_SLASH] > '?'
-+ [SHIFT K_BKQUOTE] > '~'
-+ [SHIFT K_PERIOD] > 'ၝ'
-+ [SHIFT K_COMMA] > 'ံ'
-+ [SHIFT K_M] > 'ၟ'
-+ [SHIFT K_N] > 'ၞ'
-+ [SHIFT K_B] > 'ဘ'
-+ [SHIFT K_V] > 'ဉ'
-+ [SHIFT K_C] > 'ၚ'
-+ [SHIFT K_X] > 'ဣ'
-+ [SHIFT K_Z] > 'ၛ'
-+ [SHIFT K_COLON] > 'ဋ'
-+ [SHIFT K_L] > 'ၠ'
-+ [SHIFT K_K] > 'ခ'
-+ [SHIFT K_J] > 'ီ'
-+ [SHIFT K_H] > 'ှ'
-+ [SHIFT K_G] > 'ဃ'
-+ [SHIFT K_F] > '္'
-+ [SHIFT K_D] > 'ဓ'
-+ [SHIFT K_S] > 'ဆ'
-+ [SHIFT K_A] > 'ဨ'
-+ [K_SLASH] > 'ၜ'
-+ [K_COMMA] > 'း'
-+ [K_M] > 'မ'
-+ [K_N] > 'န'
-+ [K_B] > 'ဗ'
-+ [K_V] > 'ည'
-+ [K_C] > 'င'
-+ [K_X] > 'ဥ'
-+ [K_Z] > 'ဇ'
-+ [K_QUOTE] > 'ဌ'
-+ [K_COLON] > 'ဍ'
-+ [K_L] > 'လ'
-+ [K_K] > 'က'
-+ [K_J] > '်'
-+ [K_H] > 'ဟ'
-+ [K_G] > 'ဂ'
-+ [K_F] > 'ဖ'
-+ [K_D] > 'ဒ'
-+ [K_S] > 'စ'
-+ [K_A] > 'အ'
-+ [K_RBRKT] > 'ဋ္ဌ'
-+ [K_LBRKT] > 'ဠ'
-+ [K_BKSLASH] > '၊'
-+ [SHIFT K_BKSLASH] > '။'
-+ [SHIFT K_I] > 'ဳ'
-+ [SHIFT K_U] > 'ူ'
-+ [SHIFT K_Y] > 'ျ'
-+ [SHIFT K_T] > 'ထ'
-+ [SHIFT K_R] > 'ြ'
-+ [SHIFT K_E] > 'ဵ'
-+ [SHIFT K_W] > 'ဏ'
-+ [SHIFT K_Q] > 'ဿ'
-+ [SHIFT K_P] > 'ဎ'
-+ [K_P] > 'ပ'
-+ [SHIFT K_O] > 'ဴ'
-+ [K_O] > 'ဲ'
-+ [K_I] > 'ိ'
-+ [K_U] > 'ု'
-+ [K_Y] > 'ယ'
-+ [K_T] > 'တ'
-+ [K_R] > 'ရ'
-+ [K_E] > 'ေ'
-+ [K_W] > 'ဝ'
-+ [K_Q] > 'သ'
-+ [K_EQUAL] > '='
-+ [K_HYPHEN] > '-'
-+ [K_0] > '၀'
-+ [K_9] > '၉'
-+ [K_8] > '၈'
-+ [K_7] > '၇'
-+ [K_6] > '၆'
-+ [K_5] > '၅'
-+ [K_4] > '၄'
-+ [K_3] > '၃'
-+ [K_2] > '၂'
-+ [K_1] > '၁'
-+ [SHIFT K_EQUAL] > '+'
-+ [SHIFT K_HYPHEN] > '_'
-+ [SHIFT K_0] > ')'
-+ [SHIFT K_9] > '('
-+ [SHIFT K_8] > '*'
-+ [SHIFT K_7] > '&'
-+ [SHIFT K_6] > '^'
-+ [SHIFT K_5] > '%'
-+ [SHIFT K_4] > '$'
-+ [SHIFT K_3] > '#'
-+ [SHIFT K_2] > '@'
-+ [SHIFT K_1] > '!'
+c ====================================================================
+c GROUP 2: MOTML / A1 REORDERING & AUTO TALL/ROUND AA ADJUSTMENT
+c ====================================================================
+group(reorder)
+
+c --- 1. Pre-posed 'ေ' and 'ြ' typed BEFORE a consonant ---
+'ေ' 'ြ' any(cons) > context(3) 'ြေ'
+'ြ' 'ေ' any(cons) > context(3) 'ြေ'
+'ေ' any(cons)     > context(2) 'ေ'
+'ြ' any(cons)     > context(2) 'ြ'
+
+c --- 2. Stacked consonant (္ + C) typed AFTER 'ေ' or a medial ---
+'ေ' '္' any(cons)                > '္' context(3) 'ေ'
+any(medials) '္' any(cons)       > '္' context(3) context(1)
+any(medials) 'ေ' '္' any(cons)   > '္' context(4) context(1) 'ေ'
+
+c --- 3. Medial typed AFTER 'ေ' ---
+'ေ' any(medials) > context(2) 'ေ'
+
+c --- 4. Medial ordering normalization ---
+'ွ' 'ျ' > 'ျွ'
+'ွ' 'ြ' > 'ြွ'
+'ှ' 'ျ' > 'ျှ'
+'ှ' 'ြ' > 'ြှ'
+'ှ' 'ွ' > 'ွှ'
+
+c --- 5. Vowel & tone ordering fixes (A1 / MOTML common habits) ---
+'ု' 'ိ' > 'ို'
+'ံ' 'ု' > 'ု' 'ံ'
+'ံ' 'ူ' > 'ူ' 'ံ'
+'ေ' any(pre_e_vowels) > context(2) 'ေ'
+
+c --- 6. Auto-convert round 'ာ' to tall 'ါ' for ခ ဂ င ဒ ပ ဝ ---
+c (When unstacked and without medials)
+any(tall_aa_cons) 'ာ'     > context(1) 'ါ'
+any(tall_aa_cons) 'ေ' 'ာ' > context(1) 'ေါ'
