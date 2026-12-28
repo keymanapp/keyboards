@@ -1,5 +1,13 @@
 # Change History — Luri Keyboard (Southern Luri)
 
+## 1.2.0 — 2026-12-28
+
+- Updated mobile touch layout (`.keyman-touch-layout`) to a 5-row layout with `pad: 35` on row 2 and `P` moved to the end of row 3.
+- Expanded `numeric` layer with superscripts, punctuation, math/currency sub-keys, and 38 emoji sub-keys (`😊` and `❤️` groups).
+- Added corresponding Unicode/touch rules and updated `layerControl` transitions in `luri.kmn`.
+- Fixed `K_E` in `luri.kvks` (`RA`/`RSA`) to output `ė`/`Ė` instead of `ê`/`Ê`.
+- Updated `welcome.htm`, `readme.htm`, and `luri.keyboard_info` for version `1.2.0`.
+
 ## 1.1.0 — 2026-12-28
 
 - Replaced desktop and touch `ê`/`Ê` with `ė`/`Ė`.
