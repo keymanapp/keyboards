@@ -1,7 +1,7 @@
-﻿c Luri Mobile Keyboard
+﻿c Luri Keyboard
 store(&VERSION) '10.0'
 store(&NAME) 'Luri'
-store(&KEYBOARDVERSION) '1.0.8'
+store(&KEYBOARDVERSION) '1.1.0'
 store(&TARGETS) 'any'
 store(&VISUALKEYBOARD) 'luri.kvks'
 store(&LAYOUTFILE) 'luri.keyman-touch-layout'
@@ -14,11 +14,11 @@ begin PostKeystroke > use(post)
 
 group(main) using keys
 
-c Desktop RALT+Luri combinations (must precede any(letters))
+c Desktop RALT+Luri combinations
 + [RALT K_A] > 'â'
 + [RALT SHIFT K_A] > 'Â'
-+ [RALT K_E] > 'ê'
-+ [RALT SHIFT K_E] > 'Ê'
++ [RALT K_E] > 'ė'
++ [RALT SHIFT K_E] > 'Ė'
 + [RALT K_I] > 'î'
 + [RALT SHIFT K_I] > 'Î'
 + [RALT K_O] > 'ö'
@@ -51,18 +51,16 @@ c Desktop RALT+Luri combinations (must precede any(letters))
 + [RALT K_LBRKT] > '«'
 + [RALT K_RBRKT] > '»'
 
-c A-Z pass-through — outputs whatever the touch layout provides
+c A-Z pass-through
 store(letters) 'a'..'z' 'A'..'Z'
 + any(letters) > index(letters, 1)
-
-c Touch space — auto-capitalize after sentence-ending punctuation
 + [K_SPACE] > ' ' use(handleSpace)
 
-c Luri specific touch long-press tokens — case-insensitive IDs with SHIFT variant
+c Touch long-press tokens
 + [T_a_circ] > 'â'
 + [SHIFT T_a_circ] > 'Â'
-+ [T_e_circ] > 'ê'
-+ [SHIFT T_e_circ] > 'Ê'
++ [T_e_dot] > 'ė'
++ [SHIFT T_e_dot] > 'Ė'
 + [T_i_circ] > 'î'
 + [SHIFT T_i_circ] > 'Î'
 + [T_o_diaer] > 'ö'
@@ -90,7 +88,29 @@ c Luri specific touch long-press tokens — case-insensitive IDs with SHIFT vari
 + [T_n_dot] > 'ṅ'
 + [SHIFT T_n_dot] > 'Ṅ'
 
-c Numbers and punctuation
+c Additional mobile row keys
++ [T_a_circ_key] > 'â'
++ [SHIFT T_a_circ_key] > 'Â'
++ [T_a_diaer_key] > 'ä'
++ [SHIFT T_a_diaer_key] > 'Ä'
++ [T_e_dot_key] > 'ė'
++ [SHIFT T_e_dot_key] > 'Ė'
++ [T_z_caron_key] > 'ž'
++ [SHIFT T_z_caron_key] > 'Ž'
++ [T_s_caron_key] > 'š'
++ [SHIFT T_s_caron_key] > 'Š'
++ [T_d_stroke_key] > 'đ'
++ [SHIFT T_d_stroke_key] > 'Đ'
++ [T_g_caron_key] > 'ǧ'
++ [SHIFT T_g_caron_key] > 'Ǧ'
++ [T_n_dot_key] > 'ṅ'
++ [SHIFT T_n_dot_key] > 'Ṅ'
++ [T_u_diaer_key] > 'ü'
++ [SHIFT T_u_diaer_key] > 'Ü'
++ [T_o_diaer_key] > 'ö'
++ [SHIFT T_o_diaer_key] > 'Ö'
+
+c Numbers, punctuation and symbols
 + [K_1] > '1'
 + [K_2] > '2'
 + [K_3] > '3'
@@ -101,20 +121,16 @@ c Numbers and punctuation
 + [K_8] > '8'
 + [K_9] > '9'
 + [K_0] > '0'
-
-c Desktop punctuation (unshifted)
 + [K_BKQUOTE] > '`'
 + [K_HYPHEN] > '-'
-+ [K_SLASH]  > '/'
-+ [K_COLON]  > ';'
-+ [K_LBRKT]  > '['
-+ [K_RBRKT]  > ']'
-+ [K_QUOTE]  > "'"
-+ [K_EQUAL]  > '='
++ [K_SLASH] > '/'
++ [K_COLON] > ';'
++ [K_LBRKT] > '['
++ [K_RBRKT] > ']'
++ [K_QUOTE] > "'"
++ [K_EQUAL] > '='
 + [K_PERIOD] > '.' set(ac = '1')
-+ [K_COMMA]  > ','
-
-c Desktop shifted punctuation
++ [K_COMMA] > ','
 + [SHIFT K_BKQUOTE] > '~'
 + [SHIFT K_1] > '!'
 + [SHIFT K_2] > '@'
@@ -127,34 +143,30 @@ c Desktop shifted punctuation
 + [SHIFT K_9] > '('
 + [SHIFT K_0] > ')'
 + [SHIFT K_HYPHEN] > '_'
-+ [SHIFT K_SLASH]  > '?'
-+ [SHIFT K_COLON]  > ':'
-+ [SHIFT K_LBRKT]  > '{'
-+ [SHIFT K_RBRKT]  > '}'
-+ [SHIFT K_QUOTE]  > '"'
-+ [SHIFT K_EQUAL]  > '+'
-+ [SHIFT K_COMMA]  > '<'
++ [SHIFT K_SLASH] > '?'
++ [SHIFT K_COLON] > ':'
++ [SHIFT K_LBRKT] > '{'
++ [SHIFT K_RBRKT] > '}'
++ [SHIFT K_QUOTE] > '"'
++ [SHIFT K_EQUAL] > '+'
++ [SHIFT K_COMMA] > '<'
 + [SHIFT K_PERIOD] > '>'
 + [SHIFT K_BKSLASH] > '|'
 + [K_BKSLASH] > '\'
-
-c Touch-only punctuation keys
-+ [U_003A]   > ':'
-+ [U_003B]   > ';'
-+ [U_002A]   > '*'
-+ [U_0026]   > '&'
-+ [U_002B]   > '+'
-+ [U_003F]   > '?' set(ac = '1')
-+ [U_0021]   > '!' set(ac = '1')
-+ [U_0027]   > "'"
-+ [U_0028]   > '('
-+ [U_0029]   > ')'
-+ [U_0022]   > '"'
-+ [U_002E]   > '.'
-+ [U_002C]   > ','
-+ [U_003C]   > '<'
-
-c Symbols layer keys
++ [U_003A] > ':'
++ [U_003B] > ';'
++ [U_002A] > '*'
++ [U_0026] > '&'
++ [U_002B] > '+'
++ [U_003F] > '?' set(ac = '1')
++ [U_0021] > '!' set(ac = '1')
++ [U_0027] > "'"
++ [U_0028] > '('
++ [U_0029] > ')'
++ [U_0022] > '"'
++ [U_002E] > '.'
++ [U_002C] > ','
++ [U_003C] > '<'
 + [U_005B] > '['
 + [U_005D] > ']'
 + [U_007B] > '{'
@@ -185,7 +197,5 @@ group(post) readonly
   platform('touch') if(&newLayer = "") > use(layerControl)
 
 group(layerControl) readonly
-  c Stay on numeric layer
   platform('touch') if(&layer = 'numeric') > context
-  c Return to default after any other key (auto-cap handled by stores)
   nomatch > layer('default')
