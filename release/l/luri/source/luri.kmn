@@ -1,7 +1,7 @@
-﻿c Luri Keyboard
+c Luri Keyboard
 store(&VERSION) '10.0'
 store(&NAME) 'Luri'
-store(&KEYBOARDVERSION) '1.1.0'
+store(&KEYBOARDVERSION) '1.2.0'
 store(&TARGETS) 'any'
 store(&VISUALKEYBOARD) 'luri.kvks'
 store(&LAYOUTFILE) 'luri.keyman-touch-layout'
@@ -187,6 +187,69 @@ c Numbers, punctuation and symbols
 + [U_00B0] > '°'
 + [U_2022] > '•'
 
+c Additional numeric layer subkeys (exponents, dashes, quotes, currency, math)
++ [U_00B9] > U+00B9
++ [U_00B2] > U+00B2
++ [U_00B3] > U+00B3
++ [U_2013] > U+2013
++ [U_2014] > U+2014
++ [U_2018] > U+2018
++ [U_2019] > U+2019
++ [U_201C] > U+201C
++ [U_201D] > U+201D
++ [U_20AC] > U+20AC
++ [U_00A3] > U+00A3
++ [U_00A5] > U+00A5
++ [U_2260] > U+2260
++ [U_2248] > U+2248
++ [U_2264] > U+2264
++ [U_2265] > U+2265
++ [U_0060] > U+0060
++ [U_005E] > U+005E
++ [U_2026] > U+2026
+
+c Emoji faces & reactions (U_1F60A + sk)
++ [U_1F60A] > U+1F60A
++ [U_1F602] > U+1F602
++ [U_1F923] > U+1F923
++ [U_1F60D] > U+1F60D
++ [U_1F618] > U+1F618
++ [U_1F609] > U+1F609
++ [U_1F601] > U+1F601
++ [U_1F60E] > U+1F60E
++ [U_1F914] > U+1F914
++ [U_1F644] > U+1F644
++ [U_1F605] > U+1F605
++ [U_1F622] > U+1F622
++ [U_1F62D] > U+1F62D
++ [U_1F624] > U+1F624
++ [U_1F621] > U+1F621
++ [U_1F631] > U+1F631
++ [U_1F970] > U+1F970
++ [U_1F929] > U+1F929
++ [U_1F972] > U+1F972
+
+c Emoji hearts, symbols & reactions (U_2764 + sk)
++ [U_2764]  > U+2764 U+FE0F
++ [U_1F9E1] > U+1F9E1
++ [U_1F49B] > U+1F49B
++ [U_1F49A] > U+1F49A
++ [U_1F499] > U+1F499
++ [U_1F49C] > U+1F49C
++ [U_1F5A4] > U+1F5A4
++ [U_1F90D] > U+1F90D
++ [U_1F494] > U+1F494
++ [U_1F495] > U+1F495
++ [U_1F496] > U+1F496
++ [U_1F497] > U+1F497
++ [U_1F525] > U+1F525
++ [U_2728]  > U+2728
++ [U_1F389] > U+1F389
++ [U_1F64F] > U+1F64F
++ [U_1F44D] > U+1F44D
++ [U_1F44F] > U+1F44F
++ [U_2705]  > U+2705
+
 group(handleSpace) readonly
   platform('touch') if(ac = '1') > layer('shift') set(ac = '0')
 
@@ -198,4 +261,5 @@ group(post) readonly
 
 group(layerControl) readonly
   platform('touch') if(&layer = 'numeric') > context
-  nomatch > layer('default')
+  platform('touch') if(&layer = 'shift') > layer('default')
+  nomatch > context
