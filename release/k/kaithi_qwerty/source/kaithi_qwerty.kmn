@@ -1,0 +1,116 @@
+﻿c kaithi_qwerty generated from template at 2026-12-28 20:27:13
+c with name "Kaithi QWERTY"
+store(&VERSION) '10.0'
+store(&NAME) 'Kaithi QWERTY'
+store(&COPYRIGHT) 'Copyright © krishna'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'any'
+store(&BITMAP) 'kaithi_qwerty.ico'
+store(&VISUALKEYBOARD) 'kaithi_qwerty.kvks'
+store(&LAYOUTFILE) 'kaithi_qwerty.keyman-touch-layout'
+
+begin Unicode > use(main)
+
+c --- Stores ---
+store(consonants) U+1108D U+1108E U+1108F U+11090 U+11091 \
+                  U+11092 U+11093 U+11094 U+11095 U+11096 \
+                  U+11097 U+11098 U+11099 U+1109A U+1109B U+1109C U+1109D \
+                  U+1109E U+1109F U+110A0 U+110A1 U+110A2 \
+                  U+110A3 U+110A4 U+110A5 U+110A6 U+110A7 \
+                  U+110A8 U+110A9 U+110AA U+110AB U+110AC U+110AD U+110AE U+110AF
+
+group(main) using keys
+
+c --- Independent Vowels ---
++ 'a' > U+11083  c 𑂃 A
++ 'A' > U+11084  c 𑂄 AA
++ 'i' > U+11085  c 𑂅 I
++ 'I' > U+11086  c 𑂆 II
++ 'u' > U+11087  c 𑂇 U
++ 'U' > U+11088  c 𑂈 UU
++ 'e' > U+11089  c 𑂉 E
++ 'E' > U+1108A  c 𑂊 AI
++ 'o' > U+1108B  c 𑂋 O
++ 'O' > U+1108C  c 𑂌 AU
+
+c --- Hinglish Double-Vowel Upgrades (Independent) ---
+U+11083 + 'a' > U+11084  c aa -> 𑂄
+U+11085 + 'i' > U+11086  c ii -> 𑂆
+U+11087 + 'u' > U+11088  c uu -> 𑂈
+U+11083 + 'i' > U+1108A  c ai -> 𑂊
+U+11083 + 'u' > U+1108C  c au -> 𑂌
+
+c --- Dependent Vowel Signs (Matras) after Consonants ---
+any(consonants) + 'a' > index(consonants, 1) dk(inherent_a)
+any(consonants) dk(inherent_a) + 'a' > index(consonants, 1) U+110B0  c aa -> 𑂰
+any(consonants) + 'A' > index(consonants, 1) U+110B0                 c A  -> 𑂰
+any(consonants) + 'i' > index(consonants, 1) U+110B1                 c i  -> 𑂱
+any(consonants) U+110B1 + 'i' > index(consonants, 1) U+110B2         c ii -> 𑂲
+any(consonants) + 'I' > index(consonants, 1) U+110B2                 c I  -> 𑂲
+any(consonants) + 'u' > index(consonants, 1) U+110B3                 c u  -> 𑂳
+any(consonants) U+110B3 + 'u' > index(consonants, 1) U+110B4         c uu -> 𑂴
+any(consonants) + 'U' > index(consonants, 1) U+110B4                 c U  -> 𑂴
+any(consonants) + 'e' > index(consonants, 1) U+110B5                 c e  -> 𑂵
+any(consonants) dk(inherent_a) + 'i' > index(consonants, 1) U+110B6  c ai -> 𑂶
+any(consonants) + 'E' > index(consonants, 1) U+110B6                 c E  -> 𑂶
+any(consonants) + 'o' > index(consonants, 1) U+110B7                 c o  -> 𑂷
+any(consonants) dk(inherent_a) + 'u' > index(consonants, 1) U+110B8  c au -> 𑂸
+any(consonants) + 'O' > index(consonants, 1) U+110B8                 c O  -> 𑂸
+
+c --- Base Consonants ---
++ 'k' > U+1108D  c 𑂍 KA
++ 'g' > U+1108F  c 𑂏 GA
++ 'c' > U+11092  c 𑂒 CA
++ 'j' > U+11094  c 𑂔 JA
++ 'T' > U+11097  c 𑂗 TTA
++ 'D' > U+11099  c 𑂙 DDA
++ 'R' > U+1109A  c 𑂚 DDDHA
++ 'N' > U+1109D  c 𑂝 NNA
++ 't' > U+1109E  c 𑂞 TA
++ 'd' > U+110A0  c 𑂠 DA
++ 'n' > U+110A2  c 𑂢 NA
++ 'p' > U+110A3  c 𑂣 PA
++ 'f' > U+110A4  c 𑂤 PHA
++ 'b' > U+110A5  c 𑂥 BA
++ 'm' > U+110A7  c 𑂧 MA
++ 'y' > U+110A8  c 𑂨 YA
++ 'r' > U+110A9  c 𑂩 RA
++ 'l' > U+110AA  c 𑂪 LA
++ 'v' > U+110AB  c 𑂫 VA
++ 'w' > U+110AB  c 𑂫 VA
++ 's' > U+110AE  c 𑂮 SA
++ 'S' > U+110AC  c 𑂬 SHA
++ 'h' > U+110AF  c 𑂯 HA
+
+c --- Aspirated & Digraph Consonants (Hinglish + h) ---
+U+1108D + 'h' > U+1108E  c kh -> 𑂎 KHA
+U+1108F + 'h' > U+11090  c gh -> 𑂐 GHA
+U+11092 + 'h' > U+11093  c ch -> 𑂓 CHA
+U+11094 + 'h' > U+11095  c jh -> 𑂕 JHA
+U+11097 + 'h' > U+11098  c Th -> 𑂘 TTHA
+U+11099 + 'h' > U+1109B  c Dh -> 𑂛 DDHA
+U+1109A + 'h' > U+1109C  c Rh -> 𑂜 RHA
+U+1109E + 'h' > U+1109F  c th -> 𑂟 THA
+U+110A0 + 'h' > U+110A1  c dh -> 𑂡 DHA
+U+110A3 + 'h' > U+110A4  c ph -> 𑂤 PHA
+U+110A5 + 'h' > U+110A6  c bh -> 𑂦 BHA
+U+110AE + 'h' > U+110AC  c sh -> 𑂬 SHA
+U+110AC + 'h' > U+110AD  c Sh / shh -> 𑂭 SSA
+
+c --- Nasals & Special Consonants ---
+U+110A2 + 'g' > U+11091  c ng -> 𑂑 NGA
+U+110A2 + 'y' > U+11096  c ny -> 𑂖 NYA
+
+c --- Diacritics, Halant (Virama) & Nukta ---
++ 'M' > U+11081  c 𑂁 Anusvara
++ '~' > U+11080  c 𑂀 Candrabindu
++ 'H' > U+11082  c 𑂂 Visarga
++ '\' > U+110B9  c 𑂹 Virama / Halant
++ 'x' > U+110B9  c 𑂹 Virama / Halant
++ '.' > U+110BA  c 𑂺 Nukta
+
+c --- Punctuation ---
++ '|' > U+110BE  c 𑂾 Kaithi Danda
+U+110BE + '|' > U+110BF  c 𑂿 Kaithi Double Danda
++ '@' > U+110BB  c 𑂻 Kaithi Abbreviation Sign
++ '#' > U+110BD  c 𑂽 Kaithi Number Signs
