@@ -1,5 +1,13 @@
 # Change History — Luri Keyboard (Southern Luri)
 
+## 1.1.0 — 2026-12-28
+
+- Replaced desktop and touch `ê`/`Ê` with `ė`/`Ė`.
+- Added a dedicated mobile row for `â ä ė ž š đ ǧ ṅ ü ö`.
+- Set the third mobile row punctuation key to comma normally and double quote on Shift/Caps.
+- Matched Backspace width to Shift and slightly increased Space width.
+- Updated usage documentation for the new layout and version.
+
 ## 1.0.8
 
 - Updated documentation to use "Southern Luri" (ISO 639-3: `luz`, BCP 47: `luz-Latn`).
