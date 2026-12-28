@@ -1,7 +1,7 @@
 Unifon keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

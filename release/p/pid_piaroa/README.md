@@ -1,9 +1,7 @@
 Piaroa keyboard
 ===============
 
-© 2022 Eddie Antonio Santos
-
-Version 1.2.0
+© Eddie Antonio Santos
 
 Description
 -----------

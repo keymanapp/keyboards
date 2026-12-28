@@ -1,9 +1,7 @@
 Bangla Munir keyboard
 ==============
 
-© 2007-2019 Arun Sarkar
-
-Version 1.1
+© Arun Sarkar
 
 Description
 -----------

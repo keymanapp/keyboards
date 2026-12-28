@@ -1,9 +1,7 @@
 Pasifika Keyboard
 =====================
 
-Copyright (C) 2018 Enabling Languages
-
-Version 2.1
+Copyright (C) Enabling Languages
 
 __DESCRIPTION__
 Pasifika is a keyboard layout that supports Cook Islands Maori, Fijian, Hawaiian, Maori, Niuean, Samoan, Tahitian, and Tongan.

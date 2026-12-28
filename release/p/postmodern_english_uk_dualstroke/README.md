@@ -1,7 +1,7 @@
 Postmodern English UK DualStroke keyboard
 ==============
 
-© 2022 - 2023, The Postmodern English Project
+© The Postmodern English Project
 
 Description
 -----------

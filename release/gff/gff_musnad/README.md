@@ -1,9 +1,7 @@
 𐩣𐩯𐩬𐩵 (Musnad) Keyboard
 ==============
 
-© 2020 Ge'ez Frontier Foundation
-
-Version 1.0
+© Ge'ez Frontier Foundation
 
 Description
 -----------

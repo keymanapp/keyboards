@@ -1,7 +1,7 @@
 Old Sogdian keyboard
 ==============
 
-© 2024 SIL Global
+© SIL Global
 
 
 Description

@@ -1,7 +1,7 @@
 French (ZHJAY) keyboard
 ==============
 
-(c) SIL International
+(c) SIL Global
 
 
 

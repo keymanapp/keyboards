@@ -1,8 +1,6 @@
 Kreative SuperPET keyboard
 ==============
 
-Version 1.1
-
 Description
 -----------
 This keyboard is designed for typing symbols. It is based on the PETSCII character set

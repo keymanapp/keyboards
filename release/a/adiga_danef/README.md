@@ -1,9 +1,7 @@
 Adiga Danef keyboard
 ==============
 
-© 2022 Haroon Showgan
-
-Version 1.0
+© Haroon Showgan
 
 Description
 -----------

@@ -1,9 +1,7 @@
 Wakhi Anglicized keyboard based on English (US)
 ==============
 
-© 2020 Wakhi Tajik Cultural Association
-
-Version 1.0
+© Wakhi Tajik Cultural Association
 
 Description
 -----------

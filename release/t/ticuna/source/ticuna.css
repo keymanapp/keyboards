@@ -1,0 +1,167 @@
+/* Teclado Ticuna: visual minimalista no estilo do teclado do iOS.
+   Teclas chapadas, sem sombra nem borda, cantos arredondados, teclas especiais da mesma cor
+   das letras e barra de espaço limpa. Acompanha o modo claro/escuro do celular.
+   Tudo fica dentro de .kmw-keyboard-ticuna para não mexer em outros teclados. */
+
+.kmw-keyboard-ticuna .kmw-key {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 9px !important;
+}
+
+.kmw-keyboard-ticuna .kmw-key-default,
+.kmw-keyboard-ticuna .kmw-key-shift,
+.kmw-keyboard-ticuna .kmw-key-special {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Shift ligado, caps lock e aba de emoji ativa: cinza leve para dar para ver que está ativo */
+.kmw-keyboard-ticuna .kmw-key-shift-on,
+.kmw-keyboard-ticuna .kmw-key-special-on {
+  background-color: #aeb3be !important;
+  color: #000000 !important;
+}
+
+/* Letras um pouco maiores e na fonte do sistema */
+.kmw-keyboard-ticuna .kmw-key-default {
+  font-size: 125%;
+}
+.kmw-keyboard-ticuna .kmw-key-default .kmw-key-text {
+  font-family: -apple-system, system-ui, Roboto, "Segoe UI", sans-serif;
+}
+
+/* Tecla pressionada: um tom mais escuro */
+.kmw-keyboard-ticuna .kmw-key.kmw-key-touched {
+  background-color: #c9ccd2 !important;
+}
+
+/* Barra de espaço limpa, sem o nome do teclado */
+.kmw-keyboard-ticuna .kmw-spacebar-caption {
+  opacity: 0 !important;
+}
+
+/* Fundo do teclado e barra de sugestões: a cor padrão do Keyman muda por sistema (no Android claro fica escura).
+   :has() limita ao quadro que contém este teclado. */
+.kmw-osk-frame:has(.kmw-keyboard-ticuna),
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-banner-bar {
+  background-color: #d1d4d9 !important;
+}
+.kmw-keyboard-ticuna .kmw-key-layer-group {
+  background-color: transparent !important;
+}
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggest-option,
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggestion-text {
+  color: #000000 !important;
+}
+
+/* Sugestões na mesma fonte das teclas */
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggest-option,
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggestion-text {
+  font-family: -apple-system, system-ui, Roboto, "Segoe UI", sans-serif !important;
+}
+
+/* Emojis: um pouco maiores nas teclas da aba */
+.kmw-keyboard-ticuna .kmw-key-layer[data-layer^="emoji"] .kmw-key-text,
+.kmw-keyboard-ticuna [id^="emoji"].kmw-key .kmw-key-text {
+  font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+
+/* Ícones de ⌫, 123 e emoji no desenho do iPhone: caracteres Unicode (ver gerar_layout.py) na fonte do sistema */
+.kmw-keyboard-ticuna .kmw-key-special .kmw-key-text {
+  font-family: -apple-system, system-ui, Roboto, "Segoe UI", sans-serif !important;
+}
+.kmw-keyboard-ticuna [id$="-K_NUMLOCK"] .kmw-key-text,
+.kmw-keyboard-ticuna [id$="-T_NUMEROS"] .kmw-key-text,
+.kmw-keyboard-ticuna [id$="-T_SIMBOLOS"] .kmw-key-text,
+.kmw-keyboard-ticuna [id$="-T_LETRAS"] .kmw-key-text {
+  font-size: 90% !important;
+}
+.kmw-keyboard-ticuna [id$="-K_BKSP"] .kmw-key-text {
+  font-size: 105% !important;
+  font-weight: 300;
+}
+.kmw-keyboard-ticuna [id$="-T_EMOJI"] .kmw-key-text {
+  font-family: -apple-system, system-ui, "Segoe UI Symbol", "Noto Sans Symbols", sans-serif !important;
+  font-size: 115% !important;
+}
+
+/* Balão da tecla pressionada na mesma fonte das teclas (antes caía na fonte serifada padrão) */
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip,
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip * {
+  font-family: -apple-system, system-ui, Roboto, "Segoe UI", sans-serif !important;
+}
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip-cap,
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip-tip {
+  border: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Menu de acentos (pressionar e segurar) no estilo do iPhone: mais espaço entre as letras, cantos mais
+   redondos, sombra leve e a letra escolhida em azul */
+.kmw-keyboard-ticuna #kmw-popup-keys {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  padding: 4px 6px !important;
+}
+.kmw-keyboard-ticuna #kmw-popup-keys .kmw-key-square-ex {
+  padding: 0 3px !important;
+}
+.kmw-keyboard-ticuna #kmw-popup-keys .kmw-key {
+  border-radius: 8px !important;
+  background-color: transparent !important;
+}
+.kmw-keyboard-ticuna #kmw-popup-keys .kmw-key .kmw-key-text {
+  font-family: -apple-system, system-ui, Roboto, "Segoe UI", sans-serif !important;
+}
+.kmw-keyboard-ticuna #kmw-popup-keys .kmw-key.kmw-key-touched {
+  background-color: #0a84ff !important;
+  color: #ffffff !important;
+}
+
+/* Barra de sugestões: cada sugestão com cerca de 1/3 da largura, então aparecem umas 3 por vez
+   (as outras seguem rolando para o lado) */
+.kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggest-option {
+  min-width: calc(100% / 3) !important;
+  box-sizing: border-box;
+  text-align: center;
+  justify-content: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna),
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-banner-bar {
+    background-color: #1f1f21 !important;
+  }
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggest-option,
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-suggestion-text {
+    color: #ffffff !important;
+  }
+  .kmw-keyboard-ticuna .kmw-key-default,
+  .kmw-keyboard-ticuna .kmw-key-shift,
+  .kmw-keyboard-ticuna .kmw-key-special {
+    background-color: #434345 !important;
+    color: #ffffff !important;
+  }
+  /* Shift ligado: tecla clara com seta escura, como no iOS */
+  .kmw-keyboard-ticuna .kmw-key-shift-on,
+  .kmw-keyboard-ticuna .kmw-key-special-on {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  .kmw-keyboard-ticuna .kmw-key.kmw-key-touched {
+    background-color: #6b6b6e !important;
+  }
+  /* Menu de acentos e balão no escuro: mesma cor das teclas */
+  .kmw-keyboard-ticuna #kmw-popup-keys {
+    background-color: #434345 !important;
+  }
+  .kmw-keyboard-ticuna #kmw-popup-callout {
+    border-top-color: #434345 !important;
+  }
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip-cap,
+  .kmw-osk-frame:has(.kmw-keyboard-ticuna) .kmw-keytip-tip {
+    background-color: #434345 !important;
+    color: #ffffff !important;
+  }
+}

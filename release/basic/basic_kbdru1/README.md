@@ -1,9 +1,7 @@
 Russian (Typewriter) Basic keyboard
 ==============
 
-© 2009-2019 SIL International
-
-Version 1.1
+© SIL Global
 
 Description
 -----------

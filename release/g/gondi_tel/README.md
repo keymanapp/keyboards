@@ -1,7 +1,7 @@
 Gondi (Telugu) Keyboard
 =======================
 
-Copyright (C) SIL International
+Copyright (C) SIL Global
 
 __DESCRIPTION__
 This Gondi (Telugu) keyboard has been designed for typing the Adilabad Gondi (wsg) language spoken in 

@@ -1,9 +1,7 @@
 Romanian (Standard) Basic keyboard
 ==============
 
-(c) 2009-2019 SIL International
-
-Version 1.1
+(c) SIL Global
 
 Description
 -----------

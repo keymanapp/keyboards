@@ -1,7 +1,7 @@
 Formosa keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 
 

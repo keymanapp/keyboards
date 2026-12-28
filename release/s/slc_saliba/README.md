@@ -1,9 +1,7 @@
 Sáliba keyboard/Teclado sáliba
 ===============
 
-© 2022 Jorge Emilio Rosés Labrada and Eddie Antonio Santos.
-
-Version 1.0.0
+© Jorge Emilio Rosés Labrada and Eddie Antonio Santos.
 
 Description
 -----------

@@ -3,8 +3,6 @@ Teggargrent keyboard
 
 © PROEL
 
-Version 1.0
-
 Description
 -----------
 

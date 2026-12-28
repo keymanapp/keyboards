@@ -1,7 +1,7 @@
 Umatilla Sahaptin/Ičiškíin Keyboard
 ==============
 
-© 2021 Confederated Tribes of the Umatilla Indian Reservation
+© Confederated Tribes of the Umatilla Indian Reservation
 
 Description
 -----------

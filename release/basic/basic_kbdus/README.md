@@ -1,9 +1,7 @@
 US Basic keyboard
 ==============
 
-© 2008-2020 SIL International
-
-Version 1.2
+© SIL Global
 
 Description
 -----------

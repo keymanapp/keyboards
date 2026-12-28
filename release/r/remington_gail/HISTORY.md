@@ -1,6 +1,10 @@
 Remington GAIL (SIL) Change History
 ====================
 
+1.1.2 (7 Dec 2026)
+----------------
+* Updated to use new version of "shared" Annapurna SIL font
+
 1.1.1 (2026-Oct-1)
 ----------------
 * Update rule for numpad to use NCAPS

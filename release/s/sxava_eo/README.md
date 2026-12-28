@@ -1,9 +1,7 @@
 Sxava Esperanto keyboard
 ==============
 
-© 2023 Veotri
-
-Version 1.0
+© Veotri
 
 Description
 -----------

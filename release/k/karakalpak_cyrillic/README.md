@@ -1,7 +1,5 @@
 # Karakalpak Cyrillic keyboard
 
-Version 0.2
-
 ## Description
 
 This keyboard is designed for Cyrillic script of Karakalpak Language.

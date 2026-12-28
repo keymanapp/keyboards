@@ -23,7 +23,7 @@ Examples: Type `saMskRta` for ஸம்₂ஸ்க்ரு₂த.
 ## Details
 
 - The closely related transliteration scheme [here](https://github.com/indic-transliteration/indic_transliteration_py/blob/master/indic_transliteration/sanscript/schemes/data/brahmic/tamil_subscripted.toml)
-- The motivation behind some basic additions made to the basic ITRANS scheme is described [here](https://sanskrit-coders.github.io/input/optitrans/), along with a tabulated comparison with several other transliteration schemes.
+- The motivation behind some basic additions made to the basic ITRANS scheme is described [here](https://vishvAsa.github.io/notes/computing/os/input/optitrans/), along with a tabulated comparison with several other transliteration schemes.
 
 ## Contribution
 Fixes and improvements are welcome.  

@@ -1,7 +1,7 @@
 த99-விரிவு | ta99 Extended Keyboard
 ==============
 
-(c) thamizha.com and SIL International
+(c) thamizha.com and SIL Global
 
 Description
 -----------

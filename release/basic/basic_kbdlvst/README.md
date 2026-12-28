@@ -1,7 +1,7 @@
 Latvian (Standard) Basic keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

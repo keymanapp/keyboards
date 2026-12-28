@@ -1,9 +1,7 @@
 Sami Extended Norway Basic keyboard
 ==============
 
-(c) SIL International
-
-Version 1.1.1
+(c) SIL Global
 
 Description
 -----------

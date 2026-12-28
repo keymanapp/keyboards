@@ -1,8 +1,6 @@
 # Thok Nath Keyboard
 
-Copyright (C) 2015-2018 Enabling Languages
-
-Version 1.6
+Copyright (C) Enabling Languages
 
 Keyboard layout (formerly nuer13.kmn) designed for Nuer
 

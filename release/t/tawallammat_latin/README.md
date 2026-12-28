@@ -1,9 +1,7 @@
 Tawallammat Latin keyboard
 ==============
 
-© 2020 Christian Grandouiller
-
-Version 1.2
+© Christian Grandouiller
 
 Description
 -----------

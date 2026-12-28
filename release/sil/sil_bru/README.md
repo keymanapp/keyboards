@@ -1,9 +1,7 @@
 Bru keyboard
 ==============
 
-© 2013-2021 SIL International
-
-Version 1.1
+© SIL Global
 
 Description
 -----------

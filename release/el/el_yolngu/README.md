@@ -1,9 +1,7 @@
 Yolngu Keyboard
 =====================
 
-Copyright (C) 2003-2019 Vicnet, State Library of Victoria
-
-Version 2.2.1
+Copyright (C) Vicnet, State Library of Victoria
 
 Unicode keyboard layout for the Yolngu-matha languages.
 

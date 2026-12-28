@@ -1,7 +1,7 @@
 Nubian (SIL) Keyboard Data
 -------------
 
-* Copyright:      (C) SIL International
+* Copyright:      (C) SIL Global
 * BCP-47 codes:   dgl-Copt, fia-Copt, xnz-Copt
 * Author:         Lorna Evans
 

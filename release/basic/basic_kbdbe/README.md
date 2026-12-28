@@ -1,9 +1,7 @@
 Belgian French Basic keyboard
 ==============
 
-© 2009-2020 SIL International
-
-Version 1.1.1
+© SIL Global
 
 Description
 -----------

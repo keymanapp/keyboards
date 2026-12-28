@@ -1,4 +1,4 @@
-<?php 
+<?php
   $pagename = "Khmer Angkor";
   $pagetitle = "Khmer Angkor Keyboard Help";
   $pagestyle = <<<END
@@ -3971,7 +3971,7 @@ superscript vowels or above vowels.</span></p>
 
 <p class=MsoFootnoteText><a name="_ftn4"></a><a href="#_ftnref4"><span
 class=MsoFootnoteReference><span lang=EN-GB style='font-size:8.0pt'>[4]</span></span></a>
-Three characters play a role similar to that of vowels, thus they are called 
+Three characters play a role similar to that of vowels, thus they are called
 ‘pseudo vowel’. <br>
 They are: <span lang=KHM style='font-size:8.0pt;font-family:"Busra"'>&#6086;
 </span><span style='font-family:"Courier New"'>[U+17C6]</span>,<span lang=KHM
@@ -4002,9 +4002,6 @@ lang=KHM> </span><span style='font-family:"Courier New"'>[U+17C8]</span>.</p>
 </ul>
 
 <h1>More Information</h1>
-<p style="text-align: justify;">
-
-</p>
 
 <ul style="list-style-type:circle">
     <li><a href="http://unicode.org/charts/PDF/U1780.pdf">Khmer character chart</a></li>

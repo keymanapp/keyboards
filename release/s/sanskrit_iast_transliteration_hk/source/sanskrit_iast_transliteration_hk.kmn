@@ -1,0 +1,77 @@
+﻿store(&VERSION) '10.0'
+store(&NAME) 'Sanskrit IAST Transliteration (HK)'
+store(&TARGETS) 'web desktop'
+store(&COPYRIGHT) '© Saarthaka Schoen'
+store(&KEYBOARDVERSION) '1.4'
+store(&VISUALKEYBOARD) 'sanskrit_iast_transliteration_hk.kvks'
+store(&mnemoniclayout) "1"
+store(&hotkey) '[CTRL ALT K_T]'   c Ctrl+Alt+t
+store(&MESSAGE) 'Keyboard for IAST Transliteration of Sanskrit Devanagari with Harvard-Kyoto input scheme. Support of common vedic svaras.'
+
+begin Unicode > use(main)
+
+group(main) using keys
+
+c Store 
+store(uppercase)   'A' 'I' 'U' 'T' 'D' 'G' 'J' 'N' 'Z' 'S' 'H' 
+store(translitU)   'ā' 'ī' 'ū' 'ṭ' 'ḍ' 'ṅ' 'ñ' 'ṇ' 'ś' 'ṣ' 'ḥ' 
+store(translitUU)  'Ā' 'Ī' 'Ū' 'Ṭ' 'Ḍ' 'Ṅ' 'Ñ' 'Ṇ' 'Ś' 'Ṣ' 'Ḥ' 
+store(vowel)       'a' 'i' 'u' 'A' 'I' 'U' 
+store(vowelDT)     'ā' 'ī' 'ū' 'Ā' 'Ī' 'Ū'
+store(vowelKey)    'a' 'i' 'u'
+store(vowAnU)      'R' 'L'
+store(vowAnT)      'ṛ' 'ḷ'
+store(vowAndhIrgaT)'ṝ' 'ḹ'
+store(vowAnTL)     'ṛ' 'ḷ' 'ṃ' 'ṝ' 'ḹ'
+store(vowAnTU)     'Ṛ' 'Ḷ' 'Ṃ' 'Ṝ' 'Ḹ'
+
+c useful characters
+'V'+ 'V' > '√'        c root/dhAtu
+'--' + '^' > U+2013 c long hyphen
+ 
+c svaras/vedic accents + ḻ
++ '#' > U+030D        c svarita
++ '"' > U+030D        c svarita (alternative)
++ '_' > U+0331        c anudAtta
+U+030D + '#' > U+030E c dIrgha svarita
+U+030D + '"' > U+030E c dIrgha svarita (alternative)
+U+030E + '#' > '#'    c #
+U+030E + '"' > '"'    c "
+U+0331 + '_' > '_'    c _
++ 'x' > 'ḻ'           c cerebral vedic ḻ
+'s' + 'h' > 'ś'        c sh = ś (alternative to Z)
+
+c deadkey
++ '^' > dk(noU)
+
+c Rules for uppercase transliteration
++ any(uppercase) > index(translitU,1) use(rota) 
++ any(vowelKey) > index(vowelKey,1) use(rota)
++ any(vowAnU) > index(vowAnT,1) use(rota)
+any(translitU) + '=' > index(translitUU,1)    c Uppercase Translit characters
+any(vowAnTL) + '=' > index(vowAnTU,1)    c Uppercase Translit characters
+
+c anusvAraH and candrabinduH
++ 'M' > 'ṃ'                          c M   = ṃ
+'ṃ' + 'M' > 'm' U+0310 dk(mm)        c MM  = m̐ (Unicode m + combining candrabindu)
+'m' U+0310 dk(mm) + 'M' > 'M'         c MMM = M
+'m' U+0310 + '=' > 'M' U+0310         c uppercase M̐
+'m' + 'M' > 'm̐'  c combined candrabinduH with m
++ '~' > "̐"       c single combined candrabinduH
+"̐" + '~' > '~'   c ~
+
+group(rota)
+
+c Rules for uppercase without transliteration
+any(translitU) index(translitU,1) > index(uppercase,1)
+
+c Rules for doubbeling letters
+any(vowel) index(vowel,1) > index(vowelDT,1)
+c any(vowel) dk(noU) > index(vowel,1)
+
+c Rules for doubbeling R,L and M
+any(vowAnT) index(vowAnT,1) > index(vowAndhIrgaT,1) 
+any(vowAndhIrgaT) index(vowAnT,1) > index(vowAnU,1)
+
+
+c end of keyboard

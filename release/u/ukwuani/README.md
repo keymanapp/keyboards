@@ -1,7 +1,7 @@
 Ukwuani keyboard
 ==============
 
-© 2022 ULDECF
+© ULDECF
 
 
 Description

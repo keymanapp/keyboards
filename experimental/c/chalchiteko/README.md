@@ -1,7 +1,7 @@
 Chalchiteko keyboard
 ==============
 
-(c) SIL International
+(c) SIL Global
 
 Description
 -----------

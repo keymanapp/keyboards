@@ -2,9 +2,7 @@ Keyboard Data
 -------------
 
 * Name:           Yidgha Phonetic
-* Copyright:      (C) 2018-2020 Forum for Language Initiatives
-* Version:        1.0.3
-* Keyman Version: 10.0
+* Copyright:      (C) Forum for Language Initiatives
 * BCP-47 codes:   ydg-Arab
 
 Description

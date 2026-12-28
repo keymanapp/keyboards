@@ -1,7 +1,7 @@
 Santali (Latin) keyboard
 ==============
 
-© SIL International
+© SIL Global
 
 Description
 -----------

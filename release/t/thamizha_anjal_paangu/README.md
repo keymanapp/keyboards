@@ -1,7 +1,7 @@
 அஞ்சல் பாங்கு | Anjal Paangu Keyboard
 ==============
 
-(c) thamizha.com and SIL International
+(c) thamizha.com and SIL Global
 
 Description
 -----------

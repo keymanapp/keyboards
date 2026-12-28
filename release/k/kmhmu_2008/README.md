@@ -1,9 +1,7 @@
 Kmhmu 2008 Keyboard
 =====================
 
-Copyright (C) 2008-2018 John Durdin
-
-Version 1.1
+Copyright (C) John Durdin
 
 __DESCRIPTION__
 Lao-script Kmhmu language keyboard

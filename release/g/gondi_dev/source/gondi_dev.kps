@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Package>
   <System>
-    <KeymanDeveloperVersion>17.0.206.0</KeymanDeveloperVersion>
+    <KeymanDeveloperVersion>20.0.9.0</KeymanDeveloperVersion>
     <FileVersion>7.0</FileVersion>
   </System>
   <Options>
     <ExecuteProgram></ExecuteProgram>
     <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+    <WelcomeFile>welcome\welcome.htm</WelcomeFile>
     <MSIFileName>C:\Program Files (x86)\Common Files\Keyman\Cached Installer Files\{A31C0349-7FF4-4336-86A7-E6991C807690}\keymandesktop.msi</MSIFileName>
     <MSIOptions></MSIOptions>
     <FollowKeyboardVersion/>
-    <LicenseFile>..\LICENSE.md</LicenseFile>
   </Options>
   <StartMenu>
     <Folder></Folder>
@@ -19,10 +20,10 @@
   <Info>
     <Version URL=""></Version>
     <Name URL="">Gondi (Devanagari)</Name>
-    <Copyright URL="">© 2018-2023 SIL International</Copyright>
+    <Copyright URL="">© SIL Global</Copyright>
     <Author URL="mailto:mark_penny@sil.org">Mark Penny</Author>
     <WebSite URL="http:\\gondwana.in">http:\\gondwana.in</WebSite>
-    <Description>This keyboard has been designed for typing various Gondi languages
+    <Description URL="">This keyboard has been designed for typing various Gondi languages
 spoken in Central India using the Devanagari script.</Description>
   </Info>
   <Files>
@@ -140,12 +141,22 @@ spoken in Central India using the Devanagari script.</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.md</FileType>
     </File>
+    <File>
+      <Name>..\..\..\shared\fonts\sil\annapurna_sil\AnnapurnaSIL-Medium.ttf</Name>
+      <Description>Font Annapurna SIL Medium</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.ttf</FileType>
+    </File>
+    <File>
+      <Name>..\..\..\shared\fonts\sil\annapurna_sil\AnnapurnaSIL-SemiBold.ttf</Name>
+      <Description>Font Annapurna SIL SemiBold</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.ttf</FileType>
+    </File>
   </Files>
   <Keyboards>
     <Keyboard>
-      <Name>Gondi (Devanagari)</Name>
       <ID>gondi_dev</ID>
-      <Version>1.1.2</Version>
       <OSKFont>..\..\..\shared\fonts\sil\annapurna_sil\AnnapurnaSIL-Regular.ttf</OSKFont>
       <DisplayFont>..\..\..\shared\fonts\sil\annapurna_sil\AnnapurnaSIL-Regular.ttf</DisplayFont>
       <Languages>
