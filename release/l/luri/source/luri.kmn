@@ -12,6 +12,20 @@ begin Unicode > use(main)
 begin NewContext > use(start)
 begin PostKeystroke > use(post)
 
+group(handleSpace)
+  platform('touch') if(ac = '1') > layer('shift') set(ac = '0')
+
+group(layerControl) readonly
+  platform('touch') if(&layer = 'numeric') > layer('numeric')
+  platform('touch') if(&layer = 'shift') > layer('default')
+  nomatch > layer('default')
+
+group(start) readonly
+  platform('touch') > layer('shift')
+
+group(post) readonly
+  platform('touch') if(&newLayer = "") > use(layerControl)
+
 group(main) using keys
 
 c Desktop RALT+Luri combinations
@@ -131,6 +145,7 @@ c Numbers, punctuation and symbols
 + [K_EQUAL] > '='
 + [K_PERIOD] > '.' set(ac = '1')
 + [K_COMMA] > ','
++ [SHIFT K_COMMA] > ','
 + [SHIFT K_BKQUOTE] > '~'
 + [SHIFT K_1] > '!'
 + [SHIFT K_2] > '@'
@@ -149,7 +164,6 @@ c Numbers, punctuation and symbols
 + [SHIFT K_RBRKT] > '}'
 + [SHIFT K_QUOTE] > '"'
 + [SHIFT K_EQUAL] > '+'
-+ [SHIFT K_COMMA] > '<'
 + [SHIFT K_PERIOD] > '>'
 + [SHIFT K_BKSLASH] > '|'
 + [K_BKSLASH] > '\'
@@ -247,19 +261,4 @@ c Emoji hearts, symbols & reactions (U_2764 + sk)
 + [U_1F389] > U+1F389
 + [U_1F64F] > U+1F64F
 + [U_1F44D] > U+1F44D
-+ [U_1F44F] > U+1F44F
 + [U_2705]  > U+2705
-
-group(handleSpace) readonly
-  platform('touch') if(ac = '1') > layer('shift') set(ac = '0')
-
-group(start) readonly
-  platform('touch') > layer('shift')
-
-group(post) readonly
-  platform('touch') if(&newLayer = "") > use(layerControl)
-
-group(layerControl) readonly
-  platform('touch') if(&layer = 'numeric') > context
-  platform('touch') if(&layer = 'shift') > layer('default')
-  nomatch > context
