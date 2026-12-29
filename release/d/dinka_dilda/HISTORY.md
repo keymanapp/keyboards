@@ -2,6 +2,11 @@
 
 ## Version History
 
+### 1.1 — 29 Dec 2026
+
+- Added a visible question mark key to all touch layers
+- Added an emoji key and emoji layer to the touch layout
+
 ### 1.0 — 16 Nov 2026
 
 - Initial release of Dinka (DILDA) keyboard
