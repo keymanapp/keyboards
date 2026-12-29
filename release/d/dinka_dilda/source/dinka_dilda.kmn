@@ -1,6 +1,6 @@
 ﻿c -------------------------------------------------------------
 c  dinka_dilda.kmn
-c (Version 1.0)
+c (Version 1.1)
 c
 c Thuɔŋjäŋ keyboard with DILDA unified writing system
 c
@@ -16,7 +16,7 @@ c -------------------------------------------------------------
 
   store(&version) "10.0"
   store(&NAME) 'Dinka (DILDA)'
-  store(&KEYBOARDVERSION) '1.0'
+  store(&KEYBOARDVERSION) '1.1'
   store(&COPYRIGHT) '© Lahat Mariel Apach'
   store(&mnemoniclayout) "0"
   store(&MESSAGE) 'Dinka (Thuɔŋjäŋ) keyboard aligned with DILDA unified writing system'
@@ -337,6 +337,9 @@ c -------------------------------------------------------------
   + [SHIFT T_DH] > "DH"
   + [SHIFT T_NH] > "NH"
   + [SHIFT T_NY] > "NY"
+
+  c Emoji layer switch (touch): the key only changes layer, no output
+  + [T_EMOJI] > nul
 
   c ------------------------------------------------
   c ADD additional rules here:

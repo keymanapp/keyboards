@@ -45,6 +45,12 @@
 
 <p>The digraphs <strong>th</strong>, <strong>dh</strong>, <strong>nh</strong>, and <strong>ny</strong> are typed by pressing both keys. On touch devices, they are also available as long-press options on their base consonant keys.</p>
 
+<h3>Question mark and emojis</h3>
+
+<p>On a desktop computer or laptop, press <kbd>Shift</kbd><kbd>/</kbd> to type a question mark. On touch devices, the <kbd>?</kbd> key is to the right of the space bar.</p>
+
+<p>On touch devices, tap the <kbd>☺︎</kbd> key to the left of the space bar to open the emoji layer, and tap <kbd>abc</kbd> to return to letters.</p>
+
 <h3>Backspace key</h3>
 
 <p><kbd>Back Space</kbd> will delete a single letter, including accented vowels.</p>
@@ -54,7 +60,7 @@
 <p><kbd>Ctrl</kbd><kbd>Back Space</kbd> will delete a long breathy vowel.</p>
 
 <h2>Tablet Keyboard Layout</h2>
-<div id='osk-tablet' data-states='default shift numeric'></div>
+<div id='osk-tablet' data-states='default shift numeric emoji'></div>
 
 <h2>Acknowledgments</h2>
 

@@ -25,6 +25,8 @@ This keyboard provides full support for typing Thuɔŋjäŋ, a language spoken i
 
 Long-press any vowel key to access all three accent variants (acute, diaeresis, circumflex) in both lowercase and uppercase. Long-press consonant keys (t, d, n, y) for digraphs (th, dh, nh, ny).
 
+The question mark has its own key beside the space bar. Tap the ☺︎ key to open the emoji layer, and `abc` to return to letters.
+
 ## Font
 
 The keyboard includes the **Noto Sans Dinka** custom font that renders capital Ŋ in the correct "n-form" (matching lowercase ŋ), as required for African languages per Microsoft typography standards.
