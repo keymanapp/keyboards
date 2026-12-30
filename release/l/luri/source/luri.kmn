@@ -1,7 +1,7 @@
-﻿c Luri Mobile Keyboard
+C Luri Mobile Keyboard
 store(&VERSION) '10.0'
 store(&NAME) 'Luri'
-store(&KEYBOARDVERSION) '1.1.0'
+store(&KEYBOARDVERSION) '1.0.8'
 store(&TARGETS) 'any'
 store(&VISUALKEYBOARD) 'luri.kvks'
 store(&LAYOUTFILE) 'luri.keyman-touch-layout'
@@ -89,11 +89,6 @@ c Luri specific touch long-press tokens — case-insensitive IDs with SHIFT vari
 + [SHIFT T_l_stroke] > 'Ł'
 + [T_n_dot] > 'ṅ'
 + [SHIFT T_n_dot] > 'Ṅ'
-+ [T_dot]       > '.' set(ac = '1')
-+ [SHIFT T_dot] > '.' set(ac = '1')
-+ [T_comma]       > ','
-+ [SHIFT T_comma] > ','
-
 
 c Numbers and punctuation
 + [K_1] > '1'
@@ -144,20 +139,20 @@ c Desktop shifted punctuation
 + [K_BKSLASH] > '\'
 
 c Touch-only punctuation keys
-+ [U_003A]       > ':'
-+ [U_003B]       > ';'
-+ [U_002A]       > '*'
-+ [U_0026]       > '&'
-+ [U_002B]       > '+'
-+ [U_003F]       > '?' set(ac = '1')
-+ [U_0021]       > '!' set(ac = '1')
-+ [U_0027]       > "'"
-+ [U_0028]       > '('
-+ [U_0029]       > ')'
-+ [U_0022]       > '"'
-+ [U_002E]       > '.' set(ac = '1')
-+ [U_002C]       > ','
-+ [U_003C]       > '<'
++ [U_003A]   > ':'
++ [U_003B]   > ';'
++ [U_002A]   > '*'
++ [U_0026]   > '&'
++ [U_002B]   > '+'
++ [U_003F]   > '?' set(ac = '1')
++ [U_0021]   > '!' set(ac = '1')
++ [U_0027]   > "'"
++ [U_0028]   > '('
++ [U_0029]   > ')'
++ [U_0022]   > '"'
++ [U_002E]   > '.'
++ [U_002C]   > ','
++ [U_003C]   > '<'
 
 c Symbols layer keys
 + [U_005B] > '['
