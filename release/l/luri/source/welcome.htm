@@ -1,52 +1,89 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Using the Luri Keyboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome - Luri (Sarvaxöyi) Keyboard 1.1.0</title>
   <style>
-    body { font-family: sans-serif; max-width: 800px; margin: 2em auto; line-height: 1.6; }
-    table { border-collapse: collapse; margin: 1em 0; }
-    th, td { border: 1px solid #ccc; padding: 0.4em 0.8em; text-align: left; }
-    th { background: #f0f0f0; }
-    code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+    }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    code, kbd {
+      background: #f3f4f6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.65rem; text-align: left; }
+    th { background: #f9fafb; }
+    .note {
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
   </style>
 </head>
 <body>
-  <h1>Using the Luri Keyboard (Southern Luri)</h1>
+  <h1>Luri (Sarvaxöyi) Keyboard — Version 1.1.0</h1>
+  <p>
+    This keyboard supports typing <strong>Luri (Sarvaxöyi)</strong> across desktop and mobile platforms
+    using standard Unicode characters.
+  </p>
 
-  <h2>Desktop</h2>
-  <p>Press <kbd>RALT</kbd> (Right Alt) + a letter to type Luri-specific characters:</p>
+  <h2>Mobile Touch Layout (5-Row)</h2>
+  <ul>
+    <li><strong>Row 1:</strong> Standard <code>Q–O</code> keys with long-press sub-keys (<code>sk</code>) for diacritics.</li>
+    <li><strong>Row 2:</strong> <code>A–L</code> with a <code>35</code>-unit left pad (<code>pad: 35</code>) for ergonomic thumb reach.</li>
+    <li><strong>Row 3:</strong> <code>Z–M</code> followed by <code>ö/Ö</code> and <code>P</code> at the end of the row.</li>
+    <li><strong>Row 4:</strong> Quick-access diacritic keys (<code>â</code>, <code>ä</code>, <code>ė</code>, <code>ž</code>, <code>š</code>, <code>ǧ</code>, <code>ü</code>) flanked by <code>Shift</code> and <code>BkSp</code>.</li>
+    <li><strong>Row 5:</strong> Control row with <code>123</code> (<code>115</code>), <code>Menu</code> (<code>90</code>), <code>Space</code> (<code>480</code>), <code>.</code> (<code>100</code>), and <code>Enter</code> (<code>115</code>).</li>
+  </ul>
+
+  <h2>Numeric &amp; Emoji Layer</h2>
+  <p>
+    Switch to <code>123</code> to access numbers, superscripts (<code>¹</code>, <code>²</code>, <code>³</code>, <code>°</code>),
+    typography/math symbols (<code>–</code>, <code>—</code>, <code>≠</code>, <code>≈</code>, <code>≤</code>, <code>≥</code>, <code>±</code>, <code>×</code>, <code>÷</code>, <code>…</code>),
+    and currency marks (<code>€</code>, <code>£</code>, <code>¥</code>).
+  </p>
+  <p>
+    Row 4 of the <code>numeric</code> layer includes two emoji keys with long-press sub-keys (38 emojis total):
+    <code>😊</code> (faces and reactions) and <code>❤️</code> (hearts, celebration, and reaction symbols).
+  </p>
+
+  <h2>Desktop Shortcuts (Right Alt / RALT)</h2>
   <table>
-    <tr><th>RALT + Key</th><th>Output</th><th>RALT + Shift + Key</th><th>Output</th></tr>
-    <tr><td>a</td><td>â</td><td>A</td><td>Â</td></tr>
-    <tr><td>e</td><td>ê</td><td>E</td><td>Ê</td></tr>
-    <tr><td>i</td><td>î</td><td>I</td><td>Î</td></tr>
-    <tr><td>o</td><td>ö</td><td>O</td><td>Ö</td></tr>
-    <tr><td>u</td><td>ü</td><td>U</td><td>Ü</td></tr>
-    <tr><td>s</td><td>š</td><td>S</td><td>Š</td></tr>
-    <tr><td>c</td><td>č</td><td>C</td><td>Č</td></tr>
-    <tr><td>z</td><td>ž</td><td>Z</td><td>Ž</td></tr>
-    <tr><td>d</td><td>đ</td><td>D</td><td>Đ</td></tr>
-    <tr><td>l</td><td>ł</td><td>L</td><td>Ł</td></tr>
-    <tr><td>n</td><td>ṅ</td><td>N</td><td>Ṅ</td></tr>
-    <tr><td>r</td><td>ř</td><td>R</td><td>Ř</td></tr>
-    <tr><td>g</td><td>ǧ</td><td>G</td><td>Ǧ</td></tr>
-    <tr><td>q</td><td>ä</td><td>Q</td><td>Ä</td></tr>
-    <tr><td>y</td><td>ë</td><td>Y</td><td>Ë</td></tr>
-  </table>
-  <p>Additional RALT punctuation:</p>
-  <table>
-    <tr><th>RALT + Key</th><th>Output</th></tr>
-    <tr><td>1</td><td>±</td></tr>
-    <tr><td>8</td><td>×</td></tr>
-    <tr><td>/</td><td>÷</td></tr>
-    <tr><td>[</td><td>«</td></tr>
-    <tr><td>]</td><td>»</td></tr>
+    <thead>
+      <tr>
+        <th>Key Combination</th>
+        <th>Output</th>
+        <th>Key Combination</th>
+        <th>Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><kbd>RALT</kbd> + <kbd>A</kbd></td><td><code>â</code> / <code>Â</code></td><td><kbd>RALT</kbd> + <kbd>Q</kbd></td><td><code>ä</code> / <code>Ä</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>E</kbd></td><td><code>ė</code> / <code>Ė</code></td><td><kbd>RALT</kbd> + <kbd>Y</kbd></td><td><code>ë</code> / <code>Ë</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>I</kbd></td><td><code>î</code> / <code>Î</code></td><td><kbd>RALT</kbd> + <kbd>O</kbd></td><td><code>ö</code> / <code>Ö</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>U</kbd></td><td><code>ü</code> / <code>Ü</code></td><td><kbd>RALT</kbd> + <kbd>S</kbd></td><td><code>š</code> / <code>Š</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>C</kbd></td><td><code>č</code> / <code>Č</code></td><td><kbd>RALT</kbd> + <kbd>Z</kbd></td><td><code>ž</code> / <code>Ž</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>D</kbd></td><td><code>đ</code> / <code>Đ</code></td><td><kbd>RALT</kbd> + <kbd>L</kbd></td><td><code>ł</code> / <code>Ł</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>N</kbd></td><td><code>ṅ</code> / <code>Ṅ</code></td><td><kbd>RALT</kbd> + <kbd>R</kbd></td><td><code>ř</code> / <code>Ř</code></td></tr>
+      <tr><td><kbd>RALT</kbd> + <kbd>G</kbd></td><td><code>ǧ</code> / <code>Ǧ</code></td><td><kbd>RALT</kbd> + <kbd>1</kbd> / <kbd>8</kbd> / <kbd>/</kbd></td><td><code>±</code> / <code>×</code> / <code>÷</code></td></tr>
+    </tbody>
   </table>
 
-  <h2>Touch (Mobile)</h2>
-  <p>Long-press a key to select its accented variant from the pop-up menu.</p>
-
-  <h2>Punctuation</h2>
-  <p>Standard punctuation keys are available on the numerals (<kbd>123</kbd>) and symbols layers.</p>
+  <div class="note">
+    <strong>Auto-capitalization:</strong> On mobile, capitalization activates at the start of a new context
+    and after sentence-ending punctuation (<code>.</code>, <code>?</code>, <code>!</code>) followed by a space,
+    then returns to the <code>default</code> layer after typing a letter.
+  </div>
 </body>
 </html>

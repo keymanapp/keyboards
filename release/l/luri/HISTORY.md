@@ -1,4 +1,18 @@
-# Change History — Luri Keyboard (Southern Luri)
+# Change History — Luri Keyboard (Sarvaxöyi)
+
+## 1.1.0 — 2026-12-29
+
+- Updated mobile touch layout (`.keyman-touch-layout`) to a 5-row layout with `pad: 35` on row 2 and `P` moved to the end of row 3.
+- Expanded `numeric` layer with superscripts, punctuation, math/currency sub-keys, and 38 emoji sub-keys (`😊` and `❤️` groups).
+- Added corresponding Unicode/touch rules and updated `layerControl` transitions in `luri.kmn`.
+- Fixed `K_E` in `luri.kvks` (`RA`/`RSA`) to output `ė`/`Ė` instead of `ê`/`Ê`.
+- Updated `welcome.htm`, `readme.htm`, and `luri.keyboard_info` for version `1.1.0`.
+
+- Replaced desktop and touch `ê`/`Ê` with `ė`/`Ė`.
+- Added a dedicated mobile row for `â ä ė ž š đ ǧ ṅ ü ö`.
+- Set the third mobile row punctuation key to comma normally and double quote on Shift/Caps.
+- Matched Backspace width to Shift and slightly increased Space width.
+- Updated usage documentation for the new layout and version.
 
 ## 1.0.8
 
