@@ -164,7 +164,8 @@ c Numbers, punctuation and symbols
 + [SHIFT K_RBRKT] > '}'
 + [SHIFT K_QUOTE] > '"'
 + [SHIFT K_EQUAL] > '+'
-+ [SHIFT K_PERIOD] > '>'
+platform('desktop') + [SHIFT K_PERIOD] > '>'
+platform('touch') + [SHIFT K_PERIOD] > '.' set(ac = '1')
 + [SHIFT K_BKSLASH] > '|'
 + [K_BKSLASH] > '\'
 + [U_003A] > ':'
