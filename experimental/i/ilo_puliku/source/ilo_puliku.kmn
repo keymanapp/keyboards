@@ -1,16 +1,18 @@
-c nasin Luka Pona: a flick keyboard for toki pona. One tap or flick types one whole word,
+c ilo Puliku: a flick keyboard for toki pona. One tap or flick types one whole word,
 c in Latin letters or as a sitelen pona character (UCSUR).
 c Generated from data/layout.json by scripts/make_keyman.py in https://github.com/shakessalmon/nasin-Luka-Pona
-store(&NAME) 'nasin Luka Pona'
+store(&NAME) 'ilo Puliku'
 store(&COPYRIGHT) '© 2026 ilo Puliku contributors'
 store(&VERSION) '17.0'
 store(&KEYBOARDVERSION) '0.10'
 store(&TARGETS) 'mobile'
-store(&LAYOUTFILE) 'nasin_luka_pona.keyman-touch-layout'
-store(&KMW_EMBEDCSS) 'nasin_luka_pona.css'
+store(&LAYOUTFILE) 'ilo_puliku.keyman-touch-layout'
+store(&KMW_EMBEDCSS) 'ilo_puliku.css'
 
 c the output the keyboard was last switched to: '1' = sitelen pona; kept between uses
 store(spmode) '0'
+c the layout of the ABC layer: '1' = as on the Japanese kana keyboard (ABC DEF ...), '0' = sronhatie; also kept
+store(abcj) '0'
 
 begin Unicode > use(main)
 begin NewContext > use(newcontext)
@@ -33,6 +35,12 @@ group(main) using keys
 c switching the output (the layer comes from the touch layout)
 + [T_to_sp] > set(spmode = '1') save(spmode)
 + [T_to_lat] > set(spmode = '0') save(spmode)
+
+c switching the ABC layout; the ABC key opens the one last used
++ [T_to_abcj] > set(abcj = '1') save(abcj)
++ [T_to_abc] > set(abcj = '0') save(abcj)
+if(abcj = '1') + [T_abc] > layer('abcj')
+if(abcj = '1') + [T_sp_abc] > layer('s_abcj')
 
 c Latin words: a space before the word if needed, and one after it
 any(nonspace) + [T_a] > context ' a '
@@ -528,12 +536,20 @@ any(upper) + [T_case] > index(lower, 1)
 c Latin punctuation goes right after the word: drop the space that was added
 ' ' + [T_period] > '.' ' '
 + [T_period] > '.' ' '
+' ' + [T_p_period] > '.' ' '
++ [T_p_period] > '.' ' '
 ' ' + [T_comma] > ',' ' '
 + [T_comma] > ',' ' '
+' ' + [T_p_comma] > ',' ' '
++ [T_p_comma] > ',' ' '
 ' ' + [T_question] > '?' ' '
 + [T_question] > '?' ' '
+' ' + [T_p_question] > '?' ' '
++ [T_p_question] > '?' ' '
 ' ' + [T_excl] > '!' ' '
 + [T_excl] > '!' ' '
+' ' + [T_p_excl] > '!' ' '
++ [T_p_excl] > '!' ' '
 ' ' + [T_colon] > ':' ' '
 + [T_colon] > ':' ' '
 + [T_space] > ' '
@@ -616,6 +632,7 @@ any(mark) + [T_delword] > nul
 
 c layer keys only switch layers (nextlayer in the touch layout)
 + [T_abc] > nul
++ [T_sp_abc] > nul
 + [T_back] > nul
 + [T_l2] > nul
 + [T_l3] > nul

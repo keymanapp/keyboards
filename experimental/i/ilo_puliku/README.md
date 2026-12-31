@@ -1,5 +1,5 @@
-nasin Luka Pona keyboard
-========================
+ilo Puliku keyboard
+===================
 
 Description
 -----------
@@ -10,14 +10,14 @@ characters (UCSUR) with cartouches and long glyphs: flick the ABC key to switch.
 Related words share a key, and most words sit in the direction their glyph points.
 The small glyphs around each key show its flicks.
 
-The layout comes from [nasin Luka Pona](https://github.com/shakessalmon/nasin-Luka-Pona),
+The layout comes from [ilo Puliku](https://github.com/shakessalmon/nasin-Luka-Pona),
 which also has a web version and iOS and Android apps.
 
 The keys and the text use nasin nanpa by jan Itan (MIT License), included in the package.
 
 Links
 -----
-* [nasin Luka Pona on GitHub](https://github.com/shakessalmon/nasin-Luka-Pona)
+* [ilo Puliku on GitHub](https://github.com/shakessalmon/nasin-Luka-Pona)
 * [nasin nanpa font](https://github.com/ETBCOR/nasin-nanpa)
 
 Copyright

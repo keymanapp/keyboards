@@ -1,11 +1,14 @@
 /* Latin key labels */
 .kmw-key[id$="-T_abc"] .kmw-key-text,
+.kmw-key[id$="-T_sp_abc"] .kmw-key-text,
+.kmw-key[id*="-T_p_"] .kmw-key-text,
 .kmw-key[id*="-T_l_"] .kmw-key-text,
 .kmw-key[id*="-T_s_"] .kmw-key-text,
 .kmw-key[id$="-T_case"] .kmw-key-text {
   font-family: sans-serif;
 }
 /* flick labels */
+.kmw-key#abc-T_back,
 .kmw-key#abc-T_case,
 .kmw-key#abc-T_l_a,
 .kmw-key#abc-T_l_e,
@@ -20,6 +23,21 @@
 .kmw-key#abc-T_s_apos,
 .kmw-key#abc-T_s_at,
 .kmw-key#abc-T_space,
+.kmw-key#abcj-T_back,
+.kmw-key#abcj-T_case,
+.kmw-key#abcj-T_l_a,
+.kmw-key#abcj-T_l_d,
+.kmw-key#abcj-T_l_g,
+.kmw-key#abcj-T_l_j,
+.kmw-key#abcj-T_l_m,
+.kmw-key#abcj-T_l_p,
+.kmw-key#abcj-T_l_t,
+.kmw-key#abcj-T_l_w,
+.kmw-key#abcj-T_p_period,
+.kmw-key#abcj-T_period,
+.kmw-key#abcj-T_s_apos,
+.kmw-key#abcj-T_s_at,
+.kmw-key#abcj-T_space,
 .kmw-key#default-T_a,
 .kmw-key#default-T_abc,
 .kmw-key#default-T_ala,
@@ -89,6 +107,7 @@
 .kmw-key#l3k-T_sin,
 .kmw-key#l3k-T_space,
 .kmw-key#l3k-T_utala,
+.kmw-key#s_abc-T_back,
 .kmw-key#s_abc-T_case,
 .kmw-key#s_abc-T_l_a,
 .kmw-key#s_abc-T_l_e,
@@ -103,8 +122,23 @@
 .kmw-key#s_abc-T_s_at,
 .kmw-key#s_abc-T_sp_dot,
 .kmw-key#s_abc-T_sp_space,
-.kmw-key#s_default-T_abc,
+.kmw-key#s_abcj-T_back,
+.kmw-key#s_abcj-T_case,
+.kmw-key#s_abcj-T_l_a,
+.kmw-key#s_abcj-T_l_d,
+.kmw-key#s_abcj-T_l_g,
+.kmw-key#s_abcj-T_l_j,
+.kmw-key#s_abcj-T_l_m,
+.kmw-key#s_abcj-T_l_p,
+.kmw-key#s_abcj-T_l_t,
+.kmw-key#s_abcj-T_l_w,
+.kmw-key#s_abcj-T_p_period,
+.kmw-key#s_abcj-T_s_apos,
+.kmw-key#s_abcj-T_s_at,
+.kmw-key#s_abcj-T_sp_dot,
+.kmw-key#s_abcj-T_sp_space,
 .kmw-key#s_default-T_sp_a,
+.kmw-key#s_default-T_sp_abc,
 .kmw-key#s_default-T_sp_ala,
 .kmw-key#s_default-T_sp_dot,
 .kmw-key#s_default-T_sp_lape,
@@ -118,7 +152,7 @@
 .kmw-key#s_default-T_sp_tenpo,
 .kmw-key#s_default-T_sp_toki,
 .kmw-key#s_default-T_sp_wile,
-.kmw-key#s_l2-T_abc,
+.kmw-key#s_l2-T_sp_abc,
 .kmw-key#s_l2-T_sp_dot,
 .kmw-key#s_l2-T_sp_kalama,
 .kmw-key#s_l2-T_sp_kasi,
@@ -133,7 +167,7 @@
 .kmw-key#s_l2-T_sp_space,
 .kmw-key#s_l2-T_sp_suno,
 .kmw-key#s_l2-T_sp_telo,
-.kmw-key#s_l2k-T_abc,
+.kmw-key#s_l2k-T_sp_abc,
 .kmw-key#s_l2k-T_sp_dot,
 .kmw-key#s_l2k-T_sp_kalama,
 .kmw-key#s_l2k-T_sp_kasi,
@@ -148,10 +182,10 @@
 .kmw-key#s_l2k-T_sp_space,
 .kmw-key#s_l2k-T_sp_suno,
 .kmw-key#s_l2k-T_sp_telo,
-.kmw-key#s_l3-T_abc,
 .kmw-key#s_l3-T_cart_open,
 .kmw-key#s_l3-T_long_open,
 .kmw-key#s_l3-T_rev_open,
+.kmw-key#s_l3-T_sp_abc,
 .kmw-key#s_l3-T_sp_dot,
 .kmw-key#s_l3-T_sp_esun,
 .kmw-key#s_l3-T_sp_insa,
@@ -163,10 +197,10 @@
 .kmw-key#s_l3-T_sp_sin,
 .kmw-key#s_l3-T_sp_space,
 .kmw-key#s_l3-T_sp_utala,
-.kmw-key#s_l3k-T_abc,
 .kmw-key#s_l3k-T_cart_open,
 .kmw-key#s_l3k-T_long_open,
 .kmw-key#s_l3k-T_rev_open,
+.kmw-key#s_l3k-T_sp_abc,
 .kmw-key#s_l3k-T_sp_dot,
 .kmw-key#s_l3k-T_sp_esun,
 .kmw-key#s_l3k-T_sp_insa,
@@ -180,6 +214,7 @@
 .kmw-key#s_l3k-T_sp_utala {
   container-type: size;
 }
+#abc-T_back .kmw-key-text,
 #abc-T_case .kmw-key-text,
 #abc-T_l_a .kmw-key-text,
 #abc-T_l_e .kmw-key-text,
@@ -194,6 +229,21 @@
 #abc-T_s_apos .kmw-key-text,
 #abc-T_s_at .kmw-key-text,
 #abc-T_space .kmw-key-text,
+#abcj-T_back .kmw-key-text,
+#abcj-T_case .kmw-key-text,
+#abcj-T_l_a .kmw-key-text,
+#abcj-T_l_d .kmw-key-text,
+#abcj-T_l_g .kmw-key-text,
+#abcj-T_l_j .kmw-key-text,
+#abcj-T_l_m .kmw-key-text,
+#abcj-T_l_p .kmw-key-text,
+#abcj-T_l_t .kmw-key-text,
+#abcj-T_l_w .kmw-key-text,
+#abcj-T_p_period .kmw-key-text,
+#abcj-T_period .kmw-key-text,
+#abcj-T_s_apos .kmw-key-text,
+#abcj-T_s_at .kmw-key-text,
+#abcj-T_space .kmw-key-text,
 #default-T_a .kmw-key-text,
 #default-T_abc .kmw-key-text,
 #default-T_ala .kmw-key-text,
@@ -263,6 +313,7 @@
 #l3k-T_sin .kmw-key-text,
 #l3k-T_space .kmw-key-text,
 #l3k-T_utala .kmw-key-text,
+#s_abc-T_back .kmw-key-text,
 #s_abc-T_case .kmw-key-text,
 #s_abc-T_l_a .kmw-key-text,
 #s_abc-T_l_e .kmw-key-text,
@@ -277,8 +328,23 @@
 #s_abc-T_s_at .kmw-key-text,
 #s_abc-T_sp_dot .kmw-key-text,
 #s_abc-T_sp_space .kmw-key-text,
-#s_default-T_abc .kmw-key-text,
+#s_abcj-T_back .kmw-key-text,
+#s_abcj-T_case .kmw-key-text,
+#s_abcj-T_l_a .kmw-key-text,
+#s_abcj-T_l_d .kmw-key-text,
+#s_abcj-T_l_g .kmw-key-text,
+#s_abcj-T_l_j .kmw-key-text,
+#s_abcj-T_l_m .kmw-key-text,
+#s_abcj-T_l_p .kmw-key-text,
+#s_abcj-T_l_t .kmw-key-text,
+#s_abcj-T_l_w .kmw-key-text,
+#s_abcj-T_p_period .kmw-key-text,
+#s_abcj-T_s_apos .kmw-key-text,
+#s_abcj-T_s_at .kmw-key-text,
+#s_abcj-T_sp_dot .kmw-key-text,
+#s_abcj-T_sp_space .kmw-key-text,
 #s_default-T_sp_a .kmw-key-text,
+#s_default-T_sp_abc .kmw-key-text,
 #s_default-T_sp_ala .kmw-key-text,
 #s_default-T_sp_dot .kmw-key-text,
 #s_default-T_sp_lape .kmw-key-text,
@@ -292,7 +358,7 @@
 #s_default-T_sp_tenpo .kmw-key-text,
 #s_default-T_sp_toki .kmw-key-text,
 #s_default-T_sp_wile .kmw-key-text,
-#s_l2-T_abc .kmw-key-text,
+#s_l2-T_sp_abc .kmw-key-text,
 #s_l2-T_sp_dot .kmw-key-text,
 #s_l2-T_sp_kalama .kmw-key-text,
 #s_l2-T_sp_kasi .kmw-key-text,
@@ -307,7 +373,7 @@
 #s_l2-T_sp_space .kmw-key-text,
 #s_l2-T_sp_suno .kmw-key-text,
 #s_l2-T_sp_telo .kmw-key-text,
-#s_l2k-T_abc .kmw-key-text,
+#s_l2k-T_sp_abc .kmw-key-text,
 #s_l2k-T_sp_dot .kmw-key-text,
 #s_l2k-T_sp_kalama .kmw-key-text,
 #s_l2k-T_sp_kasi .kmw-key-text,
@@ -322,10 +388,10 @@
 #s_l2k-T_sp_space .kmw-key-text,
 #s_l2k-T_sp_suno .kmw-key-text,
 #s_l2k-T_sp_telo .kmw-key-text,
-#s_l3-T_abc .kmw-key-text,
 #s_l3-T_cart_open .kmw-key-text,
 #s_l3-T_long_open .kmw-key-text,
 #s_l3-T_rev_open .kmw-key-text,
+#s_l3-T_sp_abc .kmw-key-text,
 #s_l3-T_sp_dot .kmw-key-text,
 #s_l3-T_sp_esun .kmw-key-text,
 #s_l3-T_sp_insa .kmw-key-text,
@@ -337,10 +403,10 @@
 #s_l3-T_sp_sin .kmw-key-text,
 #s_l3-T_sp_space .kmw-key-text,
 #s_l3-T_sp_utala .kmw-key-text,
-#s_l3k-T_abc .kmw-key-text,
 #s_l3k-T_cart_open .kmw-key-text,
 #s_l3k-T_long_open .kmw-key-text,
 #s_l3k-T_rev_open .kmw-key-text,
+#s_l3k-T_sp_abc .kmw-key-text,
 #s_l3k-T_sp_dot .kmw-key-text,
 #s_l3k-T_sp_esun .kmw-key-text,
 #s_l3k-T_sp_insa .kmw-key-text,
@@ -410,6 +476,7 @@
 .kmw-key#l3k-T_sin::before,
 .kmw-key#l3k-T_pu::before,
 .kmw-key#l3k-T_period::before,
+.kmw-key#abc-T_back::before,
 .kmw-key#abc-T_l_h::before,
 .kmw-key#abc-T_l_t::before,
 .kmw-key#abc-T_l_i::before,
@@ -418,7 +485,21 @@
 .kmw-key#abc-T_case::before,
 .kmw-key#abc-T_s_apos::before,
 .kmw-key#abc-T_s_at::before,
-.kmw-key#s_default-T_abc::before,
+.kmw-key#abcj-T_back::before,
+.kmw-key#abcj-T_s_at::before,
+.kmw-key#abcj-T_l_a::before,
+.kmw-key#abcj-T_l_d::before,
+.kmw-key#abcj-T_l_g::before,
+.kmw-key#abcj-T_l_j::before,
+.kmw-key#abcj-T_l_m::before,
+.kmw-key#abcj-T_l_p::before,
+.kmw-key#abcj-T_l_t::before,
+.kmw-key#abcj-T_l_w::before,
+.kmw-key#abcj-T_period::before,
+.kmw-key#abcj-T_case::before,
+.kmw-key#abcj-T_s_apos::before,
+.kmw-key#abcj-T_p_period::before,
+.kmw-key#s_default-T_sp_abc::before,
 .kmw-key#s_default-T_sp_ni::before,
 .kmw-key#s_default-T_sp_li::before,
 .kmw-key#s_default-T_sp_lon::before,
@@ -433,7 +514,7 @@
 .kmw-key#s_default-T_sp_tenpo::before,
 .kmw-key#s_default-T_sp_lape::before,
 .kmw-key#s_default-T_sp_a::before,
-.kmw-key#s_l2-T_abc::before,
+.kmw-key#s_l2-T_sp_abc::before,
 .kmw-key#s_l2-T_sp_soweli::before,
 .kmw-key#s_l2-T_sp_kasi::before,
 .kmw-key#s_l2-T_sp_suno::before,
@@ -446,7 +527,7 @@
 .kmw-key#s_l2-T_sp_selo::before,
 .kmw-key#s_l2-T_sp_dot::before,
 .kmw-key#s_l2-T_sp_moli::before,
-.kmw-key#s_l2k-T_abc::before,
+.kmw-key#s_l2k-T_sp_abc::before,
 .kmw-key#s_l2k-T_sp_soweli::before,
 .kmw-key#s_l2k-T_sp_kasi::before,
 .kmw-key#s_l2k-T_sp_suno::before,
@@ -459,7 +540,7 @@
 .kmw-key#s_l2k-T_sp_selo::before,
 .kmw-key#s_l2k-T_sp_dot::before,
 .kmw-key#s_l2k-T_sp_moli::before,
-.kmw-key#s_l3-T_abc::before,
+.kmw-key#s_l3-T_sp_abc::before,
 .kmw-key#s_l3-T_sp_insa::before,
 .kmw-key#s_l3-T_sp_poki::before,
 .kmw-key#s_l3-T_sp_utala::before,
@@ -471,7 +552,7 @@
 .kmw-key#s_l3-T_sp_dot::before,
 .kmw-key#s_l3-T_long_open::before,
 .kmw-key#s_l3-T_rev_open::before,
-.kmw-key#s_l3k-T_abc::before,
+.kmw-key#s_l3k-T_sp_abc::before,
 .kmw-key#s_l3k-T_sp_insa::before,
 .kmw-key#s_l3k-T_sp_poki::before,
 .kmw-key#s_l3k-T_sp_utala::before,
@@ -483,6 +564,7 @@
 .kmw-key#s_l3k-T_sp_dot::before,
 .kmw-key#s_l3k-T_long_open::before,
 .kmw-key#s_l3k-T_rev_open::before,
+.kmw-key#s_abc-T_back::before,
 .kmw-key#s_abc-T_l_h::before,
 .kmw-key#s_abc-T_sp_space::before,
 .kmw-key#s_abc-T_l_t::before,
@@ -491,8 +573,23 @@
 .kmw-key#s_abc-T_sp_dot::before,
 .kmw-key#s_abc-T_case::before,
 .kmw-key#s_abc-T_s_apos::before,
-.kmw-key#s_abc-T_s_at::before {
-  position: absolute; font-family: "nasin_luka_pona__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; top: 6cqh; left: 0; right: 0; text-align: center;
+.kmw-key#s_abc-T_s_at::before,
+.kmw-key#s_abcj-T_back::before,
+.kmw-key#s_abcj-T_s_at::before,
+.kmw-key#s_abcj-T_l_a::before,
+.kmw-key#s_abcj-T_l_d::before,
+.kmw-key#s_abcj-T_l_g::before,
+.kmw-key#s_abcj-T_l_j::before,
+.kmw-key#s_abcj-T_l_m::before,
+.kmw-key#s_abcj-T_sp_space::before,
+.kmw-key#s_abcj-T_l_p::before,
+.kmw-key#s_abcj-T_l_t::before,
+.kmw-key#s_abcj-T_l_w::before,
+.kmw-key#s_abcj-T_sp_dot::before,
+.kmw-key#s_abcj-T_case::before,
+.kmw-key#s_abcj-T_s_apos::before,
+.kmw-key#s_abcj-T_p_period::before {
+  position: absolute; font-family: "ilo_puliku__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; top: 6cqh; left: 0; right: 0; text-align: center;
 }
 .kmw-key#default-T_ni::after,
 .kmw-key#default-T_li::after,
@@ -539,6 +636,10 @@
 .kmw-key#abc-T_period::after,
 .kmw-key#abc-T_case::after,
 .kmw-key#abc-T_s_at::after,
+.kmw-key#abcj-T_s_at::after,
+.kmw-key#abcj-T_space::after,
+.kmw-key#abcj-T_period::after,
+.kmw-key#abcj-T_case::after,
 .kmw-key#s_default-T_sp_ni::after,
 .kmw-key#s_default-T_sp_li::after,
 .kmw-key#s_default-T_sp_lon::after,
@@ -583,8 +684,12 @@
 .kmw-key#s_abc-T_sp_space::after,
 .kmw-key#s_abc-T_sp_dot::after,
 .kmw-key#s_abc-T_case::after,
-.kmw-key#s_abc-T_s_at::after {
-  position: absolute; font-family: "nasin_luka_pona__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; bottom: 6cqh; left: 0; right: 0; text-align: center;
+.kmw-key#s_abc-T_s_at::after,
+.kmw-key#s_abcj-T_s_at::after,
+.kmw-key#s_abcj-T_sp_space::after,
+.kmw-key#s_abcj-T_sp_dot::after,
+.kmw-key#s_abcj-T_case::after {
+  position: absolute; font-family: "ilo_puliku__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; bottom: 6cqh; left: 0; right: 0; text-align: center;
 }
 #default-T_ni .kmw-key-text::before,
 #default-T_li .kmw-key-text::before,
@@ -655,6 +760,20 @@
 #abc-T_case .kmw-key-text::before,
 #abc-T_s_apos .kmw-key-text::before,
 #abc-T_s_at .kmw-key-text::before,
+#abcj-T_s_at .kmw-key-text::before,
+#abcj-T_l_a .kmw-key-text::before,
+#abcj-T_l_d .kmw-key-text::before,
+#abcj-T_l_g .kmw-key-text::before,
+#abcj-T_l_j .kmw-key-text::before,
+#abcj-T_l_m .kmw-key-text::before,
+#abcj-T_space .kmw-key-text::before,
+#abcj-T_l_p .kmw-key-text::before,
+#abcj-T_l_t .kmw-key-text::before,
+#abcj-T_l_w .kmw-key-text::before,
+#abcj-T_period .kmw-key-text::before,
+#abcj-T_case .kmw-key-text::before,
+#abcj-T_s_apos .kmw-key-text::before,
+#abcj-T_p_period .kmw-key-text::before,
 #s_default-T_sp_ni .kmw-key-text::before,
 #s_default-T_sp_li .kmw-key-text::before,
 #s_default-T_sp_lon .kmw-key-text::before,
@@ -723,8 +842,22 @@
 #s_abc-T_sp_dot .kmw-key-text::before,
 #s_abc-T_case .kmw-key-text::before,
 #s_abc-T_s_apos .kmw-key-text::before,
-#s_abc-T_s_at .kmw-key-text::before {
-  position: absolute; font-family: "nasin_luka_pona__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; left: 7cqw; top: 50%; transform: translateY(-50%);
+#s_abc-T_s_at .kmw-key-text::before,
+#s_abcj-T_s_at .kmw-key-text::before,
+#s_abcj-T_l_a .kmw-key-text::before,
+#s_abcj-T_l_d .kmw-key-text::before,
+#s_abcj-T_l_g .kmw-key-text::before,
+#s_abcj-T_l_j .kmw-key-text::before,
+#s_abcj-T_l_m .kmw-key-text::before,
+#s_abcj-T_sp_space .kmw-key-text::before,
+#s_abcj-T_l_p .kmw-key-text::before,
+#s_abcj-T_l_t .kmw-key-text::before,
+#s_abcj-T_l_w .kmw-key-text::before,
+#s_abcj-T_sp_dot .kmw-key-text::before,
+#s_abcj-T_case .kmw-key-text::before,
+#s_abcj-T_s_apos .kmw-key-text::before,
+#s_abcj-T_p_period .kmw-key-text::before {
+  position: absolute; font-family: "ilo_puliku__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; left: 7cqw; top: 50%; transform: translateY(-50%);
 }
 #default-T_ni .kmw-key-text::after,
 #default-T_li .kmw-key-text::after,
@@ -774,6 +907,12 @@
 #abc-T_case .kmw-key-text::after,
 #abc-T_s_apos .kmw-key-text::after,
 #abc-T_s_at .kmw-key-text::after,
+#abcj-T_s_at .kmw-key-text::after,
+#abcj-T_l_p .kmw-key-text::after,
+#abcj-T_l_w .kmw-key-text::after,
+#abcj-T_case .kmw-key-text::after,
+#abcj-T_s_apos .kmw-key-text::after,
+#abcj-T_p_period .kmw-key-text::after,
 #s_default-T_sp_ni .kmw-key-text::after,
 #s_default-T_sp_li .kmw-key-text::after,
 #s_default-T_sp_lon .kmw-key-text::after,
@@ -827,8 +966,14 @@
 #s_abc-T_l_i .kmw-key-text::after,
 #s_abc-T_case .kmw-key-text::after,
 #s_abc-T_s_apos .kmw-key-text::after,
-#s_abc-T_s_at .kmw-key-text::after {
-  position: absolute; font-family: "nasin_luka_pona__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; right: 7cqw; top: 50%; transform: translateY(-50%);
+#s_abc-T_s_at .kmw-key-text::after,
+#s_abcj-T_s_at .kmw-key-text::after,
+#s_abcj-T_l_p .kmw-key-text::after,
+#s_abcj-T_l_w .kmw-key-text::after,
+#s_abcj-T_case .kmw-key-text::after,
+#s_abcj-T_s_apos .kmw-key-text::after,
+#s_abcj-T_p_period .kmw-key-text::after {
+  position: absolute; font-family: "ilo_puliku__osk", "nasin-nanpa-UCSUR", "nasin-nanpa", sans-serif; font-size: 0.5em; font-size: 20cqh; line-height: 1; opacity: 0.6; pointer-events: none; white-space: nowrap; visibility: visible; display: block; height: auto; max-width: none; vertical-align: baseline; right: 7cqw; top: 50%; transform: translateY(-50%);
 }
 .kmw-key#default-T_abc::before { content: "\F1960 \F1954 "; }
 #default-T_ni .kmw-key-text::before { content: "\F1946 "; }
@@ -1023,6 +1168,7 @@
 #l3k-T_period .kmw-key-text::before { content: "\2C "; }
 .kmw-key#l3k-T_period::before { content: "\3F "; }
 .kmw-key#l3k-T_period::after { content: "\21 "; }
+.kmw-key#abc-T_back::before { content: "ABC"; }
 #abc-T_l_s .kmw-key-text::after { content: "w"; }
 .kmw-key#abc-T_l_s::after { content: "j"; }
 .kmw-key#abc-T_l_r::after { content: "g"; }
@@ -1056,7 +1202,45 @@
 .kmw-key#abc-T_s_at::before { content: "\2F "; }
 #abc-T_s_at .kmw-key-text::after { content: "\26 "; }
 .kmw-key#abc-T_s_at::after { content: "\5F "; }
-.kmw-key#s_default-T_abc::before { content: "lasina"; }
+.kmw-key#abcj-T_back::before { content: "SRO"; }
+#abcj-T_s_at .kmw-key-text::before { content: "\23 "; }
+.kmw-key#abcj-T_s_at::before { content: "\2F "; }
+#abcj-T_s_at .kmw-key-text::after { content: "\26 "; }
+.kmw-key#abcj-T_s_at::after { content: "\5F "; }
+#abcj-T_l_a .kmw-key-text::before { content: "b"; }
+.kmw-key#abcj-T_l_a::before { content: "c"; }
+#abcj-T_l_d .kmw-key-text::before { content: "e"; }
+.kmw-key#abcj-T_l_d::before { content: "f"; }
+#abcj-T_l_g .kmw-key-text::before { content: "h"; }
+.kmw-key#abcj-T_l_g::before { content: "i"; }
+#abcj-T_l_j .kmw-key-text::before { content: "k"; }
+.kmw-key#abcj-T_l_j::before { content: "l"; }
+#abcj-T_l_m .kmw-key-text::before { content: "n"; }
+.kmw-key#abcj-T_l_m::before { content: "o"; }
+#abcj-T_space .kmw-key-text::before { content: "\3A "; }
+.kmw-key#abcj-T_space::after { content: "\232B "; }
+#abcj-T_l_p .kmw-key-text::before { content: "q"; }
+.kmw-key#abcj-T_l_p::before { content: "r"; }
+#abcj-T_l_p .kmw-key-text::after { content: "s"; }
+#abcj-T_l_t .kmw-key-text::before { content: "u"; }
+.kmw-key#abcj-T_l_t::before { content: "v"; }
+#abcj-T_l_w .kmw-key-text::before { content: "x"; }
+.kmw-key#abcj-T_l_w::before { content: "y"; }
+#abcj-T_l_w .kmw-key-text::after { content: "z"; }
+#abcj-T_period .kmw-key-text::before { content: "\2C "; }
+.kmw-key#abcj-T_period::before { content: "\3F "; }
+.kmw-key#abcj-T_period::after { content: "\21 "; }
+#abcj-T_case .kmw-key-text::before { content: "\2D "; }
+.kmw-key#abcj-T_case::before { content: "\7E "; }
+#abcj-T_case .kmw-key-text::after { content: "\2A "; }
+.kmw-key#abcj-T_case::after { content: "\25 "; }
+#abcj-T_s_apos .kmw-key-text::before { content: "\22 "; }
+.kmw-key#abcj-T_s_apos::before { content: "\28 "; }
+#abcj-T_s_apos .kmw-key-text::after { content: "\29 "; }
+#abcj-T_p_period .kmw-key-text::before { content: "\2C "; }
+.kmw-key#abcj-T_p_period::before { content: "\3F "; }
+#abcj-T_p_period .kmw-key-text::after { content: "\21 "; }
+.kmw-key#s_default-T_sp_abc::before { content: "lasina"; }
 #s_default-T_sp_ni .kmw-key-text::before { content: "\F1946 "; }
 .kmw-key#s_default-T_sp_ni::before { content: "\F195E "; }
 #s_default-T_sp_ni .kmw-key-text::after { content: "\F1911 "; }
@@ -1108,7 +1292,7 @@
 #s_default-T_sp_a .kmw-key-text::before { content: "\F1986 "; }
 .kmw-key#s_default-T_sp_a::before { content: "\F1939 "; }
 #s_default-T_sp_a .kmw-key-text::after { content: "\F1979 "; }
-.kmw-key#s_l2-T_abc::before { content: "lasina"; }
+.kmw-key#s_l2-T_sp_abc::before { content: "lasina"; }
 #s_l2-T_sp_soweli .kmw-key-text::before { content: "\F1914 "; }
 .kmw-key#s_l2-T_sp_soweli::before { content: "\F1974 "; }
 #s_l2-T_sp_soweli .kmw-key-text::after { content: "\F1951 "; }
@@ -1152,7 +1336,7 @@
 #s_l2-T_sp_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#s_l2-T_sp_moli::before { content: "\F1987 "; }
 #s_l2-T_sp_seli .kmw-key-text::before { content: "\F1926 "; }
-.kmw-key#s_l2k-T_abc::before { content: "lasina"; }
+.kmw-key#s_l2k-T_sp_abc::before { content: "lasina"; }
 #s_l2k-T_sp_soweli .kmw-key-text::before { content: "\F1914 "; }
 .kmw-key#s_l2k-T_sp_soweli::before { content: "\F1974 "; }
 #s_l2k-T_sp_soweli .kmw-key-text::after { content: "\F1951 "; }
@@ -1196,7 +1380,7 @@
 #s_l2k-T_sp_moli .kmw-key-text::before { content: "\F196F "; }
 .kmw-key#s_l2k-T_sp_moli::before { content: "\F1987 "; }
 #s_l2k-T_sp_seli .kmw-key-text::before { content: "\F1926 "; }
-.kmw-key#s_l3-T_abc::before { content: "lasina"; }
+.kmw-key#s_l3-T_sp_abc::before { content: "lasina"; }
 #s_l3-T_sp_insa .kmw-key-text::before { content: "\F1938 "; }
 .kmw-key#s_l3-T_sp_insa::before { content: "\F1952 "; }
 #s_l3-T_sp_insa .kmw-key-text::after { content: "\F195F "; }
@@ -1230,7 +1414,7 @@
 .kmw-key#s_l3-T_rev_open::before { content: "\21 "; }
 #s_l3-T_rev_open .kmw-key-text::after { content: "\7D "; }
 #s_l3-T_cart_open .kmw-key-text::after { content: "\5D "; }
-.kmw-key#s_l3k-T_abc::before { content: "lasina"; }
+.kmw-key#s_l3k-T_sp_abc::before { content: "lasina"; }
 #s_l3k-T_sp_insa .kmw-key-text::before { content: "\F1938 "; }
 .kmw-key#s_l3k-T_sp_insa::before { content: "\F1952 "; }
 #s_l3k-T_sp_insa .kmw-key-text::after { content: "\F195F "; }
@@ -1264,6 +1448,7 @@
 .kmw-key#s_l3k-T_rev_open::before { content: "\21 "; }
 #s_l3k-T_rev_open .kmw-key-text::after { content: "\7D "; }
 #s_l3k-T_cart_open .kmw-key-text::after { content: "\5D "; }
+.kmw-key#s_abc-T_back::before { content: "ABC"; }
 #s_abc-T_l_s .kmw-key-text::after { content: "w"; }
 .kmw-key#s_abc-T_l_s::after { content: "j"; }
 .kmw-key#s_abc-T_l_r::after { content: "g"; }
@@ -1298,3 +1483,42 @@
 .kmw-key#s_abc-T_s_at::before { content: "\2F "; }
 #s_abc-T_s_at .kmw-key-text::after { content: "\26 "; }
 .kmw-key#s_abc-T_s_at::after { content: "\5F "; }
+.kmw-key#s_abcj-T_back::before { content: "SRO"; }
+#s_abcj-T_s_at .kmw-key-text::before { content: "\23 "; }
+.kmw-key#s_abcj-T_s_at::before { content: "\2F "; }
+#s_abcj-T_s_at .kmw-key-text::after { content: "\26 "; }
+.kmw-key#s_abcj-T_s_at::after { content: "\5F "; }
+#s_abcj-T_l_a .kmw-key-text::before { content: "b"; }
+.kmw-key#s_abcj-T_l_a::before { content: "c"; }
+#s_abcj-T_l_d .kmw-key-text::before { content: "e"; }
+.kmw-key#s_abcj-T_l_d::before { content: "f"; }
+#s_abcj-T_l_g .kmw-key-text::before { content: "h"; }
+.kmw-key#s_abcj-T_l_g::before { content: "i"; }
+#s_abcj-T_l_j .kmw-key-text::before { content: "k"; }
+.kmw-key#s_abcj-T_l_j::before { content: "l"; }
+#s_abcj-T_l_m .kmw-key-text::before { content: "n"; }
+.kmw-key#s_abcj-T_l_m::before { content: "o"; }
+#s_abcj-T_sp_space .kmw-key-text::before { content: "\5B "; }
+.kmw-key#s_abcj-T_sp_space::before { content: "\5D "; }
+.kmw-key#s_abcj-T_sp_space::after { content: "\232B "; }
+#s_abcj-T_l_p .kmw-key-text::before { content: "q"; }
+.kmw-key#s_abcj-T_l_p::before { content: "r"; }
+#s_abcj-T_l_p .kmw-key-text::after { content: "s"; }
+#s_abcj-T_l_t .kmw-key-text::before { content: "u"; }
+.kmw-key#s_abcj-T_l_t::before { content: "v"; }
+#s_abcj-T_l_w .kmw-key-text::before { content: "x"; }
+.kmw-key#s_abcj-T_l_w::before { content: "y"; }
+#s_abcj-T_l_w .kmw-key-text::after { content: "z"; }
+#s_abcj-T_sp_dot .kmw-key-text::before { content: "\300C "; }
+.kmw-key#s_abcj-T_sp_dot::before { content: "\300D "; }
+.kmw-key#s_abcj-T_sp_dot::after { content: "\F199D "; }
+#s_abcj-T_case .kmw-key-text::before { content: "\2D "; }
+.kmw-key#s_abcj-T_case::before { content: "\7E "; }
+#s_abcj-T_case .kmw-key-text::after { content: "\2A "; }
+.kmw-key#s_abcj-T_case::after { content: "\25 "; }
+#s_abcj-T_s_apos .kmw-key-text::before { content: "\22 "; }
+.kmw-key#s_abcj-T_s_apos::before { content: "\28 "; }
+#s_abcj-T_s_apos .kmw-key-text::after { content: "\29 "; }
+#s_abcj-T_p_period .kmw-key-text::before { content: "\2C "; }
+.kmw-key#s_abcj-T_p_period::before { content: "\3F "; }
+#s_abcj-T_p_period .kmw-key-text::after { content: "\21 "; }

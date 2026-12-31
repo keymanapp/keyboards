@@ -1,5 +1,5 @@
 <?php
-  $pagetitle = 'nasin Luka Pona';
+  $pagetitle = 'ilo Puliku';
   $pagestyle = <<<END
 p, li, table { font: 11pt sans-serif; }
 th, td { padding: 2px 1em 2px 0; text-align: left; }
@@ -21,6 +21,8 @@ punctuation (tap for a full stop; ← comma, ↑ question mark, ↓ exclamation 
 <li>Flick the ABC key any way to switch between Latin letters and sitelen pona.
 The name of the other script shows above the key: <span class="sp">󱥠󱥔</span> (sitelen pona) or lasina.
 A new text field opens in the output you used last.</li>
+<li>ABC has two layouts: sronhatie from Thumb-Key (the common letters are taps), and ABC DEF … as on the Japanese
+kana keyboard. Flick the top left key on the ABC layer to switch; the keyboard remembers your choice.</li>
 </ul>
 <h2>sitelen pona</h2>
 <p>sitelen pona text uses the UCSUR encoding, and needs a font that supports it to appear correctly.

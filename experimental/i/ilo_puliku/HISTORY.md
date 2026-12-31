@@ -1,8 +1,9 @@
-nasin Luka Pona Change History
-==============================
+ilo Puliku Change History
+=========================
 
 0.10 (2026-12-16)
 -----------------
+* New name: ilo Puliku (keyboard id ilo_puliku). It was nasin Luka Pona (nasin_luka_pona) before
 * Changes from the review: one font file (nasin nanpa, UCSUR version) for the keys and the text;
   one touch layout (phone, also used on tablets); target "mobile"; language tok-Zzzz;
   the font is no longer embedded in the CSS or the help page
@@ -11,6 +12,8 @@ nasin Luka Pona Change History
   middle dot (tap), 「 (←), 」 (↑) and the sitelen pona colon (↓); the space key types the
   ideographic space (tap), [ (←) and ] (↑). ? and ! move to layer 3 (↑ on ( and {).
   。 and 、 are gone: they break a cartouche
+* A second ABC layout, ABC DEF ... as on the Japanese kana keyboard: flick the top left key on the ABC layer
+  to switch between it and sronhatie (still the default)
 
 0.9 (2026-12-15)
 ----------------
