@@ -16,6 +16,7 @@ store(symbol) '?𑽄𑽃𑽇𑽌𑽍𑽎𑽏𑽅𑽆𑽉𑽊𑽋‍ '
 store(numbers) '𑽑𑽒𑽓𑽔𑽕𑽖𑽗𑽘𑽙𑽐'
 store(sandhangan_non_sigeg) '𑼴ꦵ𑼶𑼷𑼸𑼹𑼾𑼿𑽀𑽚'
 store(aksara_combined) '𑼄𑼆𑼐𑼎𑼈𑼏𑼆𑼴𑼊𑼌𑼍𑼒𑼓𑼔𑼕𑼖𑼗𑼘𑼙𑼚𑼛𑼜𑼳𑼝𑼞𑼟𑼠𑼡𑼢𑼣𑼤𑼥𑼦𑼧𑼨𑼩𑼪𑼫𑼬𑼭𑼮𑼱𑼯𑼺𑼰𑼲𑼴𑼵ꦵ𑼶𑼷𑼸𑼹𑼾𑼿𑽀𑽚'
+store(aksara_long_tarung) '𑼭𑼜𑼨𑼖𑼦'
 
 begin Unicode > use(main)
 
@@ -45,20 +46,14 @@ c pintasan sigeg
 
 c khusus kawi
 
-'𑼖' + [K_A] > '𑼖𑼵'
-'𑼖𑽁' + [K_O] > '𑼖𑼾𑼵'
+any(aksara_long_tarung) + [K_A] > index(aksara_long_tarung, 1) '𑼵'
+any(aksara_long_tarung) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑼾𑼵'
 
-'𑼜' + [K_A] > '𑼜𑼵'
-'𑼜𑽁' + [K_O] > '𑼜𑼾𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a) + [K_A] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑼾𑼵'
 
-'𑼨' + [K_A] > '𑼨𑼵'
-'𑼨𑽁' + [K_O] > '𑼨𑼾𑼵'
-
-'𑼦' + [K_A] > '𑼦𑼵'
-'𑼦𑽁' + [K_O] > '𑼦𑼾𑼵'
-
-'𑼭' + [K_A] > '𑼭𑼵'
-'𑼭𑽁' + [K_O] > '𑼭𑼾𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽂' any(consonants_a) + [K_A] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑽂' index(consonants_a, 5) '𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽂' any(consonants_a) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑽂' index(consonants_a, 5) '𑼾𑼵'
 
 c paksa sigeg aksara
 '𑼖𑽁' + [SHIFT K_A] > '𑼁𑼄'
