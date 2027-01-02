@@ -1,0 +1,255 @@
+c pao_khamdom - Desktop/Web (Pa-O Kham Dom layout, no reordering) + Mobile Touch (Gboard + ေ-first)
+store(&VERSION) '15.0'
+store(&NAME) "Khamdom Pa-O (Experimental)"
+store(&COPYRIGHT) 'Copyright (c) Khamdom Pa-O Keyboard Project'
+store(&KEYBOARDVERSION) '1.0'
+store(&TARGETS) 'any'
+store(&VISUALKEYBOARD) 'pao_khamdom.kvks'
+store(&LAYOUTFILE) 'pao_khamdom.keyman-touch-layout'
+store(&MNEMONICLAYOUT) '0'
+
+begin Unicode > use(main)
+
+c --- Medials that precede ေ (U+1031) on Mobile Touch ---
+store(t_ya)    U+103B
+store(t_ra)    U+103C
+store(t_wa)    U+103D
+store(t_ha)    U+103E
+store(medials) outs(t_ya) outs(t_ra) outs(t_wa) outs(t_ha)
+
+c --- Mobile Touch consonant key-to-char mapping for leading ေ ---
+store(touchConsKeys) [U_1000] [U_1001] [U_1002] [U_1003] [U_1004] [U_1005] [U_1006] [U_1007] \
+                     [U_1008] [U_1009] [U_100A] [U_100B] [U_100C] [U_100D] [U_100E] [U_100F] \
+                     [U_1010] [U_1011] [U_1012] [U_1013] [U_1014] [U_1015] [U_1016] [U_1017] \
+                     [U_1018] [U_1019] [U_101A] [U_101B] [U_101C] [U_101D] [U_101E] [U_101F] \
+                     [U_1020] [U_1021] [U_103F]
+
+store(touchConsChars) U+1000 U+1001 U+1002 U+1003 U+1004 U+1005 U+1006 U+1007 \
+                      U+1008 U+1009 U+100A U+100B U+100C U+100D U+100E U+100F \
+                      U+1010 U+1011 U+1012 U+1013 U+1014 U+1015 U+1016 U+1017 \
+                      U+1018 U+1019 U+101A U+101B U+101C U+101D U+101E U+101F \
+                      U+1020 U+1021 U+103F
+
+store(paoDigitKeys)  [U_12D0] [U_10413] [U_2C92] [U_102CD] [U_0427] \
+                     [U_10EB] [U_04BA] [U_10411] [U_1041B] [U_10B4B]
+store(paoDigitChars) U+12D0 U+10413 U+2C92 U+102CD U+0427 \
+                     U+10EB U+04BA U+10411 U+1041B U+10B4B
+
+store(filler)        U+200B
+
+store(raltKeys) [RALT K_1] [RALT K_2] [RALT K_3] [RALT K_4] [RALT K_5] \
+                [RALT K_6] [RALT K_7] [RALT K_8] [RALT K_9] [RALT K_0] \
+                [SHIFT RALT K_1] [SHIFT RALT K_2] [SHIFT RALT K_3] [SHIFT RALT K_4] \
+                [SHIFT RALT K_5] [SHIFT RALT K_6] [SHIFT RALT K_7] \
+                [RALT K_Q] [RALT K_W] [RALT K_E] [RALT K_R] [RALT K_T] \
+                [RALT K_Y] [RALT K_U] [RALT K_I] [RALT K_O] [RALT K_P] \
+                [RALT K_A] [RALT K_S] [RALT K_D] [RALT K_F] [RALT K_G] \
+                [RALT K_H] [RALT K_J] [RALT K_K] [RALT K_L] \
+                [RALT K_Z] [RALT K_X] [RALT K_C] [RALT K_V] [RALT K_B] \
+                [RALT K_N] [RALT K_M] \
+                [SHIFT RALT K_Q] [SHIFT RALT K_W] [SHIFT RALT K_E] [SHIFT RALT K_R] [SHIFT RALT K_T] \
+                [SHIFT RALT K_Y] [SHIFT RALT K_U] [SHIFT RALT K_I] [SHIFT RALT K_O] [SHIFT RALT K_P] \
+                [SHIFT RALT K_A] [SHIFT RALT K_S] [SHIFT RALT K_D] [SHIFT RALT K_F] [SHIFT RALT K_G] \
+                [SHIFT RALT K_H] [SHIFT RALT K_J] [SHIFT RALT K_K] [SHIFT RALT K_L] \
+                [SHIFT RALT K_Z] [SHIFT RALT K_X] [SHIFT RALT K_C] [SHIFT RALT K_V] [SHIFT RALT K_B] \
+                [SHIFT RALT K_N] [SHIFT RALT K_M]
+
+store(raltChars) '1234567890!@#$%^&qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM'
+
+group(main) using keys
+  c ============================================================
+  c 1. Mobile Touch: Pre-base Vowel E (ေ / U+1031) rules ONLY
+  c ============================================================
+  any(filler) U+1031 + [U_1031] > U+1031 outs(filler) U+1031
+  + [U_1031] > outs(filler) U+1031
+
+  c --- Clean backspace/space when uncommitted leading ေ is at cursor ---
+  any(filler) any(medials) any(medials) U+1031 + [K_BKSP] > outs(filler) context(2) U+1031
+  any(filler) any(medials) U+1031 + [K_BKSP]              > outs(filler) U+1031
+  any(filler) U+1031 + [K_BKSP]                           > nul
+  any(filler) U+1031 + [K_SPACE]                          > U+1031 ' '
+
+  c --- Mobile Touch consonants following leading ေ ---
+  any(filler) any(medials) any(medials) U+1031 + any(touchConsKeys) > index(touchConsChars, 5) context(2) context(3) U+1031
+  any(filler) any(medials) U+1031 + any(touchConsKeys)              > index(touchConsChars, 4) context(2) U+1031
+  any(filler) U+1031 + any(touchConsKeys)                           > index(touchConsChars, 3) U+1031
+
+  any(filler) U+1031 + [U_100B_1039_100C] > U+100B U+1039 U+100C U+1031
+  any(filler) U+1031 + [U_100D_1039_100E] > U+100D U+1039 U+100E U+1031
+  any(filler) U+1031 + [U_100F_1039_100D] > U+100F U+1039 U+100D U+1031
+  any(filler) U+1031 + [U_100F_1039_100C] > U+100F U+1039 U+100C U+1031
+  any(filler) U+1031 + [U_1009_1039_100A] > U+1009 U+1039 U+100A U+1031
+
+  c --- Mobile Touch medials interacting ONLY with ေ (ျ, ြ, ွ, ှ) ---
+  any(filler) U+1031 + [U_103B] > outs(filler) U+103B U+1031
+  U+1031 + [U_103B]             > U+103B U+1031
+  + [U_103B]                    > U+103B
+
+  any(filler) U+1031 + [U_103C] > outs(filler) U+103C U+1031
+  U+1031 + [U_103C]             > U+103C U+1031
+  + [U_103C]                    > U+103C
+
+  any(filler) any(t_ha) U+1031 + [U_103D] > outs(filler) U+103D context(2) U+1031
+  any(filler) any(t_ra) U+1031 + [U_103D] > outs(filler) context(2) U+103D U+1031
+  any(filler) any(t_ya) U+1031 + [U_103D] > outs(filler) context(2) U+103D U+1031
+  any(filler) U+1031 + [U_103D]           > outs(filler) U+103D U+1031
+  U+103E U+1031 + [U_103D]                > U+103D U+103E U+1031
+  U+1031 + [U_103D]                       > U+103D U+1031
+  + [U_103D]                              > U+103D
+
+  any(filler) any(t_wa) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
+  any(filler) any(t_ra) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
+  any(filler) any(t_ya) U+1031 + [U_103E] > outs(filler) context(2) U+103E U+1031
+  any(filler) U+1031 + [U_103E]           > outs(filler) U+103E U+1031
+  U+1031 + [U_103E]                       > U+103E U+1031
+  + [U_103E]                              > U+103E
+
+  c --- Mobile Touch other signs/digits (strip filler if after uncommitted ေ) ---
+  any(filler) U+1031 + [U_102D] > U+1031 U+102D
+  any(filler) U+1031 + [U_102E] > U+1031 U+102E
+  any(filler) U+1031 + [U_102F] > U+1031 U+102F
+  any(filler) U+1031 + [U_1030] > U+1031 U+1030
+  any(filler) U+1031 + [U_102B] > U+1031 U+102B
+  any(filler) U+1031 + [U_102C] > U+1031 U+102C
+  any(filler) U+1031 + [U_1032] > U+1031 U+1032
+  any(filler) U+1031 + [U_1036] > U+1031 U+1036
+  any(filler) U+1031 + [U_1037] > U+1031 U+1037
+  any(filler) U+1031 + [U_103A] > U+1031 U+103A
+  any(filler) U+1031 + [U_1038] > U+1031 U+1038
+  any(filler) U+1031 + [U_1039] > U+1031 U+1039
+  any(filler) U+1031 + [U_108B] > U+1031 U+108B
+  any(filler) U+1031 + [U_108F] > U+1031 U+108F
+  any(filler) U+1031 + [U_AA7B] > U+1031 U+AA7B
+  any(filler) U+1031 + [U_22EE] > U+1031 U+22EE
+  any(filler) U+1031 + any(paoDigitKeys) > U+1031 index(paoDigitChars, 3)
+
+  c --- Mobile Touch vowel ordering for ို (ိ+ု) and ုံ (ု+ံ) ---
+  U+102F + [U_102D] > U+102D U+102F
+  U+1036 + [U_102F] > U+102F U+1036
+
+  + [U_102D] > U+102D
+  + [U_102E] > U+102E
+  + [U_102F] > U+102F
+  + [U_1030] > U+1030
+  + [U_102B] > U+102B
+  + [U_102C] > U+102C
+  + [U_1032] > U+1032
+  + [U_1036] > U+1036
+  + [U_1037] > U+1037
+  + [U_103A] > U+103A
+  + [U_1038] > U+1038
+  + [U_1039] > U+1039
+  + [U_108B] > U+108B
+  + [U_108F] > U+108F
+  + [U_AA7B] > U+AA7B
+  + [U_22EE] > U+22EE
+  + any(paoDigitKeys) > index(paoDigitChars, 1)
+
+  c ============================================================
+  c 2. Desktop & Web: Direct Pa-O Kham Dom layout (NO reordering rules)
+  c ============================================================
+  c Number row: official Pa-O digits
+  + [K_1] > U+116D1
+  + [K_2] > U+116D2
+  + [K_3] > U+116D3
+  + [K_4] > U+116D4
+  + [K_5] > U+116D5
+  + [K_6] > U+116D6
+  + [K_7] > U+116D7
+  + [K_8] > U+116D8
+  + [K_9] > U+116D9
+  + [K_0] > U+116D0
+
+  c Shift number row
+  + [SHIFT K_1] > U+100D
+  + [SHIFT K_2] > U+1020
+  + [SHIFT K_3] > U+100B
+  + [SHIFT K_4] > U+1053
+  + [SHIFT K_5] > U+1054
+  + [SHIFT K_6] > U+1055
+  + [SHIFT K_7] > U+101B
+  + [SHIFT K_8] > '*'
+  + [SHIFT K_9] > '('
+  + [SHIFT K_0] > ')'
+
+  c Letter keys: base and Shift
+  + [K_Q] > U+1006
+  + [SHIFT K_Q] > U+1008
+  + [K_W] > U+1010
+  + [SHIFT K_W] > U+101D
+  + [K_E] > U+1014
+  + [SHIFT K_E] > U+1023
+  + [K_R] > U+1019
+  + [SHIFT K_R] > U+104E
+  + [K_T] > U+1021
+  + [SHIFT K_T] > U+1024
+  + [K_Y] > U+1015
+  + [SHIFT K_Y] > U+104C
+  + [K_U] > U+1000
+  + [SHIFT K_U] > U+1025
+  + [K_I] > U+1004
+  + [SHIFT K_I] > U+104D
+  + [K_O] > U+101E
+  + [SHIFT K_O] > U+103F
+  + [K_P] > U+1005
+  + [SHIFT K_P] > U+100F
+  + [K_A] > U+1031
+  + [SHIFT K_A] > U+1017
+  + [K_S] > U+103B
+  + [SHIFT K_S] > U+103E
+  + [K_D] > U+102D
+  + [SHIFT K_D] > U+102E
+  + [K_F] > U+103A
+  + [SHIFT K_F] > U+1039
+  + [K_G] > U+102B
+  + [SHIFT K_G] > U+103D
+  + [K_H] > U+1037
+  + [SHIFT K_H] > U+1036
+  + [K_J] > U+103C
+  + [SHIFT K_J] > U+1032
+  + [K_K] > U+102F
+  + [SHIFT K_K] > U+1012
+  + [K_L] > U+1030
+  + [SHIFT K_L] > U+1013
+  + [K_Z] > U+1016
+  + [SHIFT K_Z] > U+1007
+  + [K_X] > U+1011
+  + [SHIFT K_X] > U+100C
+  + [K_C] > U+1001
+  + [SHIFT K_C] > U+1003
+  + [K_V] > U+101C
+  + [SHIFT K_V] > U+105E
+  + [K_B] > U+1018
+  + [SHIFT K_B] > U+101A
+  + [K_N] > U+100A
+  + [SHIFT K_N] > U+1009
+  + [K_M] > U+102C
+  + [SHIFT K_M] > U+1026
+
+  c Punctuation keys
+  + [K_HYPHEN] > '-'
+  + [SHIFT K_HYPHEN] > '_'
+  + [K_EQUAL] > '='
+  + [SHIFT K_EQUAL] > '+'
+  + [K_LBRKT] > U+101F
+  + [SHIFT K_LBRKT] > U+1027
+  + [K_RBRKT] > U+1029
+  + [SHIFT K_RBRKT] > U+102A
+  + [K_COLON] > U+1038
+  + [SHIFT K_COLON] > U+1002
+  + [K_QUOTE] > "'"
+  + [SHIFT K_QUOTE] > '"'
+  + [K_BKQUOTE] > U+1050
+  + [SHIFT K_BKQUOTE] > U+100E
+  + [K_BKSLASH] > U+104F
+  + [SHIFT K_BKSLASH] > U+1051
+  + [K_COMMA] > U+108F
+  + [SHIFT K_COMMA] > U+104A
+  + [K_PERIOD] > U+108B
+  + [SHIFT K_PERIOD] > U+104B
+  + [K_SLASH] > '/'
+  + [SHIFT K_SLASH] > '?'
+  + [K_SPACE] > ' '
+
+  c AltGr layer: Latin characters
+  + any(raltKeys) > index(raltChars, 1)
