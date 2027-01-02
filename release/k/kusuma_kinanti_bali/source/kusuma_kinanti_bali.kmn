@@ -264,6 +264,9 @@ any(consonants_a) '᭄' + [SHIFT K_M] > index(consonants_a, 1) 'ᬁ'
 any(consonants_a) '᭄' + [K_SPACE] > index(consonants_a, 1) '᭄·'
 any(consonants_a) '᭄·' + [K_SPACE] > index(consonants_a, 1) '᭄◌'
 
+c penghapusan nuktah
+any(consonants_a) '᬴᭄' + [K_BKSP] > index(consonants_a, 1) '᭄'
+
 c khusus cecak telu
 any(consonants_a) '᬴᭄' + [K_A] > index(consonants_a, 1) '᬴'
 any(consonants_a) '᬴᭄' + [K_I] > index(consonants_a, 1) '᬴ᬶ'
