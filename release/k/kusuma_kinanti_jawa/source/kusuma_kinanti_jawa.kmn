@@ -188,11 +188,11 @@ any(consonants_a) '꧀◌' 'ꦫ꧀' + [K_Q] > index(consonants_a, 1) '꧀' U+200
 any(consonants_a) '꧀' U+200C 'ꦫ꧀' + [K_Q] > index(consonants_a, 1) '꧀' U+200C 'ꦉ'
 
 c 3. If user typed a vowel instead of 'q' after 'tan r', consume '·' and stack normally
-any(consonants_a) '꧀·ꦫ꧀' + [K_A] > index(consonants_a, 1) '꧀ꦫ'
-any(consonants_a) '꧀·ꦫ꧀' + [K_I] > index(consonants_a, 1) '꧀ꦫꦶ'
-any(consonants_a) '꧀·ꦫ꧀' + [K_U] > index(consonants_a, 1) '꧀ꦫꦸ'
-any(consonants_a) '꧀·ꦫ꧀' + [K_E] > index(consonants_a, 1) '꧀ꦫꦺ'
-any(consonants_a) '꧀·ꦫ꧀' + [K_O] > index(consonants_a, 1) '꧀ꦫꦺꦴ'
+any(consonants_a) '꧀·ꦫ꧀' + [K_A] > index(consonants_a, 1) 'ꦿ'
+any(consonants_a) '꧀·ꦫ꧀' + [K_I] > index(consonants_a, 1) 'ꦿꦶ'
+any(consonants_a) '꧀·ꦫ꧀' + [K_U] > index(consonants_a, 1) 'ꦿꦸ'
+any(consonants_a) '꧀·ꦫ꧀' + [K_E] > index(consonants_a, 1) 'ꦿꦺ'
+any(consonants_a) '꧀·ꦫ꧀' + [K_O] > index(consonants_a, 1) 'ꦿꦺꦴ'
 
 c 4. Backspace rules
 any(consonants_a) 'ꦽ' + [K_BKSP] > index(consonants_a, 1) 'ꦿ꧀'
