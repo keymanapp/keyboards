@@ -47,12 +47,15 @@ c pintasan sigeg
 c khusus kawi
 
 any(aksara_long_tarung) + [K_A] > index(aksara_long_tarung, 1) '𑼵'
+any(aksara_long_tarung) + [K_U] > index(aksara_long_tarung, 1) '𑼿𑼵'
 any(aksara_long_tarung) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑼾𑼵'
 
 any(aksara_long_tarung) '𑽂' any(consonants_a) + [K_A] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a)  + [K_O] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑼿𑼵'
 any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑼾𑼵'
 
 any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽂' any(consonants_a) + [K_A] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑽂' index(consonants_a, 5) '𑼵'
+any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽂' any(consonants_a)  + [K_U] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑽂' index(consonants_a, 5) '𑼿𑼵'
 any(aksara_long_tarung) '𑽂' any(consonants_a) '𑽂' any(consonants_a) '𑽁' + [K_O] > index(aksara_long_tarung, 1) '𑽂' index(consonants_a, 3) '𑽂' index(consonants_a, 5) '𑼾𑼵'
 
 c paksa sigeg aksara
